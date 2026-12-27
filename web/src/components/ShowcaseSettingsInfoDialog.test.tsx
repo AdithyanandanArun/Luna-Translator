@@ -189,10 +189,10 @@ describe('ShowcaseSettingsInfoDialog', () => {
 
   it.each(['en', 'de', 'id', 'tr'] as const)('explains the settings in %s, without Chinese text', (language) => {
     hooks.language = language
-    for (const topic of ['noise', 'tts'] as const) {
+    for (const [topic, duo] of [['noise', false], ['noise', true], ['translation', true], ['tts', false]] as const) {
       const markup = renderToStaticMarkup(<>
         <ShowcaseSettingsInfoButton topic={topic} onOpen={() => undefined} />
-        <ShowcaseSettingsInfoDialog topic={topic} onClose={() => undefined} />
+        <ShowcaseSettingsInfoDialog topic={topic} onClose={() => undefined} duo={duo} />
       </>)
       // The CSS selects columns by their Chinese data-column names.
       expect(markup.replace(/ data-column="[^"]*"/g, '')).not.toMatch(/\p{Script=Han}|[{}（）]/u)
