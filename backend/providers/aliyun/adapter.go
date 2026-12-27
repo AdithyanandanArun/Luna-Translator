@@ -25,6 +25,10 @@ const (
 // session.finish has been sent. A variable so tests can shorten it.
 var finishDrainTimeout = 45 * time.Second
 
+// writeTimeout bounds one write, so an upstream that stops reading cannot
+// block Run once the connection's buffers are full.
+var writeTimeout = 20 * time.Second
+
 // errFinishTimeout is returned when session.finished does not arrive within finishDrainTimeout.
 var errFinishTimeout = errors.New("阿里云会话结束超时")
 
@@ -65,6 +69,7 @@ func (a Adapter) Run(ctx context.Context, config core.SessionConfig, audio <-cha
 		return fmt.Errorf("连接阿里云失败: %w", err)
 	}
 	defer connection.Close()
+	connection.SetReadLimit(16 << 20)
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
 	go func() {
@@ -72,7 +77,12 @@ func (a Adapter) Run(ctx context.Context, config core.SessionConfig, audio <-cha
 		_ = connection.Close()
 	}()
 
-	if err := connection.WriteJSON(sessionUpdate(config)); err != nil {
+	writeJSON := func(payload any) error {
+		_ = connection.SetWriteDeadline(time.Now().Add(writeTimeout))
+		return connection.WriteJSON(payload)
+	}
+
+	if err := writeJSON(sessionUpdate(config)); err != nil {
 		return fmt.Errorf("发送会话配置失败: %w", err)
 	}
 	events <- core.Event{Type: "state", State: "connected"}
@@ -101,7 +111,7 @@ func (a Adapter) Run(ctx context.Context, config core.SessionConfig, audio <-cha
 			return err
 		case chunk, ok := <-audio:
 			if !ok {
-				if err := connection.WriteJSON(map[string]any{"type": "session.finish"}); err != nil {
+				if err := writeJSON(map[string]any{"type": "session.finish"}); err != nil {
 					return fmt.Errorf("结束会话失败: %w", err)
 				}
 				timer := time.NewTimer(finishDrainTimeout)
@@ -118,7 +128,7 @@ func (a Adapter) Run(ctx context.Context, config core.SessionConfig, audio <-cha
 			if len(chunk) == 0 {
 				continue
 			}
-			if err := connection.WriteJSON(map[string]any{
+			if err := writeJSON(map[string]any{
 				"type":  "input_audio_buffer.append",
 				"audio": encodeBase64(chunk),
 			}); err != nil {
