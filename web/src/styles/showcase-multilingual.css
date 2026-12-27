@@ -1460,6 +1460,10 @@
   border-bottom: 0;
 }
 
+.showcase-setting-info-label {
+  display: none;
+}
+
 /* 中文以外的单词较长，窄列会把单词拆开：每个选项改为上下排列，列名显示在内容上方。 */
 .showcase-setting-info-table:not(:lang(zh)),
 .showcase-setting-info-table:not(:lang(zh)) :is(tbody, tr, th, td) {
@@ -1485,15 +1489,14 @@
   border-bottom: 0;
 }
 
-.showcase-setting-info-table:not(:lang(zh)) td::before {
-  content: attr(data-label);
+.showcase-setting-info-table:not(:lang(zh)) .showcase-setting-info-label {
   display: block;
   color: rgba(10, 15, 10, 0.45);
 }
 
 /* 「推荐」列的内容本身已经完整；标在非推荐项上方会被误读成推荐。 */
-.showcase-setting-info-table:not(:lang(zh)) [data-column="推荐"]::before {
-  content: none;
+.showcase-setting-info-table:not(:lang(zh)) [data-column="推荐"] .showcase-setting-info-label {
+  display: none;
 }
 
 /* ---------- 全屏（手机/平板竖屏）内容区偏移随容器宽度缩放 ----------

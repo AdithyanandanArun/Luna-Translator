@@ -123,7 +123,7 @@ export function ShowcaseSettingsInfoDialog({ topic, onClose, duo = false }: { to
                   {info.rows.map((row) => (
                     <tr key={row.name} className={row.recommended ? 'is-recommended' : ''}>
                       <th scope="row">{row.recommended && !info.columns?.includes('推荐') ? translate('{name}（推荐）').replace('{name}', translate(row.name)) : translate(row.name)}</th>
-                      {(row.cells || []).map((cell, index) => <td key={info.columns?.[index] || index} data-column={info.columns?.[index]} data-label={translate(info.columns?.[index] || '')}>{translate(cell)}</td>)}
+                      {(row.cells || []).map((cell, index) => <td key={info.columns?.[index] || index} data-column={info.columns?.[index]}><span className="showcase-setting-info-label">{translate(info.columns?.[index] || '')}</span>{translate(cell)}</td>)}
                     </tr>
                   ))}
                 </tbody>

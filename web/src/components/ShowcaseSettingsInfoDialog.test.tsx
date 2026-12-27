@@ -204,5 +204,7 @@ describe('ShowcaseSettingsInfoDialog', () => {
     const markup = renderToStaticMarkup(<ShowcaseSettingsInfoDialog topic="noise" onClose={() => undefined} />)
     expect(markup).toContain('<th scope="row">Headset microphone (recommended)</th>')
     expect(markup).toContain('<th scope="col" data-column="场景">When to use</th>')
+    // The stacked layout hides the header row, so every cell names its column.
+    expect(markup).toContain('<span class="showcase-setting-info-label">Equipment</span>Wired or Bluetooth headphones')
   })
 })
