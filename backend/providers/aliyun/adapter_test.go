@@ -3,6 +3,7 @@ package aliyun
 import (
 	"context"
 	"errors"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"slices"
@@ -419,5 +420,26 @@ func TestNormalizerKeepsRepeatedUtterances(t *testing.T) {
 				}
 			})
 		}
+	}
+}
+
+func TestUpstreamThatStopsReadingIsBounded(t *testing.T) {
+	old := writeTimeout
+	writeTimeout = 200 * time.Millisecond
+	t.Cleanup(func() { writeTimeout = old })
+	release := make(chan struct{})
+	a := fakeServer(t, func(*websocket.Conn) { <-release })
+	// Registered after fakeServer so (LIFO) release is closed before the server is closed.
+	t.Cleanup(func() { close(release) })
+
+	// More than the socket buffers hold.
+	audio := make(chan []byte, 64)
+	for range cap(audio) {
+		audio <- make([]byte, 1<<20)
+	}
+	done, _ := runAdapter(context.Background(), a, audio)
+	var timeout net.Error
+	if err := waitErr(t, done); !errors.As(err, &timeout) || !timeout.Timeout() {
+		t.Fatalf("err = %v, want a write timeout", err)
 	}
 }
