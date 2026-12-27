@@ -2,9 +2,12 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { AIConsentHost } from '../components/AIConsentHost'
+import { AppLanguageProvider } from './AppLanguageProvider'
+import type { AppLanguage } from './i18n'
 import { aiConsentStorageKey, hasAIConsent } from './aiConsent'
 
-vi.mock('../components/LocalizedText', () => ({ default: ({ source }: { source: string }) => source }))
+const dialogText = (initialLanguage: AppLanguage) =>
+  renderToStaticMarkup(createElement(AppLanguageProvider, { initialLanguage, children: createElement(AIConsentHost) }))
 
 describe('AI consent disclosure', () => {
   beforeEach(() => {
@@ -22,8 +25,15 @@ describe('AI consent disclosure', () => {
   })
 
   it('names every processor and discloses Gemini voice replication', () => {
-    const text = renderToStaticMarkup(createElement(AIConsentHost))
+    const text = dialogText('zh-CN')
     for (const processor of ['Luna', '阿里云百炼', 'OpenAI', 'Google Gemini']) expect(text).toContain(processor)
     expect(text).toContain('译音将复刻您的声音')
+  })
+
+  it.each(['en', 'de', 'id', 'tr'] as const)('discloses the same in %s, without Chinese text', (language) => {
+    const text = dialogText(language)
+    expect(text).not.toMatch(/\p{Script=Han}|[{}]/u)
+    for (const processor of ['Luna', 'Alibaba Cloud Model Studio', 'OpenAI', 'Google Gemini']) expect(text).toContain(processor)
+    expect(text).toContain('href="/legal/privacy-policy"')
   })
 })
