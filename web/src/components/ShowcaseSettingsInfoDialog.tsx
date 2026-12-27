@@ -3,13 +3,15 @@ import { useLayoutEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { showcaseSettingsInfo, type ShowcaseSettingsInfoTopic } from '../lib/showcaseSettingsInfo'
 import { useSettingsCatalog } from '../lib/settingsCatalog'
+import { useAppLanguage } from '../lib/AppLanguageProvider'
 
 export function ShowcaseSettingsInfoButton({ topic, onOpen }: { topic: ShowcaseSettingsInfoTopic; onOpen: (topic: ShowcaseSettingsInfoTopic) => void }) {
+  const { translate } = useAppLanguage()
   return (
     <button
       type="button"
       className="showcase-setting-info"
-      aria-label={`查看${showcaseSettingsInfo[topic].title}说明`}
+      aria-label={translate('查看{name}说明').replace('{name}', translate(showcaseSettingsInfo[topic].title))}
       onClick={(event) => {
         event.stopPropagation()
         onOpen(topic)
@@ -34,6 +36,7 @@ export function ShowcaseSettingsInfoDialog({ topic, onClose, duo = false }: { to
   onCloseRef.current = onClose
   // 说明内容以后端设置目录为准（/api/settings/catalog），拉不到时用内置文案。
   const catalog = useSettingsCatalog()
+  const { translate } = useAppLanguage()
 
   const notifyClose = () => {
     if (!topicRef.current || closeNotified.current) return
@@ -103,24 +106,24 @@ export function ShowcaseSettingsInfoDialog({ topic, onClose, duo = false }: { to
       {info && (
         <div className="showcase-setting-info-dialog">
           <header className="showcase-setting-info-header">
-            <h2 id="showcase-setting-info-title">{info.title}</h2>
-            <button type="button" ref={closeRef} className="showcase-setting-info-close" aria-label="关闭说明" onClick={dismiss}>×</button>
+            <h2 id="showcase-setting-info-title">{translate(info.title)}</h2>
+            <button type="button" ref={closeRef} className="showcase-setting-info-close" aria-label={translate('关闭说明')} onClick={dismiss}>×</button>
           </header>
-          <p className="showcase-setting-info-intro">{info.intro}</p>
+          <p className="showcase-setting-info-intro">{translate(info.intro)}</p>
           {info.columns ? (
             <div className="showcase-setting-info-table-wrap">
               <table className="showcase-setting-info-table">
                 <thead>
                   <tr>
-                    <th scope="col">{topic === 'noise' ? '模式' : topic === 'tts' ? '场景' : '模型'}</th>
-                    {info.columns.map((column) => <th scope="col" key={column} data-column={column}>{column}</th>)}
+                    <th scope="col">{translate(topic === 'noise' ? '模式' : topic === 'tts' ? '场景' : '模型')}</th>
+                    {info.columns.map((column) => <th scope="col" key={column} data-column={column}>{translate(column)}</th>)}
                   </tr>
                 </thead>
                 <tbody>
                   {info.rows.map((row) => (
                     <tr key={row.name} className={row.recommended ? 'is-recommended' : ''}>
-                      <th scope="row">{row.name}{row.recommended && !info.columns?.includes('推荐') ? '（推荐）' : ''}</th>
-                      {(row.cells || []).map((cell, index) => <td key={info.columns?.[index] || index} data-column={info.columns?.[index]}>{cell}</td>)}
+                      <th scope="row">{row.recommended && !info.columns?.includes('推荐') ? translate('{name}（推荐）').replace('{name}', translate(row.name)) : translate(row.name)}</th>
+                      {(row.cells || []).map((cell, index) => <td key={info.columns?.[index] || index} data-column={info.columns?.[index]} data-label={translate(info.columns?.[index] || '')}>{translate(cell)}</td>)}
                     </tr>
                   ))}
                 </tbody>
@@ -130,11 +133,11 @@ export function ShowcaseSettingsInfoDialog({ topic, onClose, duo = false }: { to
             <ul className="showcase-setting-info-list">
               {info.rows.map((row) => (
                 <li key={row.name}>
-                  <strong>{row.name}</strong>
-                  {row.engine && <small>{row.engine}</small>}
-                  <p>{row.summary}</p>
+                  <strong>{translate(row.name)}</strong>
+                  {row.engine && <small>{translate(row.engine)}</small>}
+                  <p>{translate(row.summary)}</p>
                   <ul>
-                    {row.points.map((point) => <li key={point}>{point}</li>)}
+                    {row.points.map((point) => <li key={point}>{translate(point)}</li>)}
                   </ul>
                 </li>
               ))}

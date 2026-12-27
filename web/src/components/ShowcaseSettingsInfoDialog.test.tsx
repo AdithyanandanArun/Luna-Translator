@@ -2,13 +2,15 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ReactElement, ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { ShowcaseSettingsInfoTopic } from '../lib/showcaseSettingsInfo'
-import { ShowcaseSettingsInfoDialog } from './ShowcaseSettingsInfoDialog'
+import { translateUiLabel, type AppLanguage } from '../lib/i18n'
+import { ShowcaseSettingsInfoButton, ShowcaseSettingsInfoDialog } from './ShowcaseSettingsInfoDialog'
 
 const hooks = vi.hoisted(() => ({
   cursor: 0,
   slots: [] as unknown[],
   effects: [] as Array<{ deps?: unknown[]; cleanup?: (() => void) | void }>,
   effectCursor: 0,
+  language: 'zh-CN' as AppLanguage,
 }))
 
 vi.mock('react', async (importOriginal) => ({
@@ -32,6 +34,10 @@ vi.mock('react', async (importOriginal) => ({
 
 vi.mock('../lib/settingsCatalog', () => ({
   useSettingsCatalog: () => null,
+}))
+
+vi.mock('../lib/AppLanguageProvider', () => ({
+  useAppLanguage: () => ({ translate: (source: string) => translateUiLabel(source, hooks.language) }),
 }))
 
 type Props = {
@@ -79,6 +85,7 @@ describe('ShowcaseSettingsInfoDialog', () => {
   beforeEach(() => {
     hooks.slots = []
     hooks.effects = []
+    hooks.language = 'zh-CN'
   })
 
   it('opens a native modal <dialog> in the top layer and focuses its close button', () => {
@@ -178,5 +185,24 @@ describe('ShowcaseSettingsInfoDialog', () => {
     expect(markup).toContain('<dialog class="showcase-setting-info-overlay"')
     expect(markup).toContain('aria-labelledby="showcase-setting-info-title"')
     expect(markup).toContain('设备模式')
+  })
+
+  it.each(['en', 'de', 'id', 'tr'] as const)('explains the settings in %s, without Chinese text', (language) => {
+    hooks.language = language
+    for (const topic of ['noise', 'tts'] as const) {
+      const markup = renderToStaticMarkup(<>
+        <ShowcaseSettingsInfoButton topic={topic} onOpen={() => undefined} />
+        <ShowcaseSettingsInfoDialog topic={topic} onClose={() => undefined} />
+      </>)
+      // The CSS selects columns by their Chinese data-column names.
+      expect(markup.replace(/ data-column="[^"]*"/g, '')).not.toMatch(/\p{Script=Han}|[{}（）]/u)
+    }
+  })
+
+  it('marks the recommended option and keeps the CSS column names', () => {
+    hooks.language = 'en'
+    const markup = renderToStaticMarkup(<ShowcaseSettingsInfoDialog topic="noise" onClose={() => undefined} />)
+    expect(markup).toContain('<th scope="row">Headset microphone (recommended)</th>')
+    expect(markup).toContain('<th scope="col" data-column="场景">When to use</th>')
   })
 })

@@ -1460,6 +1460,42 @@
   border-bottom: 0;
 }
 
+/* 中文以外的单词较长，窄列会把单词拆开：每个选项改为上下排列，列名显示在内容上方。 */
+.showcase-setting-info-table:not(:lang(zh)),
+.showcase-setting-info-table:not(:lang(zh)) :is(tbody, tr, th, td) {
+  display: block;
+  width: auto;
+}
+
+.showcase-setting-info-table:not(:lang(zh)) thead {
+  display: none;
+}
+
+.showcase-setting-info-table:not(:lang(zh)) tr {
+  padding: 0.08rem 0;
+  border-bottom: 0.01rem solid #eef0ee;
+}
+
+.showcase-setting-info-table:not(:lang(zh)) tr:last-child {
+  border-bottom: 0;
+}
+
+.showcase-setting-info-table:not(:lang(zh)) :is(th, td) {
+  padding: 0.03rem 0;
+  border-bottom: 0;
+}
+
+.showcase-setting-info-table:not(:lang(zh)) td::before {
+  content: attr(data-label);
+  display: block;
+  color: rgba(10, 15, 10, 0.45);
+}
+
+/* 「推荐」列的内容本身已经完整；标在非推荐项上方会被误读成推荐。 */
+.showcase-setting-info-table:not(:lang(zh)) [data-column="推荐"]::before {
+  content: none;
+}
+
 /* ---------- 全屏（手机/平板竖屏）内容区偏移随容器宽度缩放 ----------
    顶栏/语言轨已用 cqw 定位（428 基准），内容区若仍用 px 会在更宽的竖屏上与顶栏重叠。
    基准：198/238（单人）、170/235（双人）→ 46.2617/55.6075、39.7196/54.9065 cqw。 */
