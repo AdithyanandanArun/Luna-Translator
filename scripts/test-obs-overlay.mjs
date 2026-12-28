@@ -189,11 +189,14 @@ try {
       expect(clampedCjk).not.toContain("开头文字");
       expect(Array.from(clampedCjk).length).toBeLessThanOrEqual(55);
 
-      // Each line takes its direction from its own text, so Arabic and Urdu read right to left.
+      // Arabic and Urdu translations read right to left, also when they start with a Latin word.
+      // Other lines take their direction from their own text.
       await openOverlay("&fadeSec=0&maxLines=1");
       for (const [language, text, direction] of [
         ["ar", "يبدأ الاجتماع الساعة 10:30، في القاعة B12.", "rtl"],
+        ["ar", "OpenAI أطلقت نموذج GPT-4.", "rtl"],
         ["ur", "میٹنگ 10:30 بجے کمرہ B12 میں شروع ہوگی۔", "rtl"],
+        ["ur", "OpenAI نے GPT-4 ماڈل جاری کیا۔", "rtl"],
         ["fr", "La réunion commence à 10 h 30, salle B12.", "ltr"],
       ]) {
         send({ type: "session_started", sessionId: `dir-${language}`, targetLanguages: [language] });

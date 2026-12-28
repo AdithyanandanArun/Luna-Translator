@@ -12,3 +12,6 @@ export function readQuickTranscriptDisplay(): TranscriptDisplayMode {
   } catch { return 'bilingual' }
 }
 export function saveQuickTranscriptDisplay(value: TranscriptDisplayMode) { localStorage.setItem(key, value) }
+
+const rtlLanguages = new Set(['ar', 'ur'])
+export const isRTLLanguage = (language: string) => rtlLanguages.has(language)
