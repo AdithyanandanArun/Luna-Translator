@@ -1,3 +1,4 @@
+import { upsertTimedSegment } from '@simultrans/ui-shared/src/lib/transcript'
 import { describe, expect, it } from 'vitest'
 import { buildConsumerHistoryInput, consumerSubtitleTrack, consumerHistorySubtitleCues, consumerHistorySubtitles, consumerHistoryTranscript } from './consumerHistory'
 import { finishedSessionDataFromRecord } from './finishedSessionData'
@@ -30,6 +31,25 @@ describe('saved subtitle timelines', () => {
     ])
     expect(consumerHistorySubtitles(fixture, { content: 'source', format: 'srt' })).toContain('00:00:24,000 --> 00:00:26,000\nBeta.')
     expect(consumerHistorySubtitles(fixture, { content: 'translation', format: 'vtt' })).toContain('00:00:28.000 --> 00:00:29.000\nThree.')
+  })
+
+  it.each(['openai', 'gemini', 'aliyun'])('times the source track of %s by arrival', (provider) => {
+    const sentences = [['Alpha.', 2_000], ['Beta.', 15_000], ['Gamma.', 32_000]] as const
+    let text = ''
+    let segments: ReturnType<typeof upsertTimedSegment> = []
+    for (const [segmentText, receivedAtMs] of sentences) {
+      text = `${text} ${segmentText}`.trim()
+      segments = upsertTimedSegment(segments, { type: 'source_done', text, segmentId: segmentText, segmentText }, receivedAtMs, provider)
+    }
+    const fixture = history([{
+      id: 'community-utterance', layoutLanguage: 'en', startMs: 0, source: text, translations: { en: '' },
+      subtitleTracks: { source: consumerSubtitleTrack(text, segments), translation: undefined },
+    }])
+    expect(consumerHistorySubtitleCues(fixture, { content: 'source' })).toEqual([
+      { text: 'Alpha.', startMs: 2_000, endMs: 12_000 },
+      { text: 'Beta.', startMs: 15_000, endMs: 25_000 },
+      { text: 'Gamma.', startMs: 32_000, endMs: 42_000 },
+    ])
   })
 
   it('saves conversation cue offsets without overwriting turn-local audio offsets or duplicating the source', () => {

@@ -3543,6 +3543,8 @@ function DuoShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange }
     rightOutputDeviceId,
     audioDevices.outputSelectionSupported,
   )
+  // OpenAI and Gemini sentences are only timed by arrival, so the two sides are not paired by them.
+  const pairBySentence = provider !== 'openai' && provider !== 'gemini'
   const allLanguageBubbles = useMemo(() => {
     const sideBubbles = (
       side: 'a' | 'b',
@@ -3560,7 +3562,7 @@ function DuoShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange }
       ]
       const fallbackRows = buildMultilingualShowcaseRows(
         sourceText,
-        sourceSegments,
+        pairBySentence ? sourceSegments : [],
         displayLanguageOrder,
         outputs,
       )
@@ -3577,6 +3579,7 @@ function DuoShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange }
       ...rightTargetLanguages.flatMap(language => sideBubbles('b', rightSourceLanguage, rightTargetLanguages, language, rightSemanticLayouts, rightSession.sourceText, rightSession.sourceSegments, rightSession.outputs)),
     ]
   }, [
+    pairBySentence,
     leftSemanticLayouts,
     leftTargetLanguages,
     leftSourceLanguage,

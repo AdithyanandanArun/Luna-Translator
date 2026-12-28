@@ -744,6 +744,9 @@ export function upsertTranslationDisplayUnit(
   return next
 }
 
+// These providers send finished sentences without a start and end time, so the arrival time is used.
+const providersWithoutTimeline = new Set(['aliyun', 'openai', 'gemini'])
+
 export function upsertTimedSegment(
   current: TimedTranscriptSegment[],
   event: ServerEvent,
@@ -769,7 +772,7 @@ export function upsertTimedSegment(
     && event.endMs >= event.startMs
   )
   const hasClientEstimate = (
-    (provider === 'aliyun' || isFixedCloneProvider(provider || ''))
+    (providersWithoutTimeline.has(provider || '') || isFixedCloneProvider(provider || ''))
     && (event.type === 'source_done' || event.type === 'translation_done')
     && Boolean(text)
     && typeof receivedAtMs === 'number'
