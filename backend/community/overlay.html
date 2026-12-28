@@ -371,10 +371,11 @@
         }
       }
 
-      function visibleEntries(state, keyPrefix) {
+      function visibleEntries(state, keyPrefix, language) {
         const list = state.items.map((item) => ({
           key: keyPrefix ? keyPrefix + item.seq : item.seq,
           order: item.order,
+          language,
           text: item.text,
           draft: false
         }));
@@ -383,6 +384,7 @@
           list.push({
             key: keyPrefix ? keyPrefix + state.nextSeq : state.nextSeq,
             order: state.draftOrder || Number.MAX_SAFE_INTEGER,
+            language,
             text: state.draft,
             draft: true
           });
@@ -393,22 +395,22 @@
       function visibleTranslationEntries() {
         if (normalizedLang) {
           const target = translationStates.get(normalizedLang) || translationStates.get("");
-          return target ? visibleEntries(target, "") : [];
+          return target ? visibleEntries(target, "", normalizedLang) : [];
         }
         if (translationStates.size === 0) return [];
         if (translationStates.size === 1) {
-          const only = translationStates.values().next().value;
-          return visibleEntries(only, "");
+          const [onlyLang, only] = translationStates.entries().next().value;
+          return visibleEntries(only, "", onlyLang);
         }
         const merged = [];
         for (const [langKey, st] of translationStates.entries()) {
-          merged.push(...visibleEntries(st, "t:" + langKey + ":"));
+          merged.push(...visibleEntries(st, "t:" + langKey + ":", langKey));
         }
         merged.sort((a, b) => a.order - b.order);
         return merged.slice(-maxLines);
       }
 
-      function setLine(item, className, text) {
+      function setLine(item, className, text, language) {
         let el = item.querySelector("." + className);
         if (!text) {
           if (el) el.remove();
@@ -417,10 +419,12 @@
         if (!el) {
           el = document.createElement("div");
           el.className = className;
-          el.dir = "auto"; // Arabic and Urdu captions read right to left
           // The source line always comes first.
           if (className === "source-line") item.prepend(el); else item.appendChild(el);
         }
+        // Arabic and Urdu read right to left, also when a line starts with a Latin name.
+        const dir = language === "ar" || language === "ur" ? "rtl" : "auto";
+        if (el.dir !== dir) el.dir = dir;
         if (el.textContent !== text) el.textContent = text;
       }
 
@@ -479,7 +483,7 @@
           const className = "caption-item" + (draft ? " draft" : "");
           if (item.className !== className) item.className = className;
           setLine(item, "source-line", showSource && row.sEntry ? row.sEntry.text : "");
-          setLine(item, "translation-line", row.tEntry ? row.tEntry.text : "");
+          setLine(item, "translation-line", row.tEntry ? row.tEntry.text : "", row.tEntry ? row.tEntry.language : "");
         }
 
         if (rowCount === 0) {

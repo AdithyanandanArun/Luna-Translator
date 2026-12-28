@@ -1,5 +1,5 @@
 import { CommunityAudioContext } from '../components/CommunityAudioInput'
-import { TRANSCRIPT_DISPLAY_OPTIONS, readQuickTranscriptDisplay, saveQuickTranscriptDisplay, type TranscriptDisplayMode } from '../lib/transcriptDisplay'
+import { TRANSCRIPT_DISPLAY_OPTIONS, readQuickTranscriptDisplay, saveQuickTranscriptDisplay, isRTLLanguage, type TranscriptDisplayMode } from '../lib/transcriptDisplay'
 import { SpeakInvitationBar } from '../components/SpeakInvitationBar'
 import { AppSettingsDrawer } from '../components/AppSettingsDrawer'
 import { QuickAudioSettings } from '../components/QuickAudioSettings'
@@ -406,8 +406,6 @@ export const displayLanguageName = (language: string, chinese: boolean) => (
   (chinese ? chineseLanguageNames[language] : '') || languageNames[language] || language
 )
 // 从右往左书写的输出语言：译文 strong 设 dir="rtl"、按钮加 canary-script is-rtl；样式见 showcase-multilingual.css。
-const rtlLanguages = new Set(['ar', 'ur'])
-export const isRTLLanguage = (language: string) => rtlLanguages.has(language)
 const directionLanguageLabel = (language: string) => language === 'auto'
   ? '自动'
   : languageLabels[language] || language

@@ -48,6 +48,14 @@ describe('HistorySearchView', () => {
     expect(out).toContain('1 处匹配')
   })
 
+  it('shows Arabic and Urdu translations right to left when they start with a Latin word', () => {
+    const translations = { ar: 'OpenAI أطلقت نموذج GPT-4.', ur: 'OpenAI نے GPT-4 ماڈل جاری کیا۔', en: 'OpenAI released GPT-4.' }
+    const out = html(view('OpenAI', { segments: [{ id: 'a', key: 'a', sessionId: 's1', source: 'OpenAI', translations }] }))
+    expect(out).toContain('lang="ar" dir="rtl"')
+    expect(out).toContain('lang="ur" dir="rtl"')
+    expect(out).toContain('lang="en" dir="auto"')
+  })
+
   it('shows the no-match message without rendering an empty list', () => {
     const out = html(view('zzz'))
     expect(out).toContain('没有找到匹配内容')
