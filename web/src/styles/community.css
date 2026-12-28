@@ -100,7 +100,8 @@
 .community-app .canary-finish-control img { filter: brightness(0) invert(1); }
 .community-app .showcase-multilingual-device.canary-workspace .showcase-row-languages--docked button.is-active { background: #267456; }
 .community-app .showcase-multilingual-device.canary-workspace .showcase-multilingual-row--featured :is(.realtime-showcase-source, .showcase-translation-line.is-primary) { color: #267456 !important; }
-.community-app .canary-workspace .showcase-session-share > button { background: #000; color: white; }
+.community-app .canary-workspace .showcase-session-share > button { padding-inline: 12px; background: #000; color: white; }
+.community-app .canary-workspace .showcase-session-share > button img { filter: brightness(0) invert(1); }
 .community-app .home-conversation-panel { background: white; }
 .community-app .home-conversation-panel.is-active { background: #267456; }
 .community-app .showcase-scene--conversation .showcase-session-action--complete { background: #000; color: white; }
