@@ -4,6 +4,7 @@ import { activeConsumerHistoryShare, consumerHistoryCheckpointOwner, createConsu
 import { forgetLiveShare, type ShareLink } from '../hooks/useLiveSharing'
 import { SessionShareDialog } from './SessionShareDialog'
 import { ShowcaseConfirmDialog } from './ShowcaseConfirmDialog'
+import { useAppLanguage } from '../lib/AppLanguageProvider'
 
 type RecordShareProps = { historyId: string; sessionId: string; saving: boolean; onResolved: (id: string) => void }
 function subscribeAccount(listener: () => void) {
@@ -21,6 +22,7 @@ export function ConsumerRecordShare(props: RecordShareProps) {
 }
 
 function RecordShareControls({ historyId, sessionId, saving, onResolved }: RecordShareProps) {
+  const { translate } = useAppLanguage()
   const [link, setLink] = useState<ShareLink>()
   const [revokedLink, setRevokedLink] = useState<ShareLink>()
   const [open, setOpen] = useState(false)
@@ -111,16 +113,16 @@ function RecordShareControls({ historyId, sessionId, saving, onResolved }: Recor
         { label: '取消', onClick: () => { setConfirm(false); requestAnimationFrame(() => trigger.current?.focus()) } },
         { label: '确认分享', primary: true, onClick: () => { void create() } },
       ]}>
-      <p>分享后任何人可通过链接查看本次原文与译文，并播放录音原音和译文音频，链接 30 天后自动失效。</p>
+      <p>{translate('分享后任何人可通过链接查看本次原文与译文，并播放录音原音和译文音频，链接 30 天后自动失效。')}</p>
     </ShowcaseConfirmDialog>
     <SessionShareDialog canary link={open ? link || revokedLink : undefined} revoked={Boolean(revokedLink)}
       revoking={revoking} onRevoke={() => { void revoke() }} revokeNotice={notice}
       onClose={() => { setOpen(false); trigger.current?.focus() }} />
-    <button ref={trigger} type="button" aria-label={link ? '分享中，点击分享' : '点击分享'} aria-busy={busy} disabled={busy || revoking}
+    <button ref={trigger} type="button" aria-label={translate(link ? '分享中，点击分享' : '点击分享')} aria-busy={busy} disabled={busy || revoking}
       onClick={() => { void show() }}>
       {!saving && !busy && <img src="/showcase/share.svg" alt="" aria-hidden="true" />}
-      {saving ? '保存中…' : busy ? '正在处理…' : link ? '分享中' : '分享'}
+      {translate(saving ? '保存中…' : busy ? '正在处理…' : link ? '分享中' : '分享')}
     </button>
-    {notice && !open && <span className="showcase-session-share-toast" role="status">{notice}</span>}
+    {notice && !open && <span className="showcase-session-share-toast" role="status">{translate(notice)}</span>}
   </div>
 }
