@@ -32,6 +32,7 @@ import type { DuoShowcaseBubble, MultilingualShowcaseRow } from '../lib/multilin
 import type { HistoryAudioArchive } from '@simultrans/ui-shared/src/historyAudio'
 import { HistorySessionSummary } from './HistorySessionSummary'
 import { useHistoryTitle } from '../hooks/useHistoryTitle'
+import { useAppLanguage } from '../lib/AppLanguageProvider'
 import { createConsumerShareLink, type ConsumerHistoryTitle } from '../lib/consumerHistory'
 import type { SessionSettings } from '../lib/sessionSettings'
 import { asrDisplayText } from '../lib/showcaseTranscript'
@@ -134,13 +135,14 @@ export function FinishedSessionView({
     }
   }, [archives, capture, data])
   const fontSize = useMemo(readShowcaseFontSize, [])
-  const summaryLanguages = data.targetLanguages.map((language) => chineseLanguageNames[language] || languageNames[language] || language).join(' / ')
+  const { translate } = useAppLanguage()
+  const summaryLanguages = data.targetLanguages.map((language) => translate(chineseLanguageNames[language] || languageNames[language] || language)).join(' / ')
   const recordedAt = formatRecordedAt(data.createdAt)
   // 会议记录的摘要与 App 一样多写发言人数。
   const speakers = meeting && data.meetingSpeakerCount ? ` · 发言人 ${data.meetingSpeakerCount} 位` : ''
   const summary = (
     <HistorySessionSummary context={{ ...data, ...title }} duration={typeof data.durationMs === 'number' ? formatShowcaseDuration(data.durationMs) : undefined}>
-      输出语言 {summaryLanguages}{speakers}{recordedAt ? ` · ${recordedAt}` : ''}
+      {translate('输出语言')} {summaryLanguages}{speakers}{recordedAt ? ` · ${recordedAt}` : ''}
     </HistorySessionSummary>
   )
   const frameProps = {

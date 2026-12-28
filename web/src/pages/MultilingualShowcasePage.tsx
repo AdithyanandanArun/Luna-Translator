@@ -1689,7 +1689,7 @@ export function ShowcaseFrame({
       className="realtime-showcase-page showcase-multilingual-page"
       aria-labelledby="multilingual-showcase-title"
     >
-      <h1 id="multilingual-showcase-title" className="realtime-showcase-sr-only">{homeModes ? `同声传译 · ${HOME_MODE_OPTIONS.map(option => option.label).join('、')}` : '多语与双人竖屏同传'}</h1>
+      <h1 id="multilingual-showcase-title" className="realtime-showcase-sr-only">{homeModes ? `同声传译 · ${HOME_MODE_OPTIONS.map(option => option.label).join('、')}` : translate('多语与双人竖屏同传')}</h1>
       <div ref={workspaceRef} className={`realtime-showcase-device realtime-showcase-device--${welcome ? 'welcome' : status} showcase-multilingual-device showcase-multilingual-device--${mode} showcase-font-size--${fontSize}${homeModes ? ' showcase-has-home-modes' : ''}${scene ? ` showcase-scene--${scene}` : ''}${communityLayout ? ' canary-workspace' : ''}${invitationVisible ? ' canary-speak-invitation' : ''}`}
         style={invitationVisible ? { '--invitation-height': `${invitationHeight || 52}px` } as CSSProperties : undefined}>
         <div className="realtime-showcase-landscape" aria-hidden="true" />
@@ -3033,7 +3033,7 @@ function SoloShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange,
           />)}
           {finishedView && (
             <HistorySessionSummary context={{ mode: 'solo', scene, ...historyTitle }} duration={finishedDurationMs !== null ? formatShowcaseDuration(finishedDurationMs) : undefined}>
-                输出语言 {targetLanguages.map((language) => chineseLanguageNames[language] || languageNames[language] || language).join(' / ')}
+                {translate('输出语言')} {targetLanguages.map((language) => translate(chineseLanguageNames[language] || languageNames[language] || language)).join(' / ')}
                 {consumerQuota ? ` · ${consumerQuotaLabel(consumerQuota)}` : ''}
             </HistorySessionSummary>
           )}
@@ -4263,7 +4263,7 @@ function DuoShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange }
           />
           {finishedView && (
             <HistorySessionSummary context={{ mode: 'duo', ...historyTitle }} duration={finishedDurationMs !== null ? formatShowcaseDuration(finishedDurationMs) : undefined}>
-                输出语言 {[...new Set([...leftTargetLanguages, ...rightTargetLanguages])].map((language) => chineseLanguageNames[language] || languageNames[language] || language).join(' / ')}
+                {translate('输出语言')} {[...new Set([...leftTargetLanguages, ...rightTargetLanguages])].map((language) => translate(chineseLanguageNames[language] || languageNames[language] || language)).join(' / ')}
                 {consumerQuota ? ` · ${consumerQuotaLabel(consumerQuota)}` : ''}
             </HistorySessionSummary>
           )}

@@ -19,6 +19,7 @@ import { trackProduct } from '@simultrans/ui-shared/src/lib/productAnalytics'
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
 import { hasHistoryAudioSamples, type HistoryAudioArchive } from '@simultrans/ui-shared/src/historyAudio'
 import { useActionToast } from './ActionToast'
+import { useAppLanguage } from '../lib/AppLanguageProvider'
 import { useCanaryMobileDesign } from '../lib/canaryDesign'
 import { displayLanguageName } from '../pages/MultilingualShowcasePage'
 import '../styles/session-audio-downloads.css'
@@ -68,6 +69,7 @@ export type AudioPlayerPillProps = {
 
 /** 纯展示的播放胶囊：不含 <audio>，方便 renderToStaticMarkup 直接断言标记。 */
 export function AudioPlayerPill({ label, url, filename, playing, currentTime, duration, rate, onToggle, onSeekFraction, onSeekBy, onCycleRate, onDownload }: AudioPlayerPillProps) {
+  const { translate } = useAppLanguage()
   const percent = progressPercent(currentTime, duration)
   const hasDuration = Number.isFinite(duration) && duration > 0
   const seekFromPointer = (event: MouseEvent<HTMLDivElement>) => {
@@ -91,7 +93,7 @@ export function AudioPlayerPill({ label, url, filename, playing, currentTime, du
         <button
           type="button"
           className="session-audio-play"
-          aria-label={`${playing ? '暂停' : '播放'}${label}`}
+          aria-label={translate(playing ? '暂停{label}' : '播放{label}').replace('{label}', label)}
           aria-pressed={playing}
           onClick={onToggle}
         >
@@ -104,7 +106,7 @@ export function AudioPlayerPill({ label, url, filename, playing, currentTime, du
           className="session-audio-progress"
           role="slider"
           tabIndex={0}
-          aria-label={`${label}进度`}
+          aria-label={translate('{label}进度').replace('{label}', label)}
           aria-valuemin={0}
           aria-valuemax={hasDuration ? Math.round(duration) : 0}
           aria-valuenow={hasDuration ? Math.round(Math.min(currentTime, duration)) : 0}
@@ -119,14 +121,14 @@ export function AudioPlayerPill({ label, url, filename, playing, currentTime, du
         <button
           type="button"
           className="session-audio-rate"
-          aria-label={`播放速度 ${formatPlaybackRate(rate)}`}
+          aria-label={`${translate('播放速度')} ${formatPlaybackRate(rate)}`}
           onClick={onCycleRate}
         >
           {formatPlaybackRate(rate)}
         </button>
       </div>
       {url
-        ? <a className="session-audio-download" href={url} download={filename} aria-label={`下载${label}`} onClick={onDownload}>
+        ? <a className="session-audio-download" href={url} download={filename} aria-label={translate('下载{label}').replace('{label}', label)} onClick={onDownload}>
             <img src="/showcase/download.svg" alt="" aria-hidden="true" />
           </a>
         : <span className="session-audio-download is-pending" aria-hidden="true">
@@ -137,6 +139,7 @@ export function AudioPlayerPill({ label, url, filename, playing, currentTime, du
 }
 
 function AudioTrack({ blob, label, filename, onDownload }: { blob: Blob; label: string; filename: string; onDownload: () => void }) {
+  const { translate } = useAppLanguage()
   const [url, setUrl] = useState('')
   const audioRef = useRef<HTMLAudioElement>(null)
   const [playing, setPlaying] = useState(false)
@@ -216,7 +219,7 @@ function AudioTrack({ blob, label, filename, onDownload }: { blob: Blob; label: 
           preload="metadata"
           src={url}
           tabIndex={-1}
-          aria-label={`${label}完整音频`}
+          aria-label={translate('{label}完整音频').replace('{label}', label)}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onEnded={() => setPlaying(false)}
@@ -241,43 +244,44 @@ export function SessionAudioDownloads({ archives, sessionIds, playingKey, onPlay
   onPlay: () => void
 }) {
   const container = useRef<HTMLElement>(null)
+  const { translate } = useAppLanguage()
   const { toast, showToast } = useActionToast()
   // 音轨名里的语言：Canary 手机版写中文名（阿拉伯语译文音频），其余照旧母语名（العربية译文音频）。
   const chineseNames = useCanaryMobileDesign()
   useEffect(() => {
     if (playingKey) container.current?.querySelectorAll('audio').forEach((audio) => audio.pause())
   }, [playingKey])
-  if (archives === null) return <p className="session-audio-status session-audio-loading" role="status">正在检查可播放内容…</p>
+  if (archives === null) return <p className="session-audio-status session-audio-loading" role="status">{translate('正在检查可播放内容…')}</p>
   const ids = [...new Set(sessionIds.filter(Boolean))]
   const groups = ids.map((sessionId, index) => {
     const archive = archives[sessionId] || {}
-    const side = ids.length > 1 ? `${index === 0 ? '甲' : '乙'}方 · ` : ''
+    const side = ids.length > 1 ? `${translate(index === 0 ? '甲方' : '乙方')} · ` : ''
     const outputs = Object.entries(archive.outputs || {}).filter(([, blob]) => hasHistoryAudioSamples(blob))
     const tracks = [
-      ...(hasHistoryAudioSamples(archive.input) ? [{ blob: archive.input, label: `${side}原音频`, filename: `${sessionId}-original.wav` }] : []),
-      ...outputs.map(([language, blob]) => ({ blob, label: `${side}${displayLanguageName(language, chineseNames)}译文音频`, filename: `${sessionId}-translation-${language}.wav` })),
-      ...(outputs.length === 0 && hasHistoryAudioSamples(archive.output) ? [{ blob: archive.output, label: `${side}译文音频`, filename: `${sessionId}-translation.wav` }] : []),
+      ...(hasHistoryAudioSamples(archive.input) ? [{ blob: archive.input, label: `${side}${translate('原音频')}`, filename: `${sessionId}-original.wav` }] : []),
+      ...outputs.map(([language, blob]) => ({ blob, label: `${side}${translate('{language}译文音频').replace('{language}', displayLanguageName(language, chineseNames))}`, filename: `${sessionId}-translation-${language}.wav` })),
+      ...(outputs.length === 0 && hasHistoryAudioSamples(archive.output) ? [{ blob: archive.output, label: `${side}${translate('译文音频')}`, filename: `${sessionId}-translation.wav` }] : []),
     ]
     return { sessionId, tracks }
   }).filter(({ tracks }) => tracks.length > 0)
   if (groups.length === 0) return (
     <div className="session-audio-empty" role="status">
-      <p>本次没有可播放的音频</p>
-      <span>可查看已有文字内容，或重新开始一次同传。</span>
+      <p>{translate('本次没有可播放的音频')}</p>
+      <span>{translate('可查看已有文字内容，或重新开始一次同传。')}</span>
     </div>
   )
   return (
-    <section className="session-audio-downloads" aria-label="完整音频" ref={container} onPlayCapture={(event) => {
+    <section className="session-audio-downloads" aria-label={translate('完整音频')} ref={container} onPlayCapture={(event) => {
       container.current?.querySelectorAll('audio').forEach((audio) => { if (audio !== event.target) audio.pause() })
       trackProduct('history_playback', { result: 'success' })
       onPlay()
     }}>
       <div className="session-audio-title">
-        <h3>完整音频</h3>
+        <h3>{translate('完整音频')}</h3>
       </div>
       <div className="session-audio-tracks">
         {groups.map(({ sessionId, tracks }) => <div key={sessionId} className="session-audio-group">
-          {tracks.map(track => <AudioTrack key={track.filename} {...track} onDownload={() => showToast('已发起音频下载，请查看浏览器下载记录')} />)}
+          {tracks.map(track => <AudioTrack key={track.filename} {...track} onDownload={() => showToast(translate('已发起音频下载，请查看浏览器下载记录'))} />)}
         </div>)}
       </div>
       {toast}
