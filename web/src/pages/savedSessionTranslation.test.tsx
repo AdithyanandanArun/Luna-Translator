@@ -1,13 +1,15 @@
 import type { ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
-import { FinishedSessionView } from '../components/FinishedSessionView'
+import { FinishedSessionView, type FinishedSessionData } from '../components/FinishedSessionView'
+import { HistorySessionSummary } from '../components/HistorySessionSummary'
 import { AudioPlayerPill, SessionAudioDownloads } from '../components/SessionAudioDownloads'
 import { AppLanguageProvider } from '../lib/AppLanguageProvider'
 import { buildConsumerHistoryInput, type ConsumerHistoryRecord } from '../lib/consumerHistory'
 import { finishedSessionDataFromRecord } from '../lib/finishedSessionData'
+import * as sessionLabels from '@simultrans/core/sessionLabels'
 import { translateUiLabel, type AppLanguage } from '../lib/i18n'
-import { ConsumerHistorySettings, ConsumerHistoryTranscriptDownload } from './ConsumerHistoryPage'
+import { ConsumerHistoryListView, ConsumerHistorySettings, ConsumerHistoryTranscriptDownload } from './ConsumerHistoryPage'
 import { chineseLanguageNames } from './MultilingualShowcasePage'
 
 const languages: AppLanguage[] = ['en', 'de', 'id', 'tr']
@@ -51,6 +53,44 @@ describe('saved session page translation', () => {
 
   it.each(languages)('has every language name in %s', (language) => {
     expect(Object.values(chineseLanguageNames).filter(name => chinese.test(translateUiLabel(name, language)))).toEqual([])
+  })
+
+  it.each(languages)('has every scene, title and setting name in %s', (language) => {
+    const labels = [
+      sessionLabels.TTS_MODEL_LABELS, sessionLabels.NOISE_PRESET_LABELS, sessionLabels.SERVICE_LABELS,
+      sessionLabels.VAD_LOUDNESS_MODE_LABELS, sessionLabels.VOICE_MODE_LABELS, sessionLabels.FONT_SIZE_LABELS,
+    ].flatMap(table => Object.values(table)).concat('保留原声音色', '系统音色', '译音')
+    expect(labels.filter(label => chinese.test(translateUiLabel(label, language)))).toEqual([])
+
+    for (const context of [{ title: '同传记录' }, { mode: 'solo' }, { mode: 'duo' }, ...['listen', 'speak', 'conversation', 'meeting'].map(scene => ({ scene }))]) {
+      expect(html(language, <HistorySessionSummary context={context} />)).not.toMatch(chinese)
+    }
+  })
+
+  it.each(languages)('translates combined values in %s', (language) => {
+    const combined = {
+      ...record, title: '同传记录',
+      settings: { ...record.settings, targetLanguages: ['zh', 'de'], audio: { route: 'speaker', captureSource: 'mic', scoWaitMs: 5 } },
+      devices: { inputs: [{ side: 'a', label: 'Mic 1' }, { side: 'b', label: 'Mic 2' }], outputs: [{ side: 'shared', label: 'Speaker' }] },
+    } as ConsumerHistoryRecord
+    const settings = html(language, <ConsumerHistorySettings record={combined} />)
+    expect(settings).toContain(`${translateUiLabel('中文', language)} / Deutsch`)
+    expect(settings).toContain(`${translateUiLabel('甲方', language)}: Mic 1; ${translateUiLabel('乙方', language)}: Mic 2`)
+    expect(settings).not.toMatch(chinese)
+
+    const list = html(language, <ConsumerHistoryListView records={[combined]} ongoing={null} chineseNames />)
+    expect(list).toContain(translateUiLabel('阿拉伯语', language))
+    expect(list).not.toMatch(chinese)
+
+    const meeting = { ...finishedSessionDataFromRecord(record), scene: 'meeting', meetingRows: [], meetingSpeakerCount: 3 } as FinishedSessionData
+    const summary = html(language, <FinishedSessionView data={meeting} archives={null} readOnly />).match(/<div class="showcase-finished-summary[\s\S]*?<\/div>/)?.[0]
+    expect(summary).toContain(': 3')
+    expect(summary).not.toMatch(chinese)
+  })
+
+  it('keeps the Chinese settings as they were', () => {
+    const devices = { inputs: [{ side: 'a', label: 'Mic 1' }, { side: 'b', label: 'Mic 2' }], outputs: [] }
+    expect(html('zh-CN', <ConsumerHistorySettings record={{ ...record, devices } as unknown as ConsumerHistoryRecord} />)).toContain('甲：Mic 1；乙：Mic 2')
   })
 
   it('names the audio tracks in the app language', () => {

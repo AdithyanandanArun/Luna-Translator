@@ -299,7 +299,7 @@ function useConsumerHistoryTracks(record: ConsumerHistoryRecord) {
 // 会话设置折叠区（docs/session-settings-history-plan.md §二）。旧记录不带
 // settings 时整块隐藏；每一行只在对应值上报过时出现，避免把「未记录」显示成
 // 「关闭」。traceId 与后端 trace / 客户端日志同键，故给一个复制入口。
-export function consumerHistorySettingsRows(record: ConsumerHistoryRecord): Array<[string, string]> {
+export function consumerHistorySettingsRows(record: ConsumerHistoryRecord, translate = (label: string) => label): Array<[string, string]> {
   const settings = record.settings
   if (!settings) return []
   const targetLanguages = settings.targetLanguages?.filter(Boolean) || []
@@ -317,10 +317,10 @@ export function consumerHistorySettingsRows(record: ConsumerHistoryRecord): Arra
     ['声音克隆', sessionSettingsToggleLabel(settings.voiceClone)],
     ['音色模式', sessionSettingsVoiceModeLabel(settings.voiceMode)],
     ['显示字号', sessionSettingsFontSizeLabel(settings.fontSize)],
-    ['麦克风', record.devices ? formatHistoryDevices(record.devices, 'inputs') : undefined],
-    ['播放设备', record.devices ? formatHistoryDevices(record.devices, 'outputs') : undefined],
+    ['麦克风', record.devices ? formatHistoryDevices(record.devices, 'inputs', translate) : undefined],
+    ['播放设备', record.devices ? formatHistoryDevices(record.devices, 'outputs', translate) : undefined],
     ['客户端版本', sessionSettingsClientLabel(settings.client)],
-    ['音频', sessionSettingsAudioLabel(settings.audio)],
+    ['音频', sessionSettingsAudioLabel(settings.audio, translate)],
   ]
   return rows.flatMap(([label, value]) => (value ? [[label, value] as [string, string]] : []))
 }
@@ -329,7 +329,7 @@ export function ConsumerHistorySettings({ record }: { record: ConsumerHistoryRec
   const { translate } = useAppLanguage()
   const [copyNotice, setCopyNotice] = useState('')
   const simplified = useCanaryMobileDesign()
-  const rows = simplified ? consumerSessionSummaryRows(record.settings as unknown as Record<string, unknown> | undefined, historySceneLabel(record), code => historyLanguageName(code, true)) : consumerHistorySettingsRows(record)
+  const rows = simplified ? consumerSessionSummaryRows(record.settings as unknown as Record<string, unknown> | undefined, historySceneLabel(record), code => historyLanguageName(code, true)) : consumerHistorySettingsRows(record, translate)
   const traceId = record.traceId?.trim() || ''
   if (rows.length === 0 && (simplified || !traceId)) return null
 
@@ -351,7 +351,7 @@ export function ConsumerHistorySettings({ record }: { record: ConsumerHistoryRec
             {rows.map(([label, value]) => (
               <tr key={label}>
                 <th scope="row">{translate(label)}</th>
-                <td>{value.split(' · ').map(translate).join(' · ')}</td>
+                <td>{value.split(/( · | \/ )/).map(translate).join('')}</td>
               </tr>
             ))}
           </tbody>
@@ -630,6 +630,10 @@ function ConsumerHistoryListPage() {
  */
 export function ConsumerHistoryListView({ records, ongoing, chineseNames, clampTitles = canaryDesignEnabled() }: { records: ConsumerHistorySummary[]; ongoing: ActiveMeetingLookup | null; chineseNames: boolean; clampTitles?: boolean }) {
   const { translate } = useAppLanguage()
+  const languageName = (code: string) => {
+    const name = historyLanguageName(code, chineseNames)
+    return chineseNames ? translate(name) : name
+  }
   const listed = consumerHistoryVisibleRecords(records, ongoing)
   const { today, earlier } = splitConsumerHistoryByDate(listed)
   // 卡片（Figma Frame 2147226380）：行1 时间 + 时长，行2 模式图标/文案 + 目标语言母语名（Canary 为中文名）。
@@ -640,9 +644,9 @@ export function ConsumerHistoryListView({ records, ongoing, chineseNames, clampT
         return (
           <li className="consumer-history-entry" key={record.id}>
             <a className="consumer-history-entry-link" href={`/history/${encodeURIComponent(record.id)}`} onClick={event => rememberConsumerHistoryScroll(event, record.id)}>
-              <strong className="consumer-history-entry-title">{historyShortTitle(record, clampTitles)}</strong>
+              <strong className="consumer-history-entry-title">{translate(historyShortTitle(record, clampTitles))}</strong>
               <span className="consumer-history-entry-head">
-                <time className="consumer-history-entry-time" dateTime={record.createdAt}>{formatShareTimestamp(record.createdAt) || '时间未知'}</time>
+                <time className="consumer-history-entry-time" dateTime={record.createdAt}>{formatShareTimestamp(record.createdAt) || translate('时间未知')}</time>
                 <span className="consumer-history-entry-duration">{formatShareDuration(record.durationMs)}</span>
               </span>
               <span className="consumer-history-entry-foot">
@@ -651,7 +655,7 @@ export function ConsumerHistoryListView({ records, ongoing, chineseNames, clampT
                   {consumerHistoryModeLabel(record).split(' · ').map(translate).join(' · ')}
                   {canaryDesignEnabled() && activeConsumerHistoryShare(record.share) && <span className="consumer-history-share-badge" style={ongoingBadgeStyle}>分享中</span>}
                 </span>
-                <span className="consumer-history-entry-languages">{targets.map(code => historyLanguageName(code, chineseNames)).join(' / ') || translate('未知语言')}</span>
+                <span className="consumer-history-entry-languages">{targets.map(languageName).join(' / ') || translate('未知语言')}</span>
               </span>
             </a>
           </li>

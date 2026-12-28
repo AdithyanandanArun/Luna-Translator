@@ -253,13 +253,17 @@ export function SessionAudioDownloads({ archives, sessionIds, playingKey, onPlay
   }, [playingKey])
   if (archives === null) return <p className="session-audio-status session-audio-loading" role="status">{translate('正在检查可播放内容…')}</p>
   const ids = [...new Set(sessionIds.filter(Boolean))]
+  const languageName = (language: string) => {
+    const name = displayLanguageName(language, chineseNames)
+    return chineseNames ? translate(name) : name
+  }
   const groups = ids.map((sessionId, index) => {
     const archive = archives[sessionId] || {}
     const side = ids.length > 1 ? `${translate(index === 0 ? '甲方' : '乙方')} · ` : ''
     const outputs = Object.entries(archive.outputs || {}).filter(([, blob]) => hasHistoryAudioSamples(blob))
     const tracks = [
       ...(hasHistoryAudioSamples(archive.input) ? [{ blob: archive.input, label: `${side}${translate('原音频')}`, filename: `${sessionId}-original.wav` }] : []),
-      ...outputs.map(([language, blob]) => ({ blob, label: `${side}${translate('{language}译文音频').replace('{language}', displayLanguageName(language, chineseNames))}`, filename: `${sessionId}-translation-${language}.wav` })),
+      ...outputs.map(([language, blob]) => ({ blob, label: `${side}${translate('{language}译文音频').replace('{language}', languageName(language))}`, filename: `${sessionId}-translation-${language}.wav` })),
       ...(outputs.length === 0 && hasHistoryAudioSamples(archive.output) ? [{ blob: archive.output, label: `${side}${translate('译文音频')}`, filename: `${sessionId}-translation.wav` }] : []),
     ]
     return { sessionId, tracks }

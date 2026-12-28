@@ -13,7 +13,7 @@ export function HistorySessionSummary({ context, duration, children }: {
   const title = historyShortTitle(context)
   return (
     <div className="showcase-finished-summary showcase-history-summary" aria-label={translate('本次同传概要')}>
-      <strong title={historyDisplayTitle(context)}>{title}</strong>
+      <strong title={translate(historyDisplayTitle(context))}>{translate(title)}</strong>
       <span>{translate(historySceneLabel(context))}{duration && <> · {duration}</>}{children && <> · {children}</>}</span>
     </div>
   )

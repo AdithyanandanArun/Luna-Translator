@@ -75,13 +75,13 @@ export const formatShareDuration = (durationMs: number) => {
   return [hours, minutes, seconds % 60].map((value) => String(value).padStart(2, '0')).join(':')
 }
 
-export function formatHistoryDevices(devices: ConsumerHistoryRecord['devices'], kind: 'inputs' | 'outputs') {
+export function formatHistoryDevices(devices: ConsumerHistoryRecord['devices'], kind: 'inputs' | 'outputs', translate = (label: string) => label) {
   const sideLabels = { a: '甲', b: '乙', shared: '共享' }
   const values = devices?.[kind] || []
-  if (values.length === 0) return '未记录'
+  if (values.length === 0) return translate('未记录')
   return values.map((device) => (
-    device.side ? `${sideLabels[device.side]}：${device.label}` : device.label
-  )).join('；')
+    device.side ? `${translate(`${sideLabels[device.side]}：`)}${device.label}` : device.label
+  )).join(translate('；'))
 }
 
 // 拉取并归一化分享数据。UI 映射约定：

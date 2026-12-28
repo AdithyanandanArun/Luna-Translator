@@ -192,15 +192,15 @@ export function sessionSettingsClientLabel(client?: SessionSettingsClient) {
 }
 
 /** 音频 folds the App-only diagnostics into one line; Web sessions omit it. */
-export function sessionSettingsAudioLabel(audio?: SessionSettingsAudio) {
+export function sessionSettingsAudioLabel(audio?: SessionSettingsAudio, translate = (label: string) => label) {
   if (!audio) return undefined
   const parts = [
-    text(audio.route) && `链路 ${text(audio.route)}`,
-    text(audio.captureSource) && `采集源 ${text(audio.captureSource)}`,
+    text(audio.route) && `${translate('链路')} ${text(audio.route)}`,
+    text(audio.captureSource) && `${translate('采集源')} ${text(audio.captureSource)}`,
     text(audio.aec) && `AEC ${text(audio.aec)}`,
     text(audio.ns) && `NS ${text(audio.ns)}`,
     text(audio.scoState) && `SCO ${text(audio.scoState)}`,
-    number(audio.scoWaitMs) !== undefined && `SCO 等待 ${audio.scoWaitMs}ms`,
+    number(audio.scoWaitMs) !== undefined && `${translate('SCO 等待')} ${audio.scoWaitMs}ms`,
   ].filter((part): part is string => Boolean(part))
   return parts.length > 0 ? parts.join(' · ') : undefined
 }

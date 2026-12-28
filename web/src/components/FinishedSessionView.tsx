@@ -139,7 +139,7 @@ export function FinishedSessionView({
   const summaryLanguages = data.targetLanguages.map((language) => translate(chineseLanguageNames[language] || languageNames[language] || language)).join(' / ')
   const recordedAt = formatRecordedAt(data.createdAt)
   // 会议记录的摘要与 App 一样多写发言人数。
-  const speakers = meeting && data.meetingSpeakerCount ? ` · 发言人 ${data.meetingSpeakerCount} 位` : ''
+  const speakers = meeting && data.meetingSpeakerCount ? ` · ${translate('发言人 {count} 位').replace('{count}', String(data.meetingSpeakerCount))}` : ''
   const summary = (
     <HistorySessionSummary context={{ ...data, ...title }} duration={typeof data.durationMs === 'number' ? formatShowcaseDuration(data.durationMs) : undefined}>
       {translate('输出语言')} {summaryLanguages}{speakers}{recordedAt ? ` · ${recordedAt}` : ''}
