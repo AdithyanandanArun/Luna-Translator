@@ -165,7 +165,8 @@ function saveTextFile(text: string, filename: string, type: string) {
 const SUBTITLE_CONTENT_OPTIONS: Array<[SubtitleContent, string]> = [['translation', '译文'], ['source', '原文'], ['bilingual', '双语（原文在上）']]
 const SUBTITLE_MIME: Record<SubtitleFormat, string> = { srt: 'application/x-subrip;charset=utf-8', vtt: 'text/vtt;charset=utf-8' }
 
-function ConsumerHistoryTranscriptDownload({ record }: { record: ConsumerHistoryRecord }) {
+export function ConsumerHistoryTranscriptDownload({ record }: { record: ConsumerHistoryRecord }) {
+  const { translate } = useAppLanguage()
   const transcript = useMemo(() => consumerHistoryTranscript(record), [record])
   const [selectedLanguage, setSelectedLanguage] = useState(record.targetLanguage)
   const [subtitleContent, setSubtitleContent] = useState<SubtitleContent>('translation')
@@ -179,8 +180,8 @@ function ConsumerHistoryTranscriptDownload({ record }: { record: ConsumerHistory
 
   function download() {
     const text = [
-      transcript.source && `原文\n${transcript.source}`,
-      translation && language && `译文（${historyLanguageName(language, true)}）\n${translation}`,
+      transcript.source && `${translate('原文')}\n${transcript.source}`,
+      translation && language && `${translate('译文（{language}）').replace('{language}', translate(historyLanguageName(language, true)))}\n${translation}`,
     ].filter(Boolean).join('\n\n')
     saveTextFile(text, `luna-transcript-${record.id}.txt`, 'text/plain;charset=utf-8')
   }
@@ -197,21 +198,21 @@ function ConsumerHistoryTranscriptDownload({ record }: { record: ConsumerHistory
     <div className="consumer-history-export">
       {transcript.translations.size > 1 && (
         <label>
-          导出译文语言
+          {translate('导出译文语言')}
           <select value={language} onChange={event => setSelectedLanguage(event.target.value)}>
-            {[...transcript.translations.keys()].map(code => <option key={code} value={code}>{historyLanguageName(code, true)}</option>)}
+            {[...transcript.translations.keys()].map(code => <option key={code} value={code}>{translate(historyLanguageName(code, true))}</option>)}
           </select>
         </label>
       )}
-      <button type="button" className="consumer-history-retry" onClick={download}>下载会话文本</button>
+      <button type="button" className="consumer-history-retry" onClick={download}>{translate('下载会话文本')}</button>
       <label>
-        字幕内容
+        {translate('字幕内容')}
         <select value={subtitleContent} onChange={event => setSubtitleContent(event.target.value as SubtitleContent)}>
-          {SUBTITLE_CONTENT_OPTIONS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          {SUBTITLE_CONTENT_OPTIONS.map(([value, label]) => <option key={value} value={value}>{translate(label)}</option>)}
         </select>
       </label>
-      <button type="button" className="consumer-history-retry" disabled={subtitleCueCount === 0} onClick={() => downloadSubtitles('srt')}>下载 .srt 字幕</button>
-      <button type="button" className="consumer-history-retry" disabled={subtitleCueCount === 0} onClick={() => downloadSubtitles('vtt')}>下载 .vtt 字幕</button>
+      <button type="button" className="consumer-history-retry" disabled={subtitleCueCount === 0} onClick={() => downloadSubtitles('srt')}>{translate('下载 .srt 字幕')}</button>
+      <button type="button" className="consumer-history-retry" disabled={subtitleCueCount === 0} onClick={() => downloadSubtitles('vtt')}>{translate('下载 .vtt 字幕')}</button>
     </div>
   )
 }
@@ -298,7 +299,7 @@ function useConsumerHistoryTracks(record: ConsumerHistoryRecord) {
 // 会话设置折叠区（docs/session-settings-history-plan.md §二）。旧记录不带
 // settings 时整块隐藏；每一行只在对应值上报过时出现，避免把「未记录」显示成
 // 「关闭」。traceId 与后端 trace / 客户端日志同键，故给一个复制入口。
-export function consumerHistorySettingsRows(record: ConsumerHistoryRecord): Array<[string, string]> {
+export function consumerHistorySettingsRows(record: ConsumerHistoryRecord, translate = (label: string) => label): Array<[string, string]> {
   const settings = record.settings
   if (!settings) return []
   const targetLanguages = settings.targetLanguages?.filter(Boolean) || []
@@ -316,10 +317,10 @@ export function consumerHistorySettingsRows(record: ConsumerHistoryRecord): Arra
     ['声音克隆', sessionSettingsToggleLabel(settings.voiceClone)],
     ['音色模式', sessionSettingsVoiceModeLabel(settings.voiceMode)],
     ['显示字号', sessionSettingsFontSizeLabel(settings.fontSize)],
-    ['麦克风', record.devices ? formatHistoryDevices(record.devices, 'inputs') : undefined],
-    ['播放设备', record.devices ? formatHistoryDevices(record.devices, 'outputs') : undefined],
+    ['麦克风', record.devices ? formatHistoryDevices(record.devices, 'inputs', translate) : undefined],
+    ['播放设备', record.devices ? formatHistoryDevices(record.devices, 'outputs', translate) : undefined],
     ['客户端版本', sessionSettingsClientLabel(settings.client)],
-    ['音频', sessionSettingsAudioLabel(settings.audio)],
+    ['音频', sessionSettingsAudioLabel(settings.audio, translate)],
   ]
   return rows.flatMap(([label, value]) => (value ? [[label, value] as [string, string]] : []))
 }
@@ -328,16 +329,16 @@ export function ConsumerHistorySettings({ record }: { record: ConsumerHistoryRec
   const { translate } = useAppLanguage()
   const [copyNotice, setCopyNotice] = useState('')
   const simplified = useCanaryMobileDesign()
-  const rows = simplified ? consumerSessionSummaryRows(record.settings as unknown as Record<string, unknown> | undefined, historySceneLabel(record), code => historyLanguageName(code, true)) : consumerHistorySettingsRows(record)
+  const rows = simplified ? consumerSessionSummaryRows(record.settings as unknown as Record<string, unknown> | undefined, historySceneLabel(record), code => historyLanguageName(code, true)) : consumerHistorySettingsRows(record, translate)
   const traceId = record.traceId?.trim() || ''
   if (rows.length === 0 && (simplified || !traceId)) return null
 
   const copyTraceId = async () => {
     try {
       await copySnapshotLink(traceId)
-      setCopyNotice('trace ID 已复制。')
+      setCopyNotice(translate('trace ID 已复制。'))
     } catch (caught) {
-      setCopyNotice(caught instanceof Error ? caught.message : '无法复制 trace ID。')
+      setCopyNotice(translate(caught instanceof Error ? caught.message : '无法复制 trace ID。'))
     }
   }
 
@@ -349,8 +350,8 @@ export function ConsumerHistorySettings({ record }: { record: ConsumerHistoryRec
           <tbody>
             {rows.map(([label, value]) => (
               <tr key={label}>
-                <th scope="row">{label}</th>
-                <td>{value}</td>
+                <th scope="row">{translate(label)}</th>
+                <td>{value.split(/( · | \/ )/).map(translate).join('')}</td>
               </tr>
             ))}
           </tbody>
@@ -373,10 +374,11 @@ function ConsumerHistoryContent({ record, onRefresh, refreshing, refreshError }:
   const { archives, loading: audioLoading, canRetry: canRetryAudio, retry: retryAudio } = useConsumerHistoryTracks(record)
   const data = useMemo(() => finishedSessionDataFromRecord(record), [record])
   // 删除入口从列表卡片（设计稿无删除按钮）挪到详情页底部：确认 → 删除 → 回列表。
+  const { translate } = useAppLanguage()
   const [deleting, setDeleting] = useState(false)
   const [deleteError, setDeleteError] = useState('')
   const remove = async () => {
-    if (deleting || !window.confirm('删除后，该会话的原文、译文及关联分享将无法恢复。确定删除吗？')) return
+    if (deleting || !window.confirm(translate('删除后，该会话的原文、译文及关联分享将无法恢复。确定删除吗？'))) return
     setDeleting(true)
     setDeleteError('')
     try {
@@ -384,7 +386,7 @@ function ConsumerHistoryContent({ record, onRefresh, refreshing, refreshError }:
       await clearLocalConsumerHistory(record.sessionId)
       window.location.assign('/history')
     } catch (caught) {
-      setDeleteError(caught instanceof Error ? caught.message : '无法删除同传历史记录。')
+      setDeleteError(translate(caught instanceof Error ? caught.message : '无法删除同传历史记录。'))
       setDeleting(false)
     }
   }
@@ -395,17 +397,17 @@ function ConsumerHistoryContent({ record, onRefresh, refreshing, refreshError }:
       backHref={`/history${consumerHistoryReturnHash(record.id)}`}
       extra={(
         <>
-          {record.abnormalExit && <button type="button" className="shared-session-retry" disabled={refreshing} onClick={onRefresh}>{refreshing ? '正在读取后台记录…' : '重新读取后台记录'}</button>}
-          {refreshError && <p role="status">{refreshError} 已保留当前显示的内容。</p>}
+          {record.abnormalExit && <button type="button" className="shared-session-retry" disabled={refreshing} onClick={onRefresh}>{translate(refreshing ? '正在读取后台记录…' : '重新读取后台记录')}</button>}
+          {refreshError && <p role="status">{translate(refreshError)} {translate('已保留当前显示的内容。')}</p>}
           {canRetryAudio && (
             <button type="button" className="shared-session-retry" disabled={audioLoading} onClick={retryAudio}>
-              {audioLoading ? '正在重新检查音频…' : '重新检查音频'}
+              {translate(audioLoading ? '正在重新检查音频…' : '重新检查音频')}
             </button>
           )}
           <ConsumerHistoryTranscriptDownload key={record.id} record={record} />
           <ConsumerHistorySettings record={record} />
           <button type="button" className="consumer-history-delete" disabled={deleting} onClick={() => { void remove() }}>
-            {deleting ? '删除中…' : '删除此记录'}
+            {translate(deleting ? '删除中…' : '删除此记录')}
           </button>
           {deleteError && <p className="consumer-history-delete-error" role="alert">{deleteError}</p>}
         </>
@@ -606,7 +608,7 @@ function ConsumerHistoryListPage() {
         {/* 列表还没出来（或读失败）也先给回到会议的入口。 */}
         {ongoingCard && <div className="consumer-history-sections">{ongoingCard}</div>}
         <div className={`consumer-history-state${state.status === 'error' ? ' is-error' : ''}`} role={state.status === 'error' ? 'alert' : 'status'}>
-          <p>{state.status === 'loading' ? translate('正在加载历史记录…') : state.message}</p>
+          <p>{state.status === 'loading' ? translate('正在加载历史记录…') : translate(state.message)}</p>
           {state.status === 'error' && <button type="button" className="consumer-history-retry" onClick={() => setLoad((value) => ({ attempt: value.attempt + 1, replay: true }))}>{translate('重新加载')}</button>}
         </div>
       </ConsumerHistoryFrame>
@@ -628,6 +630,10 @@ function ConsumerHistoryListPage() {
  */
 export function ConsumerHistoryListView({ records, ongoing, chineseNames, clampTitles = canaryDesignEnabled() }: { records: ConsumerHistorySummary[]; ongoing: ActiveMeetingLookup | null; chineseNames: boolean; clampTitles?: boolean }) {
   const { translate } = useAppLanguage()
+  const languageName = (code: string) => {
+    const name = historyLanguageName(code, chineseNames)
+    return chineseNames ? translate(name) : name
+  }
   const listed = consumerHistoryVisibleRecords(records, ongoing)
   const { today, earlier } = splitConsumerHistoryByDate(listed)
   // 卡片（Figma Frame 2147226380）：行1 时间 + 时长，行2 模式图标/文案 + 目标语言母语名（Canary 为中文名）。
@@ -638,18 +644,18 @@ export function ConsumerHistoryListView({ records, ongoing, chineseNames, clampT
         return (
           <li className="consumer-history-entry" key={record.id}>
             <a className="consumer-history-entry-link" href={`/history/${encodeURIComponent(record.id)}`} onClick={event => rememberConsumerHistoryScroll(event, record.id)}>
-              <strong className="consumer-history-entry-title">{historyShortTitle(record, clampTitles)}</strong>
+              <strong className="consumer-history-entry-title">{translate(historyShortTitle(record, clampTitles))}</strong>
               <span className="consumer-history-entry-head">
-                <time className="consumer-history-entry-time" dateTime={record.createdAt}>{formatShareTimestamp(record.createdAt) || '时间未知'}</time>
+                <time className="consumer-history-entry-time" dateTime={record.createdAt}>{formatShareTimestamp(record.createdAt) || translate('时间未知')}</time>
                 <span className="consumer-history-entry-duration">{formatShareDuration(record.durationMs)}</span>
               </span>
               <span className="consumer-history-entry-foot">
                 <span className="consumer-history-entry-mode">
                   <img src={record.mode === 'duo' ? '/showcase/mode-duo.svg' : '/showcase/mode-mic.svg'} alt="" aria-hidden="true" />
-                  {consumerHistoryModeLabel(record)}
+                  {consumerHistoryModeLabel(record).split(' · ').map(translate).join(' · ')}
                   {canaryDesignEnabled() && activeConsumerHistoryShare(record.share) && <span className="consumer-history-share-badge" style={ongoingBadgeStyle}>分享中</span>}
                 </span>
-                <span className="consumer-history-entry-languages">{targets.map(code => historyLanguageName(code, chineseNames)).join(' / ') || '未知语言'}</span>
+                <span className="consumer-history-entry-languages">{targets.map(languageName).join(' / ') || translate('未知语言')}</span>
               </span>
             </a>
           </li>
@@ -716,7 +722,7 @@ function ConsumerHistoryDetailPage({ id }: { id: string }) {
     return (
       <ConsumerHistoryFrame detailId={id}>
         <div className={`consumer-history-state${state.status === 'error' ? ' is-error' : ''}`} role={state.status === 'error' ? 'alert' : 'status'}>
-          <p>{state.status === 'loading' ? translate('正在加载同传记录…') : state.message}</p>
+          <p>{state.status === 'loading' ? translate('正在加载同传记录…') : translate(state.message)}</p>
           {state.status === 'error' && <button type="button" className="consumer-history-retry" onClick={() => setAttempt((value) => value + 1)}>{translate('重新加载')}</button>}
         </div>
       </ConsumerHistoryFrame>
