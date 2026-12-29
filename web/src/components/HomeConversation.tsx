@@ -117,11 +117,14 @@ function ConversationPanel({ side, language, rows, active, onActivate, displayMo
   speakingControls?: boolean
   disabled?: boolean
 }) {
-  const { translate } = useAppLanguage()
+  const { language: appLanguage, translate } = useAppLanguage()
   const [rotated, setRotated] = useState(side === 'top')
   const scrollRef = useRef<HTMLDivElement>(null)
   const followRef = useRef(true)
   const label = languageLabel(language)
+  const originalLabel = appLanguage === 'zh-CN' ? label.original : translate('原文')
+  const translatedLabel = appLanguage === 'zh-CN' ? label.translated : translate('译文')
+  const named = (text: string) => translate(text).replace('{language}', () => translate(label.name))
   const visibleRows = rows.filter(row => row.source.trim() || row.translations[language]?.trim())
 
   // Retain every supplied row and follow new text only while the reader is at
@@ -134,12 +137,12 @@ function ConversationPanel({ side, language, rows, active, onActivate, displayMo
   return (
     <section
       className={`home-conversation-panel${active ? ' is-active' : ''}`}
-      aria-label={`${side === 'top' ? '上方' : '下方'}${label.name}字幕`}
+      aria-label={named(side === 'top' ? '上方{language}字幕' : '下方{language}字幕')}
       data-side={side}
     >
       <div className={`home-conversation-panel-content${rotated ? ' is-rotated' : ''}`}>
         <header className="home-conversation-panel-header">
-          <button type="button" onClick={onActivate} disabled={disabled} aria-pressed={active} aria-label={speakingControls ? `切换到${side === 'top' ? '上方' : '下方'}屏幕发言` : `选择${label.name}语言提示`}>
+          <button type="button" onClick={onActivate} disabled={disabled} aria-pressed={active} aria-label={speakingControls ? translate(side === 'top' ? '切换到上方屏幕发言' : '切换到下方屏幕发言') : named('选择{language}语言提示')}>
             <span lang={language}>{label.native}</span>
             <small>{translate(speakingControls ? active ? '当前发言方' : '点击切换发言' : active ? '当前语言提示' : '点击选择语言提示')}</small>
           </button>
@@ -148,7 +151,7 @@ function ConversationPanel({ side, language, rows, active, onActivate, displayMo
           className="home-conversation-panel-scroll"
           ref={scrollRef}
           tabIndex={0}
-          aria-label={`${translate(label.name)}字幕记录`}
+          aria-label={named('{language}字幕记录')}
           onScroll={(event) => {
             const target = event.currentTarget
             followRef.current = target.scrollHeight - target.scrollTop - target.clientHeight < 32
@@ -163,11 +166,11 @@ function ConversationPanel({ side, language, rows, active, onActivate, displayMo
             return (
               <article key={row.id} className={`home-conversation-row${index === visibleRows.length - 1 ? ' is-latest' : ''}`}>
                 {displayMode !== 'translation' && source && !sameText && (
-                  <p className="home-conversation-original" lang={row.sourceLanguage}><span>{translate(label.original)}</span>{row.source}</p>
+                  <p className="home-conversation-original" lang={row.sourceLanguage}><span>{originalLabel}</span>{row.source}</p>
                 )}
                 {displayMode !== 'source' && (translation || sameText) ? (
                   <p className="home-conversation-translation" lang={language}>
-                    <span>{translate(sameText ? label.original : label.translated)}</span>
+                    <span>{sameText ? originalLabel : translatedLabel}</span>
                     {sameText ? row.source : row.translations[language]}
                   </p>
                 ) : displayMode !== 'source' ? (
@@ -182,7 +185,7 @@ function ConversationPanel({ side, language, rows, active, onActivate, displayMo
       <button
         type="button"
         className="home-conversation-rotate"
-        aria-label={`翻转${side === 'top' ? '上方' : '下方'}字幕方向`}
+        aria-label={translate(side === 'top' ? '翻转上方字幕方向' : '翻转下方字幕方向')}
         aria-pressed={rotated}
         onClick={() => setRotated(current => !current)}
       >
