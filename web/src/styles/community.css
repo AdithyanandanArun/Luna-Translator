@@ -250,3 +250,9 @@
   .community-app .showcase-finished-summary span, .community-app :is(.session-audio-label, .session-audio-time, .session-audio-rate) { font-size: 12px; line-height: 1.5; }
   .community-app :is(.showcase-session-share > button, .realtime-showcase-back) { font-size: 14px; min-height: 36px; }
 }
+
+/* "Conversation" and "Besprechung" need more room than half of a 320 px screen leaves. */
+@media (max-width: 359px) {
+  .community-mode-shortcut { gap: 4px; padding-inline: 4px; font-size: 14px; }
+  .community-mode-shortcut img { width: 24px; height: 24px; }
+}
