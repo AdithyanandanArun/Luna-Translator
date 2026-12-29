@@ -154,7 +154,7 @@ export function meetingFinishedRows(rows: readonly SharedSessionRow[], selfMembe
 }
 
 /** Segments for in-session keyword search; startMs stays undefined when the record stored no timing. */
-export function historySearchSegments(rows: readonly SharedSessionRow[], sessionIds: readonly string[], meeting: boolean): SearchSegment[] {
+export function historySearchSegments(rows: readonly SharedSessionRow[], sessionIds: readonly string[], meeting: boolean, recordLanguage?: string): SearchSegment[] {
   const sourceLayouts = new Map<string, string>()
   return rows.map((row, index) => {
     const sessionId = meeting ? ''
@@ -168,12 +168,14 @@ export function historySearchSegments(rows: readonly SharedSessionRow[], session
       if (firstLayout && firstLayout !== row.layoutLanguage) source = ''
       else sourceLayouts.set(identity, row.layoutLanguage)
     }
+    const sourceLanguage = row.side ? undefined : row.sourceLanguage || recordLanguage
     return {
       id: row.id,
       key: String(index),
       sessionId,
       ...(typeof row.startMs === 'number' && Number.isFinite(row.startMs) && row.startMs >= 0 ? { startMs: row.startMs } : {}),
       source,
+      ...(sourceLanguage ? { sourceLanguage } : {}),
       translations: row.translations,
     }
   })
@@ -187,7 +189,9 @@ export function finishedSessionDataFromRecord(record: ConsumerHistoryRecord): Fi
   const recoveryNotice = sessionRecoveryNotice(record.abnormalExit, record.completionReason, hasSource, hasTranslation)
   const infoNotice = !record.abnormalExit && record.completionReason === 'session_time_limit' ? sessionTimeLimitNotice : undefined
   const sessionIds = record.sessionId.split(':').map((id) => id.trim()).filter(Boolean)
-  const searchSegments = historySearchSegments(shared, sessionIds, historyScene(record) === 'meeting')
+  // A Duo record has one language for both speakers, so it says nothing about a single line.
+  const recordLanguage = record.sourceLanguage && record.sourceLanguage !== 'auto' ? record.sourceLanguage : undefined
+  const searchSegments = historySearchSegments(shared, sessionIds, historyScene(record) === 'meeting', recordLanguage)
   if (historyScene(record) === 'meeting') {
     // 会议记录没有音频（会中只存文字），也没有甲 / 乙之分：一条列表 + 逐句说话人。
     // 公开分享页的会议记录每句都带 self（布尔），本人的记录没有：据此知道成员 id 已被去掉。
@@ -217,7 +221,7 @@ export function finishedSessionDataFromRecord(record: ConsumerHistoryRecord): Fi
     id: row.id,
     searchKey: String(shared.indexOf(row)),
     source: row.source,
-    ...(row.sourceLanguage ? { sourceLanguage: row.sourceLanguage } : {}),
+    sourceLanguage: row.sourceLanguage || (row.side ? undefined : recordLanguage),
     startMs: row.startMs ?? 0,
     committed: true,
     translations: row.translations,

@@ -9,6 +9,8 @@ export type SearchSegment = {
   /** Offset from the start of the recording in ms; undefined when the record did not store timing. */
   startMs?: number
   source: string
+  /** Language spoken, when the record says so. */
+  sourceLanguage?: string
   /** Translated text by language code. */
   translations: Record<string, string>
 }

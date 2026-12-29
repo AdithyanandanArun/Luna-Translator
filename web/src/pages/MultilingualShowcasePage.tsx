@@ -1,5 +1,5 @@
 import { CommunityAudioContext, useAudioStartGuard } from '../components/CommunityAudioInput'
-import { TRANSCRIPT_DISPLAY_OPTIONS, readQuickTranscriptDisplay, saveQuickTranscriptDisplay, isRTLLanguage, type TranscriptDisplayMode } from '../lib/transcriptDisplay'
+import { TRANSCRIPT_DISPLAY_OPTIONS, readQuickTranscriptDisplay, saveQuickTranscriptDisplay, isRTLLanguage, captionDirection, type TranscriptDisplayMode } from '../lib/transcriptDisplay'
 import { SpeakInvitationBar } from '../components/SpeakInvitationBar'
 import { AppSettingsDrawer } from '../components/AppSettingsDrawer'
 import { QuickAudioSettings } from '../components/QuickAudioSettings'
@@ -752,6 +752,7 @@ export function ShowcaseTranslationList({
 
 export function SoloTranscriptRow({
   row,
+  sourceLanguage = row.sourceLanguage,
   confirmed,
   variant,
   targetLanguages,
@@ -778,6 +779,8 @@ export function SoloTranscriptRow({
   timestamp,
 }: {
   row: MultilingualShowcaseRow
+  /** Language spoken; a live row does not carry it. */
+  sourceLanguage?: string
   confirmed?: { source: string; translations: Record<string, string> }
   variant: ShowcaseRowVariant
   targetLanguages: string[]
@@ -815,7 +818,8 @@ export function SoloTranscriptRow({
       {displayMode !== 'translation' && (sourcePlayable ? (
         <button
           type="button"
-          dir="auto"
+          lang={sourceLanguage}
+          dir={captionDirection(sourceLanguage)}
           className={`realtime-showcase-source showcase-source-playback${sourcePlaying ? ' is-playing' : ''}`}
           title={sourcePlaying ? '正在播放，点击停止' : '播放实际传入模型的音频（按本次降噪/VAD设置处理）'}
           aria-pressed={sourcePlaying}
@@ -826,7 +830,7 @@ export function SoloTranscriptRow({
           <SentencePlaybackIcon playing={sourcePlaying} />
         </button>
       ) : (
-        <p className="realtime-showcase-source" dir="auto" title={terminal ? '模型输入音频尚未保存或旧记录未记录；原始录音仍可在会话音频中收听' : undefined}>
+        <p className="realtime-showcase-source" lang={sourceLanguage} dir={captionDirection(sourceLanguage)} title={terminal ? '模型输入音频尚未保存或旧记录未记录；原始录音仍可在会话音频中收听' : undefined}>
           <ShowcaseTypewriterText text={source} confirmed={confirmed?.source} enabled={false} onProgress={onTextProgress} />
         </p>
       ))}
@@ -3112,6 +3116,7 @@ function SoloShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange,
             return <SoloTranscriptRow
               key={row.id}
               row={row}
+              sourceLanguage={sourceLanguage}
               confirmed={!terminal && row.id === 'community-utterance' ? {
                 source: asrDisplayText(session.confirmedSource),
                 translations: Object.fromEntries(targetLanguages.map(language => [language, mergedOutputs[language]?.confirmedTranslation ?? ''])),

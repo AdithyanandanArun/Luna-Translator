@@ -4,7 +4,7 @@ import {
   formatSeekTime, normalizeSearchQuery, searchSegments, seekToSegment, segmentSeekSeconds, splitHighlightedParts,
   totalMatchCount, type SearchSegment,
 } from '../lib/historySearch'
-import { isRTLLanguage } from '../lib/transcriptDisplay'
+import { captionDirection } from '../lib/transcriptDisplay'
 
 type Translate = (source: string) => string
 
@@ -123,9 +123,9 @@ export function HistorySearchView({ segments, hasAudio, onSeek, children, query,
               <li key={segment.key} className="history-search-result">
                 {segmentTimestampElement(segment, hasAudio(segment.sessionId), onSeek, translate)}
                 <div className="history-search-text">
-                  {segment.source && <p className="history-search-source" dir="auto"><Highlighted text={segment.source} query={query} /></p>}
+                  {segment.source && <p className="history-search-source" lang={segment.sourceLanguage} dir={captionDirection(segment.sourceLanguage)}><Highlighted text={segment.source} query={query} /></p>}
                   {Object.entries(segment.translations).map(([language, text]) => text.trim() ? (
-                    <p key={language} className="history-search-translation" lang={language} dir={isRTLLanguage(language) ? 'rtl' : 'auto'}><Highlighted text={text} query={query} /></p>
+                    <p key={language} className="history-search-translation" lang={language} dir={captionDirection(language)}><Highlighted text={text} query={query} /></p>
                   ) : null)}
                 </div>
               </li>
