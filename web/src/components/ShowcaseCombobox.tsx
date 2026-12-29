@@ -41,26 +41,27 @@ export default function ShowcaseCombobox({
   renderOption,
 }: ShowcaseComboboxProps) {
   const [open, setOpen] = useState(false)
-  const [activeIndex, setActiveIndex] = useState(-1)
+  const [activeValue, setActiveValue] = useState<string>()
   const rootRef = useRef<HTMLDivElement>(null)
   const followActive = useRef(false)
   const listboxId = useId()
   const selectedIndex = options.findIndex((option) => option.value === value)
   const selected = selectedIndex >= 0 ? options[selectedIndex] : undefined
+  // The highlight belongs to an option, not to a position: callers may pass a new array on every render.
+  const keptIndex = options.findIndex((option) => option.value === activeValue && !option.disabled)
+  const activeIndex = keptIndex >= 0
+    ? keptIndex
+    : selected && !selected.disabled ? selectedIndex : selectableIndexes(options)[0] ?? -1
   const activeOptionId = open && activeIndex >= 0 ? `${listboxId}-option-${activeIndex}` : undefined
 
   useEffect(() => {
     if (!open) return undefined
-    const selectable = selectableIndexes(options)
-    setActiveIndex(selectedIndex >= 0 && !options[selectedIndex]?.disabled
-      ? selectedIndex
-      : selectable[0] ?? -1)
     const closeOnOutsideClick = (event: PointerEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false)
     }
     document.addEventListener('pointerdown', closeOnOutsideClick)
     return () => document.removeEventListener('pointerdown', closeOnOutsideClick)
-  }, [open, options, selectedIndex])
+  }, [open])
 
   // Keep the active option visible, except under the pointer, where the list must not move.
   useEffect(() => {
@@ -70,9 +71,12 @@ export default function ShowcaseCombobox({
 
   const openList = () => {
     followActive.current = true
+    setActiveValue(undefined)
     onOpen?.()
     setOpen(true)
   }
+
+  const setActiveIndex = (index: number) => setActiveValue(options[index]?.value)
 
   const moveActive = (direction: 1 | -1) => {
     const selectable = selectableIndexes(options)
@@ -97,10 +101,6 @@ export default function ShowcaseCombobox({
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault()
       if (!open) {
-        const selectable = selectableIndexes(options)
-        setActiveIndex(selectedIndex >= 0 && !options[selectedIndex]?.disabled
-          ? selectedIndex
-          : (event.key === 'ArrowDown' ? selectable[0] : selectable.at(-1)) ?? -1)
         openList()
       } else {
         moveActive(event.key === 'ArrowDown' ? 1 : -1)

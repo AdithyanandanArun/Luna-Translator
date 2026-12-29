@@ -30,6 +30,7 @@ type Props = {
   children?: ReactNode
   role?: string
   'aria-expanded'?: boolean
+  'aria-activedescendant'?: string
   onKeyDown?: (event: unknown) => void
   onPointerMove?: () => void
 }
@@ -44,7 +45,7 @@ function elements(node: ReactNode): ReactElement<Props>[] {
 const options = Array.from({ length: 12 }, (_, index) => ({ value: `mic${index}`, label: `Mic ${index}` }))
 const scrolledTo: string[] = []
 
-function render() {
+function render(shown = options) {
   let all: ReactElement<Props>[] = []
   // A second pass shows the state that the effects of the first one set.
   for (let pass = 0; pass < 2; pass += 1) {
@@ -52,7 +53,7 @@ function render() {
     all = elements(ShowcaseCombobox({
       ariaLabel: 'Input device',
       className: '',
-      options,
+      options: shown,
       value: 'mic0',
       onChange: vi.fn(),
       renderTrigger: () => null,
@@ -94,5 +95,26 @@ describe('ShowcaseCombobox', () => {
   it('closes when Tab moves on to the next control', () => {
     expect(press('ArrowDown').trigger['aria-expanded']).toBe(true)
     expect(press('Tab').trigger['aria-expanded']).toBe(false)
+  })
+
+  it('keeps the highlighted option when the page draws the list again', () => {
+    const active = (shown = options) => render(shown).trigger['aria-activedescendant']
+    press('ArrowDown')
+    expect(active()).toBe('list-option-0')
+    press('ArrowDown')
+    press('ArrowDown')
+    expect(active()).toBe('list-option-2')
+    expect(active([...options])).toBe('list-option-2')
+    // A device that appears above it moves the row, not the choice.
+    expect(active([{ value: 'new', label: 'New' }, ...options])).toBe('list-option-3')
+    // Without that device the list goes back to the selected one.
+    expect(active(options.filter(({ value }) => value !== 'mic2'))).toBe('list-option-0')
+  })
+
+  it('starts at the selected option every time it opens', () => {
+    press('ArrowDown')
+    press('End')
+    press('Escape')
+    expect(press('ArrowDown').trigger['aria-activedescendant']).toBe('list-option-0')
   })
 })
