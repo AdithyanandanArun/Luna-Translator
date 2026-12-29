@@ -279,13 +279,14 @@ function MeetingSpeakerLabel({ speaker, publicShare }: { speaker: MeetingSpeaker
 }
 
 function MeetingFinished({ rows, summary, frameProps, extra, footer, publicShare, search }: { rows: MeetingFinishedRow[]; summary: ReactNode; frameProps: FrameProps; extra?: ReactNode; footer?: ReactNode; publicShare: boolean; search: SearchProps }) {
+  const { translate } = useAppLanguage()
   const follow = useTranscriptFollow(rows.length, false)
   return (
     <ShowcaseFrame
       {...frameProps}
       mode="solo"
       toolbar={(
-        <div className="showcase-language-rail showcase-language-rail--completed showcase-language-rail--finished" aria-label="输出语言">
+        <div className="showcase-language-rail showcase-language-rail--completed showcase-language-rail--finished" aria-label={translate('输出语言')}>
           {summary}
         </div>
       )}
@@ -352,6 +353,7 @@ function FinishedTranscriptRow({ sessionId, ...props }: Omit<Parameters<typeof S
 }
 
 function SoloFinished({ data, playback, summary, frameProps, extra, footer, readOnly, search }: { search: SearchProps; data: FinishedSessionData; playback: Playback; summary: ReactNode; frameProps: FrameProps; extra?: ReactNode; footer?: ReactNode; readOnly: boolean }) {
+  const { translate } = useAppLanguage()
   const languages = data.targetLanguages
   const [primaryLanguage, setPrimaryLanguage] = useState(languages[0] || '')
   useEffect(() => {
@@ -365,7 +367,7 @@ function SoloFinished({ data, playback, summary, frameProps, extra, footer, read
       {...frameProps}
       mode="solo"
       toolbar={(
-        <div className="showcase-language-rail showcase-language-rail--completed showcase-language-rail--finished" aria-label="输出语言">
+        <div className="showcase-language-rail showcase-language-rail--completed showcase-language-rail--finished" aria-label={translate('输出语言')}>
           {summary}
           <CompletedLanguageSwitch groups={[{ languages, value: primaryLanguage, onChange: setPrimaryLanguage }]} />
         </div>
@@ -428,6 +430,7 @@ function useDuoPrimaryLanguage(languages: string[]) {
 }
 
 function DuoFinished({ data, playback, summary, frameProps, extra, footer, readOnly, search }: { search: SearchProps; data: FinishedSessionData; playback: Playback; summary: ReactNode; frameProps: FrameProps; extra?: ReactNode; footer?: ReactNode; readOnly: boolean }) {
+  const { translate } = useAppLanguage()
   const leftLanguages = data.leftTargetLanguages || []
   const rightLanguages = data.rightTargetLanguages || []
   const [leftPrimaryLanguage, setLeftPrimaryLanguage] = useDuoPrimaryLanguage(leftLanguages)
@@ -443,7 +446,7 @@ function DuoFinished({ data, playback, summary, frameProps, extra, footer, readO
       {...frameProps}
       mode="duo"
       toolbar={(
-        <div className="showcase-language-rail showcase-duo-rail showcase-language-rail--completed showcase-language-rail--finished" aria-label="输出语言">
+        <div className="showcase-language-rail showcase-duo-rail showcase-language-rail--completed showcase-language-rail--finished" aria-label={translate('输出语言')}>
           {summary}
           <CompletedLanguageSwitch groups={[
             { side: '甲', sourceLanguage: bubbles.find(b => b.side === 'a')?.sourceLanguage, languages: leftLanguages, value: leftPrimaryLanguage, onChange: setLeftPrimaryLanguage },

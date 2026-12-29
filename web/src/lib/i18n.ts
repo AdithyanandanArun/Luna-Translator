@@ -480,6 +480,20 @@ const messages: Record<string, [string, string, string, string]> = {
   '乙：': ['Side B: ', 'Seite B: ', 'Pihak B: ', 'B tarafı: '],
   '共享：': ['Shared: ', 'Gemeinsam: ', 'Bersama: ', 'Ortak: '],
   '；': ['; ', '; ', '; ', '; '],
+  // ── Language buttons and transcript controls ───────────────────
+  '{label}选项': ['{label} – options', '{label} – Optionen', '{label} – pilihan', '{label} – seçenekler'],
+  '显示{language}译文': ['Show translation: {language}', 'Übersetzung anzeigen: {language}', 'Tampilkan terjemahan: {language}', 'Çeviriyi göster: {language}'],
+  '主要译文切换为{language}': ['Set primary translation to {language}', 'Hauptübersetzung auf {language} umstellen', 'Ubah terjemahan utama ke {language}', 'Birincil çeviriyi şu dile değiştir: {language}'],
+  '切换为主要{language}译文': ['Set primary translation to {language}', 'Hauptübersetzung auf {language} umstellen', 'Ubah terjemahan utama ke {language}', 'Birincil çeviriyi şu dile değiştir: {language}'],
+  '播放{language}译文音频': ['Play translation audio ({language})', 'Übersetzungston abspielen ({language})', 'Putar audio terjemahan ({language})', 'Çeviri sesini oynat ({language})'],
+  '播放{language}完整译文音频': ['Play full translation audio ({language})', 'Gesamten Übersetzungston abspielen ({language})', 'Putar audio terjemahan lengkap ({language})', 'Çeviri sesinin tamamını oynat ({language})'],
+  '播放模型输入音频：{text}': ['Play the audio sent to the model: {text}', 'An das Modell gesendetes Audio abspielen: {text}', 'Putar audio yang dikirim ke model: {text}', 'Modele gönderilen sesi oynat: {text}'],
+  '缺少逐句时间，点击播放完整译文音频': ['No timestamps for each sentence. Click to play the full translation audio.', 'Keine Zeiten für einzelne Sätze. Klicken, um den gesamten Übersetzungston abzuspielen.', 'Waktu per kalimat tidak tersedia. Klik untuk memutar audio terjemahan lengkap.', 'Cümle zaman damgaları yok. Çeviri sesinin tamamını oynatmak için tıklayın.'],
+  '正在播放': ['Playing', 'Wird abgespielt', 'Sedang diputar', 'Oynatılıyor'],
+  '播放完整译文': ['Play full translation', 'Ganze Übersetzung abspielen', 'Putar terjemahan lengkap', 'Çevirinin tamamını oynat'],
+  '可播放': ['Playable', 'Abspielbar', 'Dapat diputar', 'Oynatılabilir'],
+  '本地测试环境不限额度': ['No time limit in this local setup', 'Kein Zeitlimit in dieser lokalen Installation', 'Tanpa batas waktu di instalasi lokal ini', 'Bu yerel kurulumda süre sınırı yok'],
+  '、': [', ', ', ', ', ', ', '],
 };
 
 export function getAppLanguage(): AppLanguage {

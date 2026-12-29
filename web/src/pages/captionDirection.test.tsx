@@ -12,7 +12,7 @@ const feedback = { get: () => undefined, toggle: noop, submitDislike: noop } as 
 
 function soloRow(language: string, translation: string, sourcePlayable = false) {
   return renderToStaticMarkup(
-    <SoloTranscriptRow
+    <AppLanguageProvider initialLanguage="en"><SoloTranscriptRow
       row={{ id: 'r1', primaryLanguage: language, source: 'يبدأ الاجتماع الساعة 10:30.', startMs: 0, translations: { [language]: translation } }}
       variant="history"
       targetLanguages={[language]}
@@ -24,7 +24,7 @@ function soloRow(language: string, translation: string, sourcePlayable = false) 
       onPrimaryLanguage={noop}
       typewriterEnabled={false}
       onTextProgress={noop}
-    />,
+    /></AppLanguageProvider>,
   )
 }
 
