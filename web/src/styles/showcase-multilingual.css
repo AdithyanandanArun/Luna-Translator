@@ -515,6 +515,7 @@
 .showcase-translation-line.is-primary strong {
   font-size: var(--showcase-secondary-font-size);
   line-height: var(--showcase-secondary-line-height);
+  overflow-wrap: anywhere;
   white-space: normal;
 }
 
