@@ -1,10 +1,12 @@
 <p align="center">
-  <img src="docs/assets/luna-logo-rounded.svg" alt="Luna Translator" width="88" />
+  <img src="docs/assets/luna-logo-rounded.svg" alt="LunaLingo: Live Translation" width="88" />
 </p>
 
-<h1 align="center">Luna Translator</h1>
+<h1 align="center">LunaLingo: Live Translation</h1>
 
-<p align="center"><strong>صُمّم ليكون أسرع منتج للترجمة الفورية في العالم: الأسرع والأدق والأكثر جاهزية لمختلف السيناريوهات</strong>، من تطوير VUI Labs (<strong>Luna Translator</strong>). ترجمة نصية مباشرة ثنائية اللغة، وكلام مترجم في الوقت الفعلي، وحل مفتوح المصدر شامل لكل السيناريوهات على Web وiOS وmacOS وAndroid، مع قياس أداء شفاف على <a href="benchmarks/README.md">FLEURS &amp; RealSI (xCOMET · MetricX-24)</a>.</p>
+<p align="center"><sub>الأسماء السابقة: <strong>Luna Translator</strong> / <strong>LunaLingo</strong> / <strong>Luna翻译</strong>.</sub></p>
+
+<p align="center"><strong>صُمّم ليكون أسرع منتج للترجمة الفورية في العالم: الأسرع والأدق والأكثر جاهزية لمختلف السيناريوهات</strong>، من تطوير VUI Labs (<strong>LunaLingo</strong>). ترجمة نصية مباشرة ثنائية اللغة، وكلام مترجم في الوقت الفعلي، وحل مفتوح المصدر شامل لكل السيناريوهات على Web وiOS وmacOS وAndroid، مع قياس أداء شفاف على <a href="benchmarks/README.md">FLEURS &amp; RealSI (xCOMET · MetricX-24)</a>.</p>
 
 <!-- rankings:hero:start -->
 <!-- أُنشئ بواسطة scripts/readme-badges.mjs. للتحديث عدّل docs/rankings.json وأعد تشغيل البرنامج النصي. -->
@@ -17,14 +19,14 @@
 
 <p align="center">
   <a href="https://simultrans.vuilabs.ai/welcome/en/?utm_source=github"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/cta-welcome-ar-dark.svg" /><img src="docs/assets/badges/cta-welcome-ar.svg" alt="الموقع الرسمي ←" height="40" /></picture></a>&nbsp;
-  <a href="https://apps.apple.com/us/app/luna-translator/id6806330215"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/cta-appstore-ar-dark.svg" /><img src="docs/assets/badges/cta-appstore-ar.svg" alt="نزّله من App Store" height="40" /></picture></a>&nbsp;
+  <a href="https://apps.apple.com/us/app/lunalingo-live-translation/id6851758132"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/cta-appstore-ar-dark.svg" /><img src="docs/assets/badges/cta-appstore-ar.svg" alt="نزّله من App Store" height="40" /></picture></a>&nbsp;
   <a href="https://simultrans.lunalabs.cn/api/downloads/macos/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/cta-macos-ar-dark.svg" /><img src="docs/assets/badges/cta-macos-ar.svg" alt="نزّل ملف DMG لنظام macOS" height="40" /></picture></a>&nbsp;
   <a href="https://simultrans.vuilabs.ai/api/downloads/android/intl/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/cta-android-ar-dark.svg" /><img src="docs/assets/badges/cta-android-ar.svg" alt="نزّل ملف APK لنظام Android (عالمي)" height="40" /></picture></a>&nbsp;
   <a href="#التثبيت-والبدء-السريع"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/cta-docker-ar-dark.svg" /><img src="docs/assets/badges/cta-docker-ar.svg" alt="استضافة ذاتية (Docker)" height="40" /></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://simultrans.vuilabs.ai/welcome/en/?utm_source=github">الموقع العالمي (vuilabs.ai)</a> · <a href="https://simultrans.lunalabs.cn/welcome/?lang=zh-CN&amp;utm_source=github">الصين (lunalabs.cn)</a> · <strong>iOS</strong> (<a href="https://apps.apple.com/us/app/luna-translator/id6806330215">الولايات المتحدة</a> · <a href="https://apps.apple.com/hk/app/luna-%E5%90%8C%E5%82%B3/id6806330215">هونغ كونغ</a> · <a href="https://apps.apple.com/cn/app/luna%E5%90%8C%E4%BC%A0/id6806330215">البر الرئيسي الصيني</a>)<br />
+  <a href="https://simultrans.vuilabs.ai/welcome/en/?utm_source=github">الموقع العالمي (vuilabs.ai)</a> · <a href="https://simultrans.lunalabs.cn/welcome/?lang=zh-CN&amp;utm_source=github">الصين (lunalabs.cn)</a> · <strong>iOS</strong> (<a href="https://apps.apple.com/us/app/lunalingo-live-translation/id6851758132">الولايات المتحدة</a> · <a href="https://apps.apple.com/hk/app/lunalingo-live-translation/id6851758132">هونغ كونغ</a> · <a href="https://apps.apple.com/cn/app/id6806330215">البر الرئيسي الصيني</a>)<br />
   <a href="https://github.com/VUILabsAI/Luna-Translator/releases/latest">الإصدارات (v0.3.4)</a> · <a href="benchmarks/README.md">قياسات الأداء</a> · <a href="https://github.com/VUILabsAI/Luna-Translator/discussions/95">النقاشات</a> · <a href="solutions/classroom/translation-en.wav?raw=true">عينة صوتية</a> · <a href="examples/quickstart/README.en.md">Go API</a><br />
   <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.tr.md">Türkçe</a> · العربية
 </p>
@@ -38,7 +40,7 @@
 يضم هذا المستودع واجهة ويب يمكنك استضافتها على خادمك، وخادمًا خلفيًا (backend) مكتوبًا بلغة Go، وتطبيقات المجتمع الأصلية لأنظمة iOS (SwiftUI) وmacOS (`LunaCommunityMac` مع التقاط صوت النظام عبر ScreenCaptureKit وترجمة نصية عائمة ثنائية اللغة) وAndroid (Kotlin + Jetpack Compose). ولا يحتاج التشغيل إلى معالج رسوميات (GPU) محلي، لأن التعرف على الكلام والترجمة تتولاهما خدمات خارجية تضبطها أنت (OpenAI Realtime API بمفتاحك الخاص BYOK، أو Google Gemini Live API بمفتاحك الخاص BYOK، أو Luna API، أو Model Studio). وتتوفر واجهة الويب بالصينية المبسطة والإنجليزية والألمانية والإندونيسية والتركية.
 
 > [!TIP]
-> **هل تريد البدء فورًا دون Docker ودون مفاتيح API خاصة بك؟** استخدم التطبيقات الرسمية: **متجر App Store لنظام iOS** ([الولايات المتحدة](https://apps.apple.com/us/app/luna-translator/id6806330215) · [هونغ كونغ](https://apps.apple.com/hk/app/luna-%E5%90%8C%E5%82%B3/id6806330215) · [البر الرئيسي الصيني](https://apps.apple.com/cn/app/luna%E5%90%8C%E4%BC%A0/id6806330215)) · [**ملف DMG لنظام macOS**](https://simultrans.lunalabs.cn/api/downloads/macos/latest) · [**ملف APK لنظام Android (عالمي)**](https://simultrans.vuilabs.ai/api/downloads/android/intl/latest) ([البر الرئيسي الصيني](https://simultrans.lunalabs.cn/api/downloads/android/latest) · [التحقق من بصمة SHA-256](README.md#official-android-apk-verification))، أو زُر [**الموقع الرسمي (vuilabs.ai)**](https://simultrans.vuilabs.ai/welcome/en/?utm_source=github). أما إن أردت تشغيله على خادمك، فتابع القراءة.
+> **هل تريد البدء فورًا دون Docker ودون مفاتيح API خاصة بك؟** استخدم التطبيقات الرسمية: **متجر App Store لنظام iOS** ([الولايات المتحدة](https://apps.apple.com/us/app/lunalingo-live-translation/id6851758132) · [هونغ كونغ](https://apps.apple.com/hk/app/lunalingo-live-translation/id6851758132) · [البر الرئيسي الصيني](https://apps.apple.com/cn/app/id6806330215)) · [**ملف DMG لنظام macOS**](https://simultrans.lunalabs.cn/api/downloads/macos/latest) · [**ملف APK لنظام Android (عالمي)**](https://simultrans.vuilabs.ai/api/downloads/android/intl/latest) ([البر الرئيسي الصيني](https://simultrans.lunalabs.cn/api/downloads/android/latest) · [التحقق من بصمة SHA-256](README.md#official-android-apk-verification))، أو زُر [**الموقع الرسمي (vuilabs.ai)**](https://simultrans.vuilabs.ai/welcome/en/?utm_source=github). أما إن أردت تشغيله على خادمك، فتابع القراءة.
 
 ## التثبيت والبدء السريع
 
@@ -64,7 +66,7 @@ docker compose -f compose.yaml -f compose.images.yaml up -d
 |---|---|
 | إصدار المجتمع | [عرض تجريبي للويب (MP4)](docs/assets/community-web-demo.mp4?raw=true) · [iOS (بالإنجليزية)](ios/README.en.md) · [macOS (بالإنجليزية)](macos/README.en.md) · [Android (بالإنجليزية)](android/README.en.md) |
 | مثال ترجمة حقيقي | [الصوت الصيني الأصلي](solutions/classroom/sample-zh.wav?raw=true) · [الترجمة الإنجليزية المنطوقة](solutions/classroom/translation-en.wav?raw=true) · [نص الترجمة الإنجليزية](solutions/classroom/translation-en.txt) |
-| الخدمة الرسمية | [الموقع العالمي (vuilabs.ai)](https://simultrans.vuilabs.ai/welcome/en/?utm_source=github) · [موقع الصين (lunalabs.cn)](https://simultrans.lunalabs.cn/welcome/?lang=zh-CN&utm_source=github) · متجر App Store لنظام iOS ([الولايات المتحدة](https://apps.apple.com/us/app/luna-translator/id6806330215) · [هونغ كونغ](https://apps.apple.com/hk/app/luna-%E5%90%8C%E5%82%B3/id6806330215) · [البر الرئيسي الصيني](https://apps.apple.com/cn/app/luna%E5%90%8C%E4%BC%A0/id6806330215)) · [عرض مباشر على iPhone (MP4)](docs/assets/official-ios-live-demo.mp4?raw=true) |
+| الخدمة الرسمية | [الموقع العالمي (vuilabs.ai)](https://simultrans.vuilabs.ai/welcome/en/?utm_source=github) · [موقع الصين (lunalabs.cn)](https://simultrans.lunalabs.cn/welcome/?lang=zh-CN&utm_source=github) · متجر App Store لنظام iOS ([الولايات المتحدة](https://apps.apple.com/us/app/lunalingo-live-translation/id6851758132) · [هونغ كونغ](https://apps.apple.com/hk/app/lunalingo-live-translation/id6851758132) · [البر الرئيسي الصيني](https://apps.apple.com/cn/app/id6806330215)) · [عرض مباشر على iPhone (MP4)](docs/assets/official-ios-live-demo.mp4?raw=true) |
 | تطبيقات سطح المكتب وAndroid الرسمية | [ملف APK لنظام Android (عالمي)](https://simultrans.vuilabs.ai/api/downloads/android/intl/latest) · [ملف APK لنظام Android (البر الرئيسي الصيني)](https://simultrans.lunalabs.cn/api/downloads/android/latest) · [ملف DMG لنظام macOS](https://simultrans.lunalabs.cn/api/downloads/macos/latest) |
 
 ## خارطة الطريق

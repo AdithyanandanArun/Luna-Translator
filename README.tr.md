@@ -1,10 +1,12 @@
 <p align="center">
-  <img src="docs/assets/luna-logo-rounded.svg" alt="Luna Translator" width="88" />
+  <img src="docs/assets/luna-logo-rounded.svg" alt="LunaLingo: Live Translation" width="88" />
 </p>
 
-<h1 align="center">Luna Translator</h1>
+<h1 align="center">LunaLingo: Live Translation</h1>
 
-<p align="center"><strong>Dünyanın en hızlı gerçek zamanlı simultane çeviri ürünü olarak geliştirildi — en hızlı, en doğru ve sahaya en hazır</strong> VUI Labs ürünü (<strong>Luna Translator</strong>). Canlı altyazı, çevrilmiş sesli çıktı ve Web, iOS, macOS &amp; Android için açık kaynaklı uçtan uca çözüm — <a href="benchmarks/README.md">FLEURS &amp; RealSI (xCOMET · MetricX-24)</a> ile şeffaf biçimde ölçüldü.</p>
+<p align="center"><sub>Eski adları: <strong>Luna Translator</strong> / <strong>LunaLingo</strong> / <strong>Luna翻译</strong>.</sub></p>
+
+<p align="center"><strong>Dünyanın en hızlı gerçek zamanlı simultane çeviri ürünü olarak geliştirildi — en hızlı, en doğru ve sahaya en hazır</strong> VUI Labs ürünü (<strong>LunaLingo</strong>). Canlı altyazı, çevrilmiş sesli çıktı ve Web, iOS, macOS &amp; Android için açık kaynaklı uçtan uca çözüm — <a href="benchmarks/README.md">FLEURS &amp; RealSI (xCOMET · MetricX-24)</a> ile şeffaf biçimde ölçüldü.</p>
 
 <!-- rankings:hero:start -->
 <!-- scripts/readme-badges.mjs ile üretildi. Güncellemek için docs/rankings.json dosyasını düzenleyip betiği yeniden çalıştırın. -->
@@ -17,14 +19,14 @@
 
 <p align="center">
   <a href="https://simultrans.vuilabs.ai/welcome/en/?utm_source=github"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/cta-welcome-tr-dark.svg" /><img src="docs/assets/badges/cta-welcome-tr.svg" alt="Resmi site →" height="40" /></picture></a>&nbsp;
-  <a href="https://apps.apple.com/us/app/luna-translator/id6806330215"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/cta-appstore-tr-dark.svg" /><img src="docs/assets/badges/cta-appstore-tr.svg" alt="App Store'dan indir" height="40" /></picture></a>&nbsp;
+  <a href="https://apps.apple.com/us/app/lunalingo-live-translation/id6851758132"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/cta-appstore-tr-dark.svg" /><img src="docs/assets/badges/cta-appstore-tr.svg" alt="App Store'dan indir" height="40" /></picture></a>&nbsp;
   <a href="https://simultrans.lunalabs.cn/api/downloads/macos/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/cta-macos-tr-dark.svg" /><img src="docs/assets/badges/cta-macos-tr.svg" alt="macOS DMG indir" height="40" /></picture></a>&nbsp;
   <a href="https://simultrans.vuilabs.ai/api/downloads/android/intl/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/cta-android-tr-dark.svg" /><img src="docs/assets/badges/cta-android-tr.svg" alt="Android APK indir (Global)" height="40" /></picture></a>&nbsp;
   <a href="#kurulum-ve-hızlı-başlangıç"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/cta-docker-tr-dark.svg" /><img src="docs/assets/badges/cta-docker-tr.svg" alt="Kendi sunucunda (Docker)" height="40" /></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://simultrans.vuilabs.ai/welcome/en/?utm_source=github">Global (vuilabs.ai)</a> · <a href="https://simultrans.lunalabs.cn/welcome/?lang=zh-CN&amp;utm_source=github">Çin (lunalabs.cn)</a> · <strong>iOS</strong> (<a href="https://apps.apple.com/us/app/luna-translator/id6806330215">ABD</a> · <a href="https://apps.apple.com/hk/app/luna-%E5%90%8C%E5%82%B3/id6806330215">Hong Kong</a> · <a href="https://apps.apple.com/cn/app/luna%E5%90%8C%E4%BC%A0/id6806330215">Çin anakarası</a>)<br />
+  <a href="https://simultrans.vuilabs.ai/welcome/en/?utm_source=github">Global (vuilabs.ai)</a> · <a href="https://simultrans.lunalabs.cn/welcome/?lang=zh-CN&amp;utm_source=github">Çin (lunalabs.cn)</a> · <strong>iOS</strong> (<a href="https://apps.apple.com/us/app/lunalingo-live-translation/id6851758132">ABD</a> · <a href="https://apps.apple.com/hk/app/lunalingo-live-translation/id6851758132">Hong Kong</a> · <a href="https://apps.apple.com/cn/app/id6806330215">Çin anakarası</a>)<br />
   <a href="https://github.com/VUILabsAI/Luna-Translator/releases/latest">Sürümler (v0.3.4)</a> · <a href="benchmarks/README.md">Benchmarklar</a> · <a href="https://github.com/VUILabsAI/Luna-Translator/discussions/95">Tartışmalar</a> · <a href="solutions/classroom/translation-en.wav?raw=true">Ses örneği</a> · <a href="examples/quickstart/README.en.md">Go API</a><br />
   <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.id.md">Bahasa Indonesia</a> · Türkçe · <a href="README.ar.md">العربية</a>
 </p>
@@ -38,7 +40,7 @@ Luna Translator dersleri, sunumları ve yüz yüze sohbetleri dil engellerinin �
 Bu depo, kendi sunucunuzda barındırabileceğiniz bir web arayüzü, bir Go arka ucu ve iOS (SwiftUI), macOS (ScreenCaptureKit ile sistem sesi kaydı ve kayan iki dilli altyazılarla `LunaCommunityMac`) ve Android (Kotlin + Jetpack Compose) için yerel topluluk istemcilerini içerir. Konuşma tanıma ve çeviriyi yapılandırılmış harici servisler (OpenAI Realtime API BYOK, Google Gemini Live API BYOK, Luna API veya Model Studio) üstlendiği için kurulum yerel GPU gerektirmez. Web arayüzü Basitleştirilmiş Çince, İngilizce, Almanca ve Endonezce olarak kullanılabilir.
 
 > [!TIP]
-> **Docker ve kendi API anahtarlarınız olmadan hemen başlamak mı istiyorsunuz?** Resmi uygulamaları edinin — **iOS App Store** ([ABD](https://apps.apple.com/us/app/luna-translator/id6806330215) · [Hong Kong](https://apps.apple.com/hk/app/luna-%E5%90%8C%E5%82%B3/id6806330215) · [Çin anakarası](https://apps.apple.com/cn/app/luna%E5%90%8C%E4%BC%A0/id6806330215)) · [**macOS DMG**](https://simultrans.lunalabs.cn/api/downloads/macos/latest) · [**Android APK (Global)**](https://simultrans.vuilabs.ai/api/downloads/android/intl/latest) ([Çin anakarası](https://simultrans.lunalabs.cn/api/downloads/android/latest) · [SHA-256 doğrulaması](README.md#official-android-apk-verification)) — ya da [**resmi siteyi (vuilabs.ai)**](https://simultrans.vuilabs.ai/welcome/en/?utm_source=github) ziyaret edin. Kendi sunucunuzda çalıştırmak için aşağıdan devam edin.
+> **Docker ve kendi API anahtarlarınız olmadan hemen başlamak mı istiyorsunuz?** Resmi uygulamaları edinin — **iOS App Store** ([ABD](https://apps.apple.com/us/app/lunalingo-live-translation/id6851758132) · [Hong Kong](https://apps.apple.com/hk/app/lunalingo-live-translation/id6851758132) · [Çin anakarası](https://apps.apple.com/cn/app/id6806330215)) · [**macOS DMG**](https://simultrans.lunalabs.cn/api/downloads/macos/latest) · [**Android APK (Global)**](https://simultrans.vuilabs.ai/api/downloads/android/intl/latest) ([Çin anakarası](https://simultrans.lunalabs.cn/api/downloads/android/latest) · [SHA-256 doğrulaması](README.md#official-android-apk-verification)) — ya da [**resmi siteyi (vuilabs.ai)**](https://simultrans.vuilabs.ai/welcome/en/?utm_source=github) ziyaret edin. Kendi sunucunuzda çalıştırmak için aşağıdan devam edin.
 
 ## Kurulum ve hızlı başlangıç
 
@@ -64,7 +66,7 @@ Simultane çeviri API'sini (`X-API-Key`) doğrudan entegre etmek için **[Global
 |---|---|
 | Topluluk Sürümü | [Web demosu (MP4)](docs/assets/community-web-demo.mp4?raw=true) · [iOS (EN)](ios/README.en.md) · [macOS (EN)](macos/README.en.md) · [Android (EN)](android/README.en.md) |
 | Gerçek çeviri örneği | [Çince orijinal](solutions/classroom/sample-zh.wav?raw=true) · [İngilizce sesli çıktı](solutions/classroom/translation-en.wav?raw=true) · [İngilizce çeviri metni](solutions/classroom/translation-en.txt) |
-| Resmi servis | [Global site (vuilabs.ai)](https://simultrans.vuilabs.ai/welcome/en/?utm_source=github) · [Çin sitesi (lunalabs.cn)](https://simultrans.lunalabs.cn/welcome/?lang=zh-CN&utm_source=github) · iOS App Store ([ABD](https://apps.apple.com/us/app/luna-translator/id6806330215) · [Hong Kong](https://apps.apple.com/hk/app/luna-%E5%90%8C%E5%82%B3/id6806330215) · [Çin anakarası](https://apps.apple.com/cn/app/luna%E5%90%8C%E4%BC%A0/id6806330215)) · [iPhone'da demo (MP4)](docs/assets/official-ios-live-demo.mp4?raw=true) |
+| Resmi servis | [Global site (vuilabs.ai)](https://simultrans.vuilabs.ai/welcome/en/?utm_source=github) · [Çin sitesi (lunalabs.cn)](https://simultrans.lunalabs.cn/welcome/?lang=zh-CN&utm_source=github) · iOS App Store ([ABD](https://apps.apple.com/us/app/lunalingo-live-translation/id6851758132) · [Hong Kong](https://apps.apple.com/hk/app/lunalingo-live-translation/id6851758132) · [Çin anakarası](https://apps.apple.com/cn/app/id6806330215)) · [iPhone'da demo (MP4)](docs/assets/official-ios-live-demo.mp4?raw=true) |
 | Resmi masaüstü ve Android uygulamaları | [Android APK (Global)](https://simultrans.vuilabs.ai/api/downloads/android/intl/latest) · [Android APK (Çin anakarası)](https://simultrans.lunalabs.cn/api/downloads/android/latest) · [macOS DMG](https://simultrans.lunalabs.cn/api/downloads/macos/latest) |
 
 ## Yol haritası
