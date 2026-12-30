@@ -4233,7 +4233,7 @@ function DuoShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange }
       busy={busy}
       restoreHeader={completionRequested}
       infoNotice={leftSession.completionReason === 'session_time_limit' || rightSession.completionReason === 'session_time_limit' ? sessionTimeLimitNotice : leftSession.sourceWarning || rightSession.sourceWarning || (duoMicSilence.warning ? translate(MIC_SILENCE_WARNING_KEY) : undefined)}
-      endingNotice={sessionEnding.notice}
+      endingNotice={sessionEnding.visible ? translate('本次同传将在 {count} 秒后自动结束').replace('{count}', String(sessionEnding.secondsLeft)) : undefined}
       liveSnapshot={sessionMode === 'consumer' && config?.community !== true && checkpointSessionIDs.length === 2 ? { ...(checkpointInput || { sessionId: checkpointSessionIDs.join(':'), sourceLanguage: leftSourceLanguage, targetLanguage: leftTargetLanguages[0], durationMs: 0, sourceText: '', translationText: '', units: [] }), targetLanguages: [...new Set([...leftTargetLanguages, ...rightTargetLanguages])] } : undefined}
       liveStatus={terminalStatus(status) ? 'ended' : leftSession.paused && rightSession.paused ? 'paused' : 'live'}
       settings={settings}
