@@ -4,7 +4,7 @@
 
 <h1 align="center">LunaLingo: Live Translation</h1>
 
-<p align="center"><sub>Formerly known as <strong>Luna Translator</strong> / <strong>LunaLingo</strong> / <strong>Luna翻译</strong>.</sub></p>
+<p align="center"><sub>Formerly known as <strong>Luna Translator</strong> / <strong>Luna 同传</strong> / <strong>Luna翻译</strong>.</sub></p>
 
 <p align="center"><strong>Built to be the world's fastest simultaneous interpreting product — fastest, most accurate, and most scenario-ready</strong> by VUI Labs (<strong>LunaLingo</strong>). Live bilingual captions, real-time translated speech &amp; full-scenario open-source solution across Web, iOS, macOS &amp; Android, transparently benchmarked on <a href="benchmarks/README.md">FLEURS &amp; RealSI (xCOMET · MetricX-24)</a>.</p>
 
