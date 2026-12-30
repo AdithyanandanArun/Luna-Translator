@@ -495,6 +495,11 @@ const messages: Record<string, [string, string, string, string]> = {
   // Two-person sessions: {side} is A or B.
   '甲': ['A', 'A', 'A', 'A'],
   '乙': ['B', 'B', 'B', 'B'],
+  '说话人': ['Speaker', 'Sprecher', 'Pembicara', 'Konuşmacı'],
+  '{side}说话人': ['Speaker {side}', 'Sprecher {side}', 'Pembicara {side}', 'Konuşmacı {side}'],
+  '请甲或乙开始说话，翻译结果将在这里显示…': ['A or B can start speaking; the translation will appear here…', 'A oder B kann lossprechen; die Übersetzung erscheint hier…', 'A atau B dapat mulai berbicara. Terjemahan akan muncul di sini…', 'A veya B konuşmaya başlayabilir; çeviri burada görünecek…'],
+  '请{side}开始说话…': ['{side} can start speaking…', '{side} kann lossprechen…', '{side} dapat mulai berbicara…', '{side} konuşmaya başlayabilir…'],
+  '{side}：该记录未保存{language}的完整译文分段。': ['Side {side}: the full translation was not saved for this language: {language}', 'Seite {side}: Die vollständige Übersetzung wurde für diese Sprache nicht gespeichert: {language}', 'Pihak {side}: terjemahan lengkap tidak tersimpan untuk bahasa ini: {language}', '{side} tarafı: bu dil için çevirinin tamamı kaydedilmedi: {language}'],
   '{side}的输入语言': ['Side {side}: input language', 'Seite {side}: Eingabesprache', 'Pihak {side}: bahasa masukan', '{side} tarafı: giriş dili'],
   '{side}的输出语言': ['Side {side}: output language', 'Seite {side}: Ausgabesprache', 'Pihak {side}: bahasa keluaran', '{side} tarafı: çıkış dili'],
   '{side}的来源语言：{language}': ['Side {side}: spoken language {language}', 'Seite {side}: gesprochene Sprache {language}', 'Pihak {side}: bahasa yang diucapkan {language}', '{side} tarafı: konuşulan dil {language}'],

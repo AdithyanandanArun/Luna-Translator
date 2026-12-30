@@ -4331,9 +4331,9 @@ function DuoShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange }
             const targets = side === 'a' ? leftTargetLanguages : rightTargetLanguages
             const primaryLanguage = side === 'a' ? leftPrimaryLanguage : rightPrimaryLanguage
             return (
-              <section key={side} className={`showcase-duo-panel showcase-duo-panel--${side}`} aria-label={`${duoSideLabel(side)}说话人`}>
+              <section key={side} className={`showcase-duo-panel showcase-duo-panel--${side}`} aria-label={translate('{side}说话人').replace('{side}', translate(duoSideLabel(side)))}>
                 <header className="showcase-duo-panel-head">
-                  <span className="showcase-duo-panel-side"><b aria-hidden="true">{duoSideLabel(side)}</b>说话人</span>
+                  <span className="showcase-duo-panel-side"><b aria-hidden="true">{translate(duoSideLabel(side))}</b>{translate('说话人')}</span>
                   <span className="showcase-duo-panel-languages">
                     <span>{shortLanguageLabel(sourceLanguage, appLanguage)}</span>
                     <i aria-hidden="true" />
@@ -4344,7 +4344,7 @@ function DuoShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange }
                   <div className="realtime-showcase-transcript-track">
                     {sideBubbles.map((bubble) => renderDuoBubble(bubble, follower))}
                     {sideBubbles.length === 0 && (
-                      <p className="realtime-showcase-listening">{visibleBubbles.length === 0 && side === 'a' ? '请甲或乙开始说话，翻译结果将在这里显示…' : `请${duoSideLabel(side)}开始说话…`}</p>
+                      <p className="realtime-showcase-listening">{visibleBubbles.length === 0 && side === 'a' ? translate('请甲或乙开始说话，翻译结果将在这里显示…') : translate('请{side}开始说话…').replace('{side}', translate(duoSideLabel(side)))}</p>
                     )}
                   </div>
                   <JumpToLiveButton visible={follower.showJumpToLive} label={translate('回到实时')} onJump={follower.jumpToLive} />

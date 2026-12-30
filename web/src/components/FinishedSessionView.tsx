@@ -478,7 +478,7 @@ function DuoFinished({ data, playback, summary, frameProps, extra, footer, readO
                     type="button"
                     dir="auto"
                     className={`realtime-showcase-source showcase-source-playback${playback.playingKey === sourceKey ? ' is-playing' : ''}`}
-                    title={playback.playingKey === sourceKey ? '正在播放，点击停止' : '播放实际传入模型的音频（按本次降噪/VAD设置处理）'}
+                    title={translate(playback.playingKey === sourceKey ? '正在播放，点击停止' : '播放实际传入模型的音频（按本次降噪/VAD设置处理）')}
                     aria-pressed={playback.playingKey === sourceKey}
                     aria-label={translate('播放{side}原文音频：{text}').replace('{side}', translate(bubble.side === 'a' ? '甲' : '乙')).replace('{text}', () => source)}
                     onClick={() => { void playback.play({ sessionId, startMs: bubble.startMs, endMs: showcaseAudioEndMs(sideRows, sideRowIndex), outputDeviceId: 'default', key: sourceKey }) }}
@@ -525,7 +525,7 @@ function DuoFinished({ data, playback, summary, frameProps, extra, footer, readO
             const language = side === 'a' ? leftPrimaryLanguage : rightPrimaryLanguage
             return language && (data.bubbles || []).some(bubble => bubble.side === side)
               && !bubbles.some(bubble => bubble.side === side && bubble.translations[language]?.trim())
-              ? <p key={side} className="realtime-showcase-listening">{side === 'a' ? '甲' : '乙'}：该记录未保存{chineseLanguageNames[language] || language}的完整译文分段。</p> : null
+              ? <p key={side} className="realtime-showcase-listening">{translate('{side}：该记录未保存{language}的完整译文分段。').replace('{side}', translate(side === 'a' ? '甲' : '乙')).replace('{language}', translate(chineseLanguageNames[language] || language))}</p> : null
           })}
           {!data.bubbles?.length && !data.unassignedRows?.length && <p className="showcase-finished-empty-title"><LocalizedText source="本次没有识别到语音" /></p>}
           {extra && <div className="showcase-finished-extras">{extra}</div>}
