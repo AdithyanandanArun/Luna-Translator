@@ -471,7 +471,7 @@ function DuoFinished({ data, playback, summary, frameProps, extra, footer, readO
             return (
               <article key={`${bubble.side}-${bubble.id}`} className={`showcase-duo-bubble showcase-duo-bubble--${bubble.side} showcase-duo-bubble--history`}>
                 {/* Figma 938:5168：左侧 28×28 甲/乙角标；脚注行放点赞点踩与时间戳。 */}
-                <span className="showcase-duo-bubble-badge" aria-hidden="true">{bubble.side === 'a' ? '甲' : '乙'}</span>
+                <span className="showcase-duo-bubble-badge" aria-hidden="true">{translate(bubble.side === 'a' ? '甲' : '乙')}</span>
                 <div className="showcase-duo-bubble-body">
                 {playback.hasTrack(sessionId) ? (
                   <button
@@ -480,7 +480,7 @@ function DuoFinished({ data, playback, summary, frameProps, extra, footer, readO
                     className={`realtime-showcase-source showcase-source-playback${playback.playingKey === sourceKey ? ' is-playing' : ''}`}
                     title={playback.playingKey === sourceKey ? '正在播放，点击停止' : '播放实际传入模型的音频（按本次降噪/VAD设置处理）'}
                     aria-pressed={playback.playingKey === sourceKey}
-                    aria-label={`播放${bubble.side === 'a' ? '甲' : '乙'}原文音频：${source}`}
+                    aria-label={translate('播放{side}原文音频：{text}').replace('{side}', translate(bubble.side === 'a' ? '甲' : '乙')).replace('{text}', () => source)}
                     onClick={() => { void playback.play({ sessionId, startMs: bubble.startMs, endMs: showcaseAudioEndMs(sideRows, sideRowIndex), outputDeviceId: 'default', key: sourceKey }) }}
                   >
                     <ShowcaseTypewriterText text={source} enabled={false} onProgress={follow.onTextProgress} />

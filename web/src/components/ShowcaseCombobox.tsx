@@ -6,6 +6,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react'
+import { useAppLanguage } from '../lib/AppLanguageProvider'
 
 export type ShowcaseComboboxOption = {
   value: string
@@ -45,6 +46,7 @@ export default function ShowcaseCombobox({
   const rootRef = useRef<HTMLDivElement>(null)
   const followActive = useRef(false)
   const listboxId = useId()
+  const { translate } = useAppLanguage()
   const selectedIndex = options.findIndex((option) => option.value === value)
   const selected = selectedIndex >= 0 ? options[selectedIndex] : undefined
   // The highlight belongs to an option, not to a position: callers may pass a new array on every render.
@@ -150,7 +152,7 @@ export default function ShowcaseCombobox({
       </button>
 
       {open && (
-        <div id={listboxId} className="realtime-showcase-combobox-list" role="listbox" aria-label={`${ariaLabel}选项`}>
+        <div id={listboxId} className="realtime-showcase-combobox-list" role="listbox" aria-label={translate('{label}选项').replace('{label}', ariaLabel)}>
           {options.map((option, index) => {
             const isSelected = option.value === value
             return (

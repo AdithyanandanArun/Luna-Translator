@@ -492,6 +492,17 @@ const messages: Record<string, [string, string, string, string]> = {
   '正在播放': ['Playing', 'Wird abgespielt', 'Sedang diputar', 'Oynatılıyor'],
   '播放完整译文': ['Play full translation', 'Ganze Übersetzung abspielen', 'Putar terjemahan lengkap', 'Çevirinin tamamını oynat'],
   '可播放': ['Playable', 'Abspielbar', 'Dapat diputar', 'Oynatılabilir'],
+  // Two-person sessions: {side} is A or B.
+  '甲': ['A', 'A', 'A', 'A'],
+  '乙': ['B', 'B', 'B', 'B'],
+  '{side}的输入语言': ['Side {side}: input language', 'Seite {side}: Eingabesprache', 'Pihak {side}: bahasa masukan', '{side} tarafı: giriş dili'],
+  '{side}的输出语言': ['Side {side}: output language', 'Seite {side}: Ausgabesprache', 'Pihak {side}: bahasa keluaran', '{side} tarafı: çıkış dili'],
+  '{side}的来源语言：{language}': ['Side {side}: spoken language {language}', 'Seite {side}: gesprochene Sprache {language}', 'Pihak {side}: bahasa yang diucapkan {language}', '{side} tarafı: konuşulan dil {language}'],
+  '选择{side}的查看语言': ['Side {side}: choose the translation to show', 'Seite {side}: angezeigte Übersetzung auswählen', 'Pihak {side}: pilih terjemahan yang ditampilkan', '{side} tarafı: gösterilecek çeviriyi seçin'],
+  '显示{side}的{language}译文': ['Side {side}: show translation: {language}', 'Seite {side}: Übersetzung anzeigen: {language}', 'Pihak {side}: tampilkan terjemahan: {language}', '{side} tarafı: çeviriyi göster: {language}'],
+  '切换{side}主要译文语言': ['Side {side}: change the primary translation', 'Seite {side}: Hauptübersetzung wechseln', 'Pihak {side}: ganti terjemahan utama', '{side} tarafı: birincil çeviriyi değiştir'],
+  '{side}主要译文切换为{language}': ['Side {side}: set primary translation to {language}', 'Seite {side}: Hauptübersetzung auf {language} umstellen', 'Pihak {side}: ubah terjemahan utama ke {language}', '{side} tarafı: birincil çeviriyi şu dile değiştir: {language}'],
+  '播放{side}原文音频：{text}': ['Side {side}: play the original audio: {text}', 'Seite {side}: Originalton abspielen: {text}', 'Pihak {side}: putar audio asli: {text}', '{side} tarafı: orijinal sesi oynat: {text}'],
   '本地测试环境不限额度': ['No time limit in this local setup', 'Kein Zeitlimit in dieser lokalen Installation', 'Tanpa batas waktu di instalasi lokal ini', 'Bu yerel kurulumda süre sınırı yok'],
   '、': [', ', ', ', ', ', ', '],
 };

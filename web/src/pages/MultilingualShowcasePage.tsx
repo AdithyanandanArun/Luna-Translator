@@ -499,15 +499,15 @@ export function CompletedLanguageSwitch({
       <div className="showcase-completed-duo-switch" role="group" aria-label={translate('切换结束页译文语言')}>
         {groups.map((group) => (
           <div className="showcase-completed-duo-group" key={group.side}>
-            <span className="showcase-completed-duo-side">{group.side}</span>
+            <span className="showcase-completed-duo-side">{translate(group.side!)}</span>
             <div className="showcase-completed-duo-direction">
-              <span className="showcase-completed-duo-source" title={`${group.side}的来源语言：${displayLanguageName(group.sourceLanguage || 'auto', chineseNames)}`}>
+              <span className="showcase-completed-duo-source" title={translate('{side}的来源语言：{language}').replace('{side}', translate(group.side!)).replace('{language}', translate(displayLanguageName(group.sourceLanguage || 'auto', chineseNames)))}>
                 {shortLanguageLabel(group.sourceLanguage || 'auto', appLanguage)}
               </span>
               <img className="showcase-completed-duo-arrow" src="/showcase/language-direction.svg" alt="" aria-hidden="true" />
               <ShowcaseCombobox
                 className="showcase-completed-duo-target"
-                ariaLabel={`选择${group.side}的查看语言`}
+                ariaLabel={translate('选择{side}的查看语言').replace('{side}', translate(group.side!))}
                 options={group.languages.map((language) => ({ value: language, label: displayLanguageName(language, chineseNames) }))}
                 value={group.value}
                 onChange={group.onChange}
@@ -531,13 +531,13 @@ export function CompletedLanguageSwitch({
     <div className="showcase-completed-language-switch" role="group" aria-label={translate('切换结束页译文语言')}>
       {groups.map((group, index) => (
         <div className="showcase-completed-language-group" data-language-count={group.languages.length} key={group.side || index}>
-          {group.side && <span className="showcase-completed-language-side">{group.side}</span>}
+          {group.side && <span className="showcase-completed-language-side">{translate(group.side)}</span>}
           {group.languages.map((language) => (
             <button
               type="button"
               key={language}
               className={language === group.value ? 'is-active' : ''}
-              aria-label={group.side ? `显示${group.side}的${displayLanguageName(language, chineseNames)}译文` : translate('显示{language}译文').replace('{language}', displayLanguageName(language, chineseNames))}
+              aria-label={(group.side ? translate('显示{side}的{language}译文').replace('{side}', translate(group.side)) : translate('显示{language}译文')).replace('{language}', displayLanguageName(language, chineseNames))}
               aria-pressed={language === group.value}
               onClick={() => group.onChange(language)}
           >
@@ -889,12 +889,12 @@ export function LanguageDirectionSelect({ side, sourceLanguage, sourceOptions, t
     }
   })
   return <div className={`showcase-duo-language-select${side ? '' : ' showcase-duo-language-select--solo'}${open !== null ? ' is-open' : ''}`}>
-    {side && <span className="showcase-duo-language-side">{side}</span>}
-    <ShowcaseLanguagePicker ariaLabel={side ? `${side}的输入语言` : translate('输入语言')} value={[sourceLanguage]} variant="source" canary={canary}
+    {side && <span className="showcase-duo-language-side">{translate(side)}</span>}
+    <ShowcaseLanguagePicker ariaLabel={side ? translate('{side}的输入语言').replace('{side}', translate(side)) : translate('输入语言')} value={[sourceLanguage]} variant="source" canary={canary}
       options={sourceOptions.map(code => ({ code, label: shortLanguageLabel(code, language), name: optionName(code), disabled }))}
       disabled={disabled} open={open === 'source'} onOpenChange={value => onOpenChange(value ? 'source' : null)} onSelect={onSourceChange} />
     <span className="showcase-language-direction" aria-hidden="true">{canary ? <img src="/showcase/canary-figma/language-direction.svg" alt="" /> : '→'}</span>
-    <ShowcaseLanguagePicker ariaLabel={side ? `${side}的输出语言` : translate('输出语言')} value={selected} variant="target" canary={canary} multiple={maxTargets > 1}
+    <ShowcaseLanguagePicker ariaLabel={side ? translate('{side}的输出语言').replace('{side}', translate(side)) : translate('输出语言')} value={selected} variant="target" canary={canary} multiple={maxTargets > 1}
       options={targetMenu}
       hint={maxTargets > 1 ? <p className="realtime-showcase-settings-note">{translate('最多选择 {count} 种输出语言').replace('{count}', String(maxTargets))}</p> : undefined}
       disabled={disabled} open={open === 'target'} onOpenChange={value => onOpenChange(value ? 'target' : null)} onSelect={onToggle} />
@@ -3033,7 +3033,7 @@ function SoloShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange,
           {finishedView && (
             <HistorySessionSummary context={{ mode: 'solo', scene, ...historyTitle }} duration={finishedDurationMs !== null ? formatShowcaseDuration(finishedDurationMs) : undefined}>
                 {translate('输出语言')} {targetLanguages.map((language) => translate(chineseLanguageNames[language] || languageNames[language] || language)).join(' / ')}
-                {consumerQuota ? ` · ${translate(consumerQuotaLabel(consumerQuota))}` : ''}
+                {consumerQuota && <> · {consumerQuotaNode(consumerQuota, translate)}</>}
             </HistorySessionSummary>
           )}
           {terminal && <CompletedLanguageSwitch groups={[{
@@ -4154,16 +4154,16 @@ function DuoShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange }
         key={`${bubble.side}-${bubble.id}`}
         className={`showcase-duo-bubble showcase-duo-bubble--${bubble.side} showcase-duo-bubble--${variant}${activeSide === bubble.side ? ' is-active' : ''}`}
       >
-        {terminal && <span className="showcase-duo-bubble-badge" aria-hidden="true">{duoSideLabel(bubble.side)}</span>}
+        {terminal && <span className="showcase-duo-bubble-badge" aria-hidden="true">{translate(duoSideLabel(bubble.side))}</span>}
         <div className="showcase-duo-bubble-body">
           {terminal && playback.hasTrack(sessionId) ? (
             <button
               type="button"
               dir="auto"
               className={`realtime-showcase-source showcase-source-playback${playback.playingKey === sourceKey ? ' is-playing' : ''}`}
-              title={playback.playingKey === sourceKey ? '正在播放，点击停止' : '播放实际传入模型的音频（按本次降噪/VAD设置处理）'}
+              title={translate(playback.playingKey === sourceKey ? '正在播放，点击停止' : '播放实际传入模型的音频（按本次降噪/VAD设置处理）')}
               aria-pressed={playback.playingKey === sourceKey}
-              aria-label={`播放${duoSideLabel(bubble.side)}原文音频：${source}`}
+              aria-label={translate('播放{side}原文音频：{text}').replace('{side}', translate(duoSideLabel(bubble.side))).replace('{text}', () => source)}
               onClick={() => { void playback.play({
                 sessionId,
                 startMs: bubble.startMs,
@@ -4267,7 +4267,7 @@ function DuoShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange }
           {finishedView && (
             <HistorySessionSummary context={{ mode: 'duo', ...historyTitle }} duration={finishedDurationMs !== null ? formatShowcaseDuration(finishedDurationMs) : undefined}>
                 {translate('输出语言')} {[...new Set([...leftTargetLanguages, ...rightTargetLanguages])].map((language) => translate(chineseLanguageNames[language] || languageNames[language] || language)).join(' / ')}
-                {consumerQuota ? ` · ${translate(consumerQuotaLabel(consumerQuota))}` : ''}
+                {consumerQuota && <> · {consumerQuotaNode(consumerQuota, translate)}</>}
             </HistorySessionSummary>
           )}
           {terminal && <CompletedLanguageSwitch groups={[{
@@ -4350,13 +4350,13 @@ function DuoShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange }
                   <JumpToLiveButton visible={follower.showJumpToLive} label={translate('回到实时')} onJump={follower.jumpToLive} />
                 </div>
                 {(status === 'recording' || status === 'connecting' || status === 'processing') && targets.length > 1 && (
-                  <div className="showcase-row-languages showcase-duo-panel-language-switch" role="group" aria-label={`切换${duoSideLabel(side)}主要译文语言`}>
+                  <div className="showcase-row-languages showcase-duo-panel-language-switch" role="group" aria-label={translate('切换{side}主要译文语言').replace('{side}', translate(duoSideLabel(side)))}>
                     {targets.map((language) => (
                       <button
                         type="button"
                         key={language}
                         className={language === primaryLanguage ? 'is-active' : ''}
-                        aria-label={`${duoSideLabel(side)}主要译文切换为${languageNames[language] || language}`}
+                        aria-label={translate('{side}主要译文切换为{language}').replace('{side}', translate(duoSideLabel(side))).replace('{language}', languageNames[language] || language)}
                         aria-pressed={language === primaryLanguage}
                         onClick={() => {
                           setActiveSide(side)
