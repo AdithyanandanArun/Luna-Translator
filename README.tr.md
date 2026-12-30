@@ -4,7 +4,7 @@
 
 <h1 align="center">LunaLingo: Live Translation</h1>
 
-<p align="center"><sub>Eski adları: <strong>Luna Translator</strong> / <strong>LunaLingo</strong> / <strong>Luna翻译</strong>.</sub></p>
+<p align="center"><sub>Eski adları: <strong>Luna Translator</strong> / <strong>Luna 同传</strong> / <strong>Luna翻译</strong>.</sub></p>
 
 <p align="center"><strong>Dünyanın en hızlı gerçek zamanlı simultane çeviri ürünü olarak geliştirildi — en hızlı, en doğru ve sahaya en hazır</strong> VUI Labs ürünü (<strong>LunaLingo</strong>). Canlı altyazı, çevrilmiş sesli çıktı ve Web, iOS, macOS &amp; Android için açık kaynaklı uçtan uca çözüm — <a href="benchmarks/README.md">FLEURS &amp; RealSI (xCOMET · MetricX-24)</a> ile şeffaf biçimde ölçüldü.</p>
 

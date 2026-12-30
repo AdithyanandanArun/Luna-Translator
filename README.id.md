@@ -4,7 +4,7 @@
 
 <h1 align="center">LunaLingo: Live Translation</h1>
 
-<p align="center"><sub>Sebelumnya dikenal sebagai <strong>Luna Translator</strong> / <strong>LunaLingo</strong> / <strong>Luna翻译</strong>.</sub></p>
+<p align="center"><sub>Sebelumnya dikenal sebagai <strong>Luna Translator</strong> / <strong>Luna 同传</strong> / <strong>Luna翻译</strong>.</sub></p>
 
 <p align="center">VUI Labs mengembangkan <strong>LunaLingo</strong> dengan tujuan menghadirkan <strong>produk penjurubahasaan simultan tercepat di dunia, dengan akurasi tertinggi dan kesiapan terbaik untuk beragam situasi</strong>. Solusi sumber terbuka ini menyediakan takarir dwibahasa langsung dan suara terjemahan secara waktu nyata di web, iOS, macOS, dan Android. Kinerjanya diuji secara terbuka dengan <a href="benchmarks/README.md">FLEURS &amp; RealSI (xCOMET · MetricX-24)</a>.</p>
 

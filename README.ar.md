@@ -4,7 +4,7 @@
 
 <h1 align="center">LunaLingo: Live Translation</h1>
 
-<p align="center"><sub>الأسماء السابقة: <strong>Luna Translator</strong> / <strong>LunaLingo</strong> / <strong>Luna翻译</strong>.</sub></p>
+<p align="center"><sub>الأسماء السابقة: <strong>Luna Translator</strong> / <strong>Luna 同传</strong> / <strong>Luna翻译</strong>.</sub></p>
 
 <p align="center"><strong>صُمّم ليكون أسرع منتج للترجمة الفورية في العالم: الأسرع والأدق والأكثر جاهزية لمختلف السيناريوهات</strong>، من تطوير VUI Labs (<strong>LunaLingo</strong>). ترجمة نصية مباشرة ثنائية اللغة، وكلام مترجم في الوقت الفعلي، وحل مفتوح المصدر شامل لكل السيناريوهات على Web وiOS وmacOS وAndroid، مع قياس أداء شفاف على <a href="benchmarks/README.md">FLEURS &amp; RealSI (xCOMET · MetricX-24)</a>.</p>
 

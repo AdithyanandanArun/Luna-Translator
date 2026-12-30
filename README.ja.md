@@ -4,7 +4,7 @@
 
 <h1 align="center">LunaLingo: Live Translation</h1>
 
-<p align="center"><sub>旧称：<strong>Luna Translator</strong> / <strong>LunaLingo</strong> / <strong>Luna翻译</strong></sub></p>
+<p align="center"><sub>旧称：<strong>Luna Translator</strong> / <strong>Luna 同传</strong> / <strong>Luna翻译</strong></sub></p>
 
 <p align="center"><strong>世界最速のリアルタイム同時通訳プロダクトを目指して — 最速・最高精度・現場最適の同時通訳プロダクト＆オープンソースソリューション</strong>（VUI Labs / LunaLingo）。Web・iOS・macOS・Android 対応のライブ二言語字幕と翻訳音声を提供し、<a href="benchmarks/README.md">FLEURS / RealSI（xCOMET・MetricX-24）公開ベンチマーク</a>で透明に評価できます。</p>
 

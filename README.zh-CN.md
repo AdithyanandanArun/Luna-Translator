@@ -4,7 +4,7 @@
 
 <h1 align="center">LunaLingo: Live Translation（小月翻译）</h1>
 
-<p align="center"><sub>曾用名：<strong>Luna翻译</strong> / <strong>小月翻译</strong> / <strong>Luna Translator</strong></sub></p>
+<p align="center"><sub>曾用名：<strong>Luna翻译</strong> / <strong>Luna 同传</strong> / <strong>Luna Translator</strong></sub></p>
 
 <p align="center">
   <strong>致力于打造世界上最快的实时同声传译产品（小月翻译）——最快、最准、最贴合真实场景的同传产品与全场景开源解决方案。</strong><br />
