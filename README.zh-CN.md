@@ -1,11 +1,13 @@
 <p align="center">
-  <img src="docs/assets/luna-logo-rounded.svg" alt="Luna Translator" width="88" />
+  <img src="docs/assets/luna-logo-rounded.svg" alt="小月翻译" width="88" />
 </p>
 
-<h1 align="center">Luna Translator</h1>
+<h1 align="center">LunaLingo: Live Translation（小月翻译）</h1>
+
+<p align="center"><sub>曾用名：<strong>Luna翻译</strong> / <strong>Luna 同传</strong> / <strong>Luna Translator</strong></sub></p>
 
 <p align="center">
-  <strong>致力于打造世界上最快的实时同声传译产品（Luna 同传）——最快、最准、最贴合真实场景的同传产品与全场景开源解决方案。</strong><br />
+  <strong>致力于打造世界上最快的实时同声传译产品（小月翻译）——最快、最准、最贴合真实场景的同传产品与全场景开源解决方案。</strong><br />
   同时输出<strong>双语字幕 + 实时译音播报</strong>，覆盖系统声音翻译、Web / iOS / macOS / Android 全平台及 Docker 自托管（支持 Luna 公共 API、OpenAI Realtime、Google Gemini Live），并开放 <a href="benchmarks/README.zh-CN.md">FLEURS / RealSI（xCOMET · MetricX-24）公开评测基准</a>。
 </p>
 
@@ -20,14 +22,14 @@
 
 <p align="center">
   <a href="https://simultrans.lunalabs.cn/welcome/?lang=zh-CN&amp;utm_source=github"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/cta-welcome-zh-dark.svg" /><img src="docs/assets/badges/cta-welcome-zh.svg" alt="访问官网 · 立即体验 →" height="40" /></picture></a>&nbsp;
-  <a href="https://apps.apple.com/cn/app/luna%E5%90%8C%E4%BC%A0/id6806330215"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/cta-appstore-zh-dark.svg" /><img src="docs/assets/badges/cta-appstore-zh.svg" alt="App Store 下载 iOS 官方版" height="40" /></picture></a>&nbsp;
+  <a href="https://apps.apple.com/cn/app/id6806330215"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/cta-appstore-zh-dark.svg" /><img src="docs/assets/badges/cta-appstore-zh.svg" alt="App Store 下载 iOS 官方版" height="40" /></picture></a>&nbsp;
   <a href="https://simultrans.lunalabs.cn/api/downloads/macos/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/cta-macos-zh-dark.svg" /><img src="docs/assets/badges/cta-macos-zh.svg" alt="下载 macOS DMG" height="40" /></picture></a>&nbsp;
   <a href="https://simultrans.lunalabs.cn/api/downloads/android/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/cta-android-zh-dark.svg" /><img src="docs/assets/badges/cta-android-zh.svg" alt="下载 Android APK" height="40" /></picture></a>&nbsp;
   <a href="#安装与快速开始"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/cta-docker-zh-dark.svg" /><img src="docs/assets/badges/cta-docker-zh.svg" alt="Docker 自托管" height="40" /></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://simultrans.lunalabs.cn/welcome/?lang=zh-CN&amp;utm_source=github">国内官网（lunalabs.cn）</a> · <a href="https://simultrans.vuilabs.ai/welcome/en/?utm_source=github">国际官网（vuilabs.ai）</a> · <strong>iOS</strong>（<a href="https://apps.apple.com/cn/app/luna%E5%90%8C%E4%BC%A0/id6806330215">大陆</a> · <a href="https://apps.apple.com/hk/app/luna-%E5%90%8C%E5%82%B3/id6806330215">香港</a> · <a href="https://apps.apple.com/us/app/luna-translator/id6806330215">美区</a>）<br />
+  <a href="https://simultrans.lunalabs.cn/welcome/?lang=zh-CN&amp;utm_source=github">国内官网（lunalabs.cn）</a> · <a href="https://simultrans.vuilabs.ai/welcome/en/?utm_source=github">国际官网（vuilabs.ai）</a> · <strong>iOS</strong>（<a href="https://apps.apple.com/cn/app/id6806330215">大陆</a> · <a href="https://apps.apple.com/hk/app/lunalingo-live-translation/id6851758132">香港</a> · <a href="https://apps.apple.com/us/app/lunalingo-live-translation/id6851758132">美区</a>）<br />
   <a href="https://github.com/VUILabsAI/Luna-Translator/releases/latest">发行包（v0.3.4）</a> · <a href="#企业与开发者解决方案">B端方案与API</a> · <a href="#公开评测基准">公开评测</a> · <a href="https://github.com/VUILabsAI/Luna-Translator/discussions/95">Discussions 社区</a> · <a href="solutions/classroom/translation-en.wav?raw=true">听真实译音</a> · <a href="examples/quickstart/README.md">Go&nbsp;API</a> · <a href="https://x.com/VUILabsAI">X（@VUILabsAI）</a><br />
   <a href="README.md">English</a> · 简体中文 · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.ar.md">العربية</a>
 </p>
@@ -49,7 +51,7 @@ https://github.com/user-attachments/assets/fdcd458a-f866-495a-bbe6-160ed69436f7
 
 > [!TIP]
 > **想 10 秒直接用上视频同款实时同传（免 Docker、免配 API Key）？**  
-> 直接下载官方全端客户端：**iOS App Store**（[**中国大陆**](https://apps.apple.com/cn/app/luna%E5%90%8C%E4%BC%A0/id6806330215) · [**中国香港**](https://apps.apple.com/hk/app/luna-%E5%90%8C%E5%82%B3/id6806330215) · [**美区**](https://apps.apple.com/us/app/luna-translator/id6806330215)）· [**macOS DMG**](https://simultrans.lunalabs.cn/api/downloads/macos/latest) · **Android 官方 APK**（[**中国大陆版**](https://simultrans.lunalabs.cn/api/downloads/android/latest) · [**海外国际版**](https://simultrans.vuilabs.ai/api/downloads/android/intl/latest) · [签名校验](#官方-android-apk-签名校验)），或访问 [**国内官网（`lunalabs.cn`）**](https://simultrans.lunalabs.cn/welcome/?lang=zh-CN&utm_source=github) / [**国际官网（`vuilabs.ai`）**](https://simultrans.vuilabs.ai/welcome/en/?utm_source=github)；如需私有自托管或二次开发，请继续看下方 60 秒 Docker 启动。
+> 直接下载官方全端客户端：**iOS App Store**（[**中国大陆**](https://apps.apple.com/cn/app/id6806330215) · [**中国香港**](https://apps.apple.com/hk/app/lunalingo-live-translation/id6851758132) · [**美区**](https://apps.apple.com/us/app/lunalingo-live-translation/id6851758132)）· [**macOS DMG**](https://simultrans.lunalabs.cn/api/downloads/macos/latest) · **Android 官方 APK**（[**中国大陆版**](https://simultrans.lunalabs.cn/api/downloads/android/latest) · [**海外国际版**](https://simultrans.vuilabs.ai/api/downloads/android/intl/latest) · [签名校验](#官方-android-apk-签名校验)），或访问 [**国内官网（`lunalabs.cn`）**](https://simultrans.lunalabs.cn/welcome/?lang=zh-CN&utm_source=github) / [**国际官网（`vuilabs.ai`）**](https://simultrans.vuilabs.ai/welcome/en/?utm_source=github)；如需私有自托管或二次开发，请继续看下方 60 秒 Docker 启动。
 
 ### 60 秒本地启动（BYOK，无需 GPU）
 
@@ -78,13 +80,13 @@ Go 后端（`/ws/translate`）统一支持 **[Luna 公共 API](https://simultran
 | --- | --- | --- |
 | **最适合谁** | 想在手机或电脑上立刻开箱使用同声传译的个人与会议用户 | 希望自带密钥（BYOK）、内网私有部署或二次开发的开发者与团队 |
 | **上手耗时** | **10 秒** — App Store 下载或打开官网即用，无需配置 API Key | **60 秒** — Docker Compose 启动，自行接入 OpenAI / Gemini / Luna / 百炼密钥 |
-| **客户端形态** | 成品 iOS App Store（[**大陆**](https://apps.apple.com/cn/app/luna%E5%90%8C%E4%BC%A0/id6806330215) · [**香港**](https://apps.apple.com/hk/app/luna-%E5%90%8C%E5%82%B3/id6806330215) · [**美区**](https://apps.apple.com/us/app/luna-translator/id6806330215)）、[**macOS DMG**](https://simultrans.lunalabs.cn/api/downloads/macos/latest)、**Android APK**（[**大陆**](https://simultrans.lunalabs.cn/api/downloads/android/latest) / [**国际**](https://simultrans.vuilabs.ai/api/downloads/android/intl/latest)）与网页版（见[**官网**](https://simultrans.lunalabs.cn/welcome/?lang=zh-CN&utm_source=github)） | 全开源 Web、iOS（Xcode）、macOS（SwiftPM）、Android（Gradle）与 Go 后端 |
+| **客户端形态** | 成品 iOS App Store（[**大陆**](https://apps.apple.com/cn/app/id6806330215) · [**香港**](https://apps.apple.com/hk/app/lunalingo-live-translation/id6851758132) · [**美区**](https://apps.apple.com/us/app/lunalingo-live-translation/id6851758132)）、[**macOS DMG**](https://simultrans.lunalabs.cn/api/downloads/macos/latest)、**Android APK**（[**大陆**](https://simultrans.lunalabs.cn/api/downloads/android/latest) / [**国际**](https://simultrans.vuilabs.ai/api/downloads/android/intl/latest)）与网页版（见[**官网**](https://simultrans.lunalabs.cn/welcome/?lang=zh-CN&utm_source=github)） | 全开源 Web、iOS（Xcode）、macOS（SwiftPM）、Android（Gradle）与 Go 后端 |
 | **核心能力** | 官方托管同传模型、源文纠错不断流零积压实时字幕、可定制 macOS 悬浮字幕、原声克隆、多端同步与持续版本更新 | BYOK OpenAI Realtime / Gemini Live / Luna API、进程外零崩溃 OBS `/overlay`、SRT/WebVTT 导出、历史搜索跳播与一键评测 CLI |
-| **快速入口** | [**国内官网（`lunalabs.cn`）→**](https://simultrans.lunalabs.cn/welcome/?lang=zh-CN&utm_source=github) · [**国际官网（`vuilabs.ai`）→**](https://simultrans.vuilabs.ai/welcome/en/?utm_source=github) · **iOS：**[大陆](https://apps.apple.com/cn/app/luna%E5%90%8C%E4%BC%A0/id6806330215) / [香港](https://apps.apple.com/hk/app/luna-%E5%90%8C%E5%82%B3/id6806330215) / [美区](https://apps.apple.com/us/app/luna-translator/id6806330215) · [**macOS DMG**](https://simultrans.lunalabs.cn/api/downloads/macos/latest) · **Android：**[大陆](https://simultrans.lunalabs.cn/api/downloads/android/latest) / [国际](https://simultrans.vuilabs.ai/api/downloads/android/intl/latest) | [**60 秒 Docker 自托管指南 →**](#安装与快速开始) · **同传 API 文档：**[**中国大陆**](https://doc.vuilabs.cn/api-reference/live-translate/) / [**海外国际**](https://doc.vuilabs.ai/api-reference/live-translate/?referralCode=gh_interpret)（[获取 API Key](https://www.vuilabs.ai?referralCode=gh_interpret)） |
+| **快速入口** | [**国内官网（`lunalabs.cn`）→**](https://simultrans.lunalabs.cn/welcome/?lang=zh-CN&utm_source=github) · [**国际官网（`vuilabs.ai`）→**](https://simultrans.vuilabs.ai/welcome/en/?utm_source=github) · **iOS：**[大陆](https://apps.apple.com/cn/app/id6806330215) / [香港](https://apps.apple.com/hk/app/lunalingo-live-translation/id6851758132) / [美区](https://apps.apple.com/us/app/lunalingo-live-translation/id6851758132) · [**macOS DMG**](https://simultrans.lunalabs.cn/api/downloads/macos/latest) · **Android：**[大陆](https://simultrans.lunalabs.cn/api/downloads/android/latest) / [国际](https://simultrans.vuilabs.ai/api/downloads/android/intl/latest) | [**60 秒 Docker 自托管指南 →**](#安装与快速开始) · **同传 API 文档：**[**中国大陆**](https://doc.vuilabs.cn/api-reference/live-translate/) / [**海外国际**](https://doc.vuilabs.ai/api-reference/live-translate/?referralCode=gh_interpret)（[获取 API Key](https://www.vuilabs.ai?referralCode=gh_interpret)） |
 
 ### 为什么选择 Luna Translator？（同类方案横向对比）
 
-| 能力维度 | **Luna Translator（Luna 同传）** | 本地 Whisper / 转写字幕工具 | 会议软件自带字幕（Zoom / Teams / 腾讯会议） | 单一模型 Realtime Demo |
+| 能力维度 | **Luna Translator（小月翻译）** | 本地 Whisper / 转写字幕工具 | 会议软件自带字幕（Zoom / Teams / 腾讯会议） | 单一模型 Realtime Demo |
 | --- | :---: | :---: | :---: | :---: |
 | **实时语音译音播报（S2ST）** | ✅ 双语字幕 + 低延迟译音 | ❌ 通常仅文字字幕 | ❌ 通常仅字幕无同传译音 | ⚠️ 绑定单一厂商 |
 | **零本地 GPU 门槛** | ✅ 60 秒 Docker 或 10 秒官方版 | ❌ 吃显存 / CPU 发热高 | ✅ 云端托管 | ✅ 云端 API |
@@ -189,7 +191,7 @@ node benchmarks/scripts/run-benchmark.mjs \
 
 以下为 2026 年 9–10 月实测对比摘要（`XCOMET-XXL` ↑ 与有参考 `MetricX-24 Hybrid XXL v2p6` ↓；完整分组数据与复现规范见 [评测总览](benchmarks/README.zh-CN.md#五社区对比榜单基线与开放提交)）：
 
-| 评测维度 | 样本规模 | **LunaLT（Luna 同传）** | 主要对比系统 |
+| 评测维度 | 样本规模 | **LunaLT（小月翻译）** | 主要对比系统 |
 |---|---|---|---|
 | **FLEURS 15 语向实时平均** | 2,250 条（15 方向 × 150 条） | **xCOMET `0.8699` (#1)** · **MetricX-24 `2.75` (#1)** · **LAAL `1.61 s` (#1)** | Qwen3.8-LiveTranslate（`0.8686` / `3.20` / `2.62 s`）· Gemini 3.5 Live（`0.7629` / `5.17` / `2.77 s`） |
 | **RealSI 长讲话（`zh → en`）** | 10 段（3–7 分钟真实演讲） | **MetricX-24 `2.94` (#1)** · **LAAL `2.07 s` (#1)** · xCOMET `0.8988` | Qwen3.8（`0.9130` / `3.46` / `10.15 s`）· Hy-SimulMT（`2.21 s`）· Gemini 3.5（`2.94 s`）· GPT-Realtime（`4.28 s`） |
@@ -407,7 +409,7 @@ python3 scripts/check-public-content.py
 
 29 秒 iPhone 真机中译英实时同传演示请直接查看顶部 [真实同传演示](#真实同传演示)。上方 Android 图片来自 1.0.11（90）构建的模拟器。
 
-官方 iOS App 现已上架 [**中国大陆 App Store**](https://apps.apple.com/cn/app/luna%E5%90%8C%E4%BC%A0/id6806330215)、[**中国香港 App Store**](https://apps.apple.com/hk/app/luna-%E5%90%8C%E5%82%B3/id6806330215) 与 [**美区 App Store**](https://apps.apple.com/us/app/luna-translator/id6806330215)；官方桌面与安卓安装包可直接下载 [**macOS DMG**](https://simultrans.lunalabs.cn/api/downloads/macos/latest)、[**Android 中国大陆版 APK**](https://simultrans.lunalabs.cn/api/downloads/android/latest) 与 [**Android 海外国际版 APK**](https://simultrans.vuilabs.ai/api/downloads/android/intl/latest)，完整产品详情请访问 [国内官网（`lunalabs.cn`）](https://simultrans.lunalabs.cn/welcome/?lang=zh-CN&utm_source=github) 或 [国际官网（`vuilabs.ai`）](https://simultrans.vuilabs.ai/welcome/en/?utm_source=github)。自托管开源客户端构建指南见 [iOS](ios/README.md)、[macOS](macos/README.md) 与 [Android](android/README.md)。
+官方 iOS App 现已上架 [**中国大陆 App Store**](https://apps.apple.com/cn/app/id6806330215)、[**中国香港 App Store**](https://apps.apple.com/hk/app/lunalingo-live-translation/id6851758132) 与 [**美区 App Store**](https://apps.apple.com/us/app/lunalingo-live-translation/id6851758132)；官方桌面与安卓安装包可直接下载 [**macOS DMG**](https://simultrans.lunalabs.cn/api/downloads/macos/latest)、[**Android 中国大陆版 APK**](https://simultrans.lunalabs.cn/api/downloads/android/latest) 与 [**Android 海外国际版 APK**](https://simultrans.vuilabs.ai/api/downloads/android/intl/latest)，完整产品详情请访问 [国内官网（`lunalabs.cn`）](https://simultrans.lunalabs.cn/welcome/?lang=zh-CN&utm_source=github) 或 [国际官网（`vuilabs.ai`）](https://simultrans.vuilabs.ai/welcome/en/?utm_source=github)。自托管开源客户端构建指南见 [iOS](ios/README.md)、[macOS](macos/README.md) 与 [Android](android/README.md)。
 
 #### 官方 Android APK 签名校验
 

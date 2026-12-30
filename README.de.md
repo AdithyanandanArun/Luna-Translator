@@ -1,10 +1,12 @@
 <p align="center">
-  <img src="docs/assets/luna-logo-rounded.svg" alt="Luna Translator" width="88" />
+  <img src="docs/assets/luna-logo-rounded.svg" alt="LunaLingo: Live Translation" width="88" />
 </p>
 
-<h1 align="center">Luna Translator</h1>
+<h1 align="center">LunaLingo: Live Translation</h1>
 
-<p align="center"><strong>Entwickelt als schnellstes Echtzeit-Simultandolmetsch-Produkt der Welt — am schnellsten, präzisesten und praxisnahesten</strong> von VUI Labs (<strong>Luna Translator</strong>). Live-Untertitel, übersetzte Sprachausgabe und quelloffene Komplettlösung für Web, iOS, macOS &amp; Android — transparent evaluiert mit <a href="benchmarks/README.md">FLEURS &amp; RealSI (xCOMET · MetricX-24)</a>.</p>
+<p align="center"><sub>Früher bekannt als <strong>Luna Translator</strong> / <strong>Luna 同传</strong> / <strong>Luna翻译</strong>.</sub></p>
+
+<p align="center"><strong>Entwickelt als schnellstes Echtzeit-Simultandolmetsch-Produkt der Welt — am schnellsten, präzisesten und praxisnahesten</strong> von VUI Labs (<strong>LunaLingo</strong>). Live-Untertitel, übersetzte Sprachausgabe und quelloffene Komplettlösung für Web, iOS, macOS &amp; Android — transparent evaluiert mit <a href="benchmarks/README.md">FLEURS &amp; RealSI (xCOMET · MetricX-24)</a>.</p>
 
 <!-- rankings:hero:start -->
 <!-- Mit scripts/readme-badges.mjs generiert. Zum Aktualisieren docs/rankings.json bearbeiten und das Skript erneut ausführen. -->
@@ -17,14 +19,14 @@
 
 <p align="center">
   <a href="https://simultrans.vuilabs.ai/welcome/en/?utm_source=github"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/cta-welcome-de-dark.svg" /><img src="docs/assets/badges/cta-welcome-de.svg" alt="Offizielle Website →" height="40" /></picture></a>&nbsp;
-  <a href="https://apps.apple.com/us/app/luna-translator/id6806330215"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/cta-appstore-de-dark.svg" /><img src="docs/assets/badges/cta-appstore-de.svg" alt="Laden im App Store" height="40" /></picture></a>&nbsp;
+  <a href="https://apps.apple.com/us/app/lunalingo-live-translation/id6851758132"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/cta-appstore-de-dark.svg" /><img src="docs/assets/badges/cta-appstore-de.svg" alt="Laden im App Store" height="40" /></picture></a>&nbsp;
   <a href="https://simultrans.lunalabs.cn/api/downloads/macos/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/cta-macos-de-dark.svg" /><img src="docs/assets/badges/cta-macos-de.svg" alt="macOS DMG laden" height="40" /></picture></a>&nbsp;
   <a href="https://simultrans.vuilabs.ai/api/downloads/android/intl/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/cta-android-de-dark.svg" /><img src="docs/assets/badges/cta-android-de.svg" alt="Android APK laden (Global)" height="40" /></picture></a>&nbsp;
   <a href="#installation-und-schnellstart"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/cta-docker-en-dark.svg" /><img src="docs/assets/badges/cta-docker-en.svg" alt="Self-Host (Docker)" height="40" /></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://simultrans.vuilabs.ai/welcome/en/?utm_source=github">Global (vuilabs.ai)</a> · <a href="https://simultrans.lunalabs.cn/welcome/?lang=zh-CN&amp;utm_source=github">China (lunalabs.cn)</a> · <strong>iOS</strong> (<a href="https://apps.apple.com/us/app/luna-translator/id6806330215">USA</a> · <a href="https://apps.apple.com/hk/app/luna-%E5%90%8C%E5%82%B3/id6806330215">Hongkong</a> · <a href="https://apps.apple.com/cn/app/luna%E5%90%8C%E4%BC%A0/id6806330215">Festlandchina</a>)<br />
+  <a href="https://simultrans.vuilabs.ai/welcome/en/?utm_source=github">Global (vuilabs.ai)</a> · <a href="https://simultrans.lunalabs.cn/welcome/?lang=zh-CN&amp;utm_source=github">China (lunalabs.cn)</a> · <strong>iOS</strong> (<a href="https://apps.apple.com/us/app/lunalingo-live-translation/id6851758132">USA</a> · <a href="https://apps.apple.com/hk/app/lunalingo-live-translation/id6851758132">Hongkong</a> · <a href="https://apps.apple.com/cn/app/id6806330215">Festlandchina</a>)<br />
   <a href="https://github.com/VUILabsAI/Luna-Translator/releases/latest">Releases (v0.3.4)</a> · <a href="benchmarks/README.md">Benchmarks</a> · <a href="https://github.com/VUILabsAI/Luna-Translator/discussions/95">Discussions</a> · <a href="solutions/classroom/translation-en.wav?raw=true">Audio-Beispiel</a> · <a href="examples/quickstart/README.en.md">Go API</a><br />
   <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · Deutsch · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.ar.md">العربية</a>
 </p>
@@ -38,7 +40,7 @@ Luna Translator unterstützt Vorträge, Präsentationen und persönliche Gesprä
 Das Repository enthält ein selbst hostbares Web-Frontend, ein Go-Backend sowie native Community-Clients für iOS (SwiftUI), macOS (`LunaCommunityMac` mit ScreenCaptureKit-Systemaudio-Aufnahme und schwebenden zweisprachigen Untertiteln) und Android (Kotlin + Jetpack Compose). Die Bereitstellung benötigt keine lokale GPU, da konfigurierte externe Dienste (OpenAI Realtime API BYOK, Google Gemini Live API BYOK, Luna API oder Model Studio) die Spracherkennung und Übersetzung übernehmen. Die Web-Oberfläche ist auf vereinfachtem Chinesisch, Englisch und Deutsch verfügbar.
 
 > [!TIP]
-> **Lieber sofort ohne Docker und ohne eigene API-Schlüssel starten?** Hol dir die offiziellen Apps — **iOS App Store** ([USA](https://apps.apple.com/us/app/luna-translator/id6806330215) · [Hongkong](https://apps.apple.com/hk/app/luna-%E5%90%8C%E5%82%B3/id6806330215) · [Festlandchina](https://apps.apple.com/cn/app/luna%E5%90%8C%E4%BC%A0/id6806330215)) · [**macOS DMG**](https://simultrans.lunalabs.cn/api/downloads/macos/latest) · [**Android APK (Global)**](https://simultrans.vuilabs.ai/api/downloads/android/intl/latest) ([Festlandchina](https://simultrans.lunalabs.cn/api/downloads/android/latest) · [SHA-256-Prüfung](README.md#official-android-apk-verification)) — oder besuche die [**offizielle Website (vuilabs.ai)**](https://simultrans.vuilabs.ai/welcome/en/?utm_source=github). Für Self-Hosting einfach unten weiterlesen.
+> **Lieber sofort ohne Docker und ohne eigene API-Schlüssel starten?** Hol dir die offiziellen Apps — **iOS App Store** ([USA](https://apps.apple.com/us/app/lunalingo-live-translation/id6851758132) · [Hongkong](https://apps.apple.com/hk/app/lunalingo-live-translation/id6851758132) · [Festlandchina](https://apps.apple.com/cn/app/id6806330215)) · [**macOS DMG**](https://simultrans.lunalabs.cn/api/downloads/macos/latest) · [**Android APK (Global)**](https://simultrans.vuilabs.ai/api/downloads/android/intl/latest) ([Festlandchina](https://simultrans.lunalabs.cn/api/downloads/android/latest) · [SHA-256-Prüfung](README.md#official-android-apk-verification)) — oder besuche die [**offizielle Website (vuilabs.ai)**](https://simultrans.vuilabs.ai/welcome/en/?utm_source=github). Für Self-Hosting einfach unten weiterlesen.
 
 ## Installation und Schnellstart
 
@@ -64,7 +66,7 @@ Für die direkte Integration der Simultandolmetsch-API (`X-API-Key`) siehe die *
 |---|---|
 | Community Edition | [Web-Demo (MP4)](docs/assets/community-web-demo.mp4?raw=true) · [iOS (EN)](ios/README.en.md) · [macOS (EN)](macos/README.en.md) · [Android (EN)](android/README.en.md) |
 | Echte Übersetzungsprobe | [Chinesisches Original](solutions/classroom/sample-zh.wav?raw=true) · [Englische Sprachausgabe](solutions/classroom/translation-en.wav?raw=true) · [Englischer Übersetzungstext](solutions/classroom/translation-en.txt) |
-| Offizieller Dienst | [Globale Website (vuilabs.ai)](https://simultrans.vuilabs.ai/welcome/en/?utm_source=github) · [China-Website (lunalabs.cn)](https://simultrans.lunalabs.cn/welcome/?lang=zh-CN&utm_source=github) · iOS App Store ([USA](https://apps.apple.com/us/app/luna-translator/id6806330215) · [Hongkong](https://apps.apple.com/hk/app/luna-%E5%90%8C%E5%82%B3/id6806330215) · [Festlandchina](https://apps.apple.com/cn/app/luna%E5%90%8C%E4%BC%A0/id6806330215)) · [Demo auf einem iPhone (MP4)](docs/assets/official-ios-live-demo.mp4?raw=true) |
+| Offizieller Dienst | [Globale Website (vuilabs.ai)](https://simultrans.vuilabs.ai/welcome/en/?utm_source=github) · [China-Website (lunalabs.cn)](https://simultrans.lunalabs.cn/welcome/?lang=zh-CN&utm_source=github) · iOS App Store ([USA](https://apps.apple.com/us/app/lunalingo-live-translation/id6851758132) · [Hongkong](https://apps.apple.com/hk/app/lunalingo-live-translation/id6851758132) · [Festlandchina](https://apps.apple.com/cn/app/id6806330215)) · [Demo auf einem iPhone (MP4)](docs/assets/official-ios-live-demo.mp4?raw=true) |
 | Offizielle Desktop- & Android-Apps | [Android APK (Global)](https://simultrans.vuilabs.ai/api/downloads/android/intl/latest) · [Android APK (Festlandchina)](https://simultrans.lunalabs.cn/api/downloads/android/latest) · [macOS DMG](https://simultrans.lunalabs.cn/api/downloads/macos/latest) |
 
 ## Roadmap
