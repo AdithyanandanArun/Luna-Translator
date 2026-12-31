@@ -15,3 +15,5 @@ export function saveQuickTranscriptDisplay(value: TranscriptDisplayMode) { local
 
 const rtlLanguages = new Set(['ar', 'ur'])
 export const isRTLLanguage = (language: string) => rtlLanguages.has(language)
+/** Direction of a line in a known language. `auto` alone goes by the first letter, which is wrong for "OpenAI أطلقت…". */
+export const captionDirection = (language?: string) => (language && isRTLLanguage(language) ? 'rtl' : 'auto')

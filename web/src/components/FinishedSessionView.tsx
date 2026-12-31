@@ -35,6 +35,7 @@ import { useHistoryTitle } from '../hooks/useHistoryTitle'
 import { useAppLanguage } from '../lib/AppLanguageProvider'
 import { createConsumerShareLink, type ConsumerHistoryTitle } from '../lib/consumerHistory'
 import type { SessionSettings } from '../lib/sessionSettings'
+import { captionDirection } from '../lib/transcriptDisplay'
 import { asrDisplayText } from '../lib/showcaseTranscript'
 import { HistorySearch, SegmentTimestamp } from './HistorySearch'
 import type { SearchSegment } from '../lib/historySearch'
@@ -301,7 +302,7 @@ function MeetingFinished({ rows, summary, frameProps, extra, footer, publicShare
               {/* 与单人历史行同一套样式（原文 + 这一路译文），但没有音频可播、不收赞踩，所以不出页脚；
                   本人那句只有原文，不出「…」占位的译文行。 */}
               <article className="showcase-multilingual-row showcase-multilingual-row--history" data-showcase-row-id={row.id}>
-                <p className="realtime-showcase-source" lang={row.sourceLanguage} dir="auto">
+                <p className="realtime-showcase-source" lang={row.sourceLanguage} dir={captionDirection(row.sourceLanguage)}>
                   <ShowcaseTypewriterText text={asrDisplayText(row.source)} enabled={false} onProgress={follow.onTextProgress} />
                 </p>
                 {Boolean(row.translations[row.language]?.trim()) && (

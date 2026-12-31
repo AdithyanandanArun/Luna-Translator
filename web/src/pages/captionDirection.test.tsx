@@ -71,5 +71,29 @@ describe('caption direction', () => {
     const sources = html.match(/<[^>]*class="realtime-showcase-source[^>]*>/g) ?? []
     expect(sources).toHaveLength(2)
     for (const source of sources) expect(source).toContain('dir="auto"')
+    expect(data.searchSegments.every(segment => segment.sourceLanguage === undefined)).toBe(true)
+  })
+
+  it.each(['ar', 'ur'])('shows what was said in %s right to left on a saved session', (sourceLanguage) => {
+    // Starts with a Latin word, so the direction has to come from the language and not from the text.
+    const input = buildConsumerHistoryInput({
+      sessionId: 's1', provider: 'gemini', sourceLanguage, durationMs: 0, targetLanguages: ['en'],
+      rows: [{ id: 'r1', source: 'OpenAI أطلقت نموذج GPT-4.', startMs: 0, primaryLanguage: 'en', translations: { en: 'OpenAI released GPT-4.' } }],
+    })
+    const data = finishedSessionDataFromRecord({ ...input, id: 'h1', createdAt: '2026-12-29T00:00:00Z' })
+    expect(data.searchSegments[0].sourceLanguage).toBe(sourceLanguage)
+    const html = renderToStaticMarkup(<AppLanguageProvider initialLanguage="en"><FinishedSessionView data={data} archives={null} readOnly /></AppLanguageProvider>)
+    expect(html).toContain(`<p class="realtime-showcase-source" lang="${sourceLanguage}" dir="rtl"`)
+  })
+
+  it.each([false, true])('shows what is being said in Arabic right to left (playable: %s)', (sourcePlayable) => {
+    const html = renderToStaticMarkup(
+      <AppLanguageProvider initialLanguage="en">
+        <SoloTranscriptRow row={{ id: 'r1', primaryLanguage: 'en', source: 'OpenAI أطلقت نموذج GPT-4.', startMs: 0, translations: { en: 'OpenAI released GPT-4.' } }}
+          sourceLanguage="ar" variant="live" targetLanguages={['en']} primaryLanguage="en" terminal={false} feedback={feedback} showFeedback={false}
+          sourcePlayable={sourcePlayable} onPrimaryLanguage={noop} typewriterEnabled={false} onTextProgress={noop} />
+      </AppLanguageProvider>,
+    )
+    expect(html).toContain('lang="ar" dir="rtl"')
   })
 })
