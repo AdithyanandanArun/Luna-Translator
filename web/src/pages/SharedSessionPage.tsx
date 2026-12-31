@@ -131,8 +131,8 @@ function SharedSessionStatusCard({
         aria-live="polite"
       >
         {tone === 'loading' && <span className="shared-session-spinner" aria-hidden="true" />}
-        <strong>{title}</strong>
-        {detail && <p>{detail}</p>}
+        <strong><LocalizedText source={title} /></strong>
+        {detail && <p><LocalizedText source={detail} /></p>}
         {onRetry && (
           <button type="button" className="shared-session-retry" onClick={onRetry}><LocalizedText source="重新加载" /></button>
         )}
@@ -146,7 +146,7 @@ function SharedSessionStatusCard({
 function SharedSessionCta() {
   return (
     <a className="shared-session-cta" href="/">
-      体验 Luna 同传
+      <LocalizedText source="体验 Luna 同传" />
     </a>
   )
 }
@@ -382,10 +382,10 @@ export function SharedSessionReady({ data, token }: { data: SharedSessionData; t
       data={finishedSessionDataFromRecord(record)}
       archives={archives}
       readOnly
-      extra={archivePending && <p role="status">译音整理中，完成后可回听。</p>}
+      extra={archivePending && <p role="status"><LocalizedText source="译音整理中，完成后可回听。" /></p>}
       footer={(
         <div className="shared-session-finished-notes">
-          {formattedExpiry && <p className="shared-session-expiry">分享有效期至 <time dateTime={expiresAt}>{formattedExpiry}</time></p>}
+          {formattedExpiry && <p className="shared-session-expiry"><LocalizedText source="分享有效期至" /> <time dateTime={expiresAt}>{formattedExpiry}</time></p>}
           <SharedSessionCta />
         </div>
       )}
