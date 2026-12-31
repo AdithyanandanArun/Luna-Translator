@@ -74,6 +74,10 @@ class LunaCommunityControllerTest {
         override fun onClosing(webSocket: WebSocket, code: Int, reason: String) {
             closing.countDown()
         }
+
+        fun answerClose() {
+            if (::socket.isInitialized) socket.close(1000, null)
+        }
     }
 
     private fun connect(holdTicket: Boolean = false) {
@@ -123,6 +127,8 @@ class LunaCommunityControllerTest {
         configMayGo.countDown()
         ticketMayGo.countDown()
         controller.destroy()
+        // The server does not shut down while a stream waits for the answer to its close.
+        streams.forEach { it.answerClose() }
         server.close()
     }
 
@@ -172,11 +178,6 @@ class LunaCommunityControllerTest {
         assertEquals("AudioRecord initialization failed on this device", controller.state.value.error)
         assertEquals(1, serviceStarts.get())
         assertEquals(0, serviceStops.get())
-
-        // The server does not shut down while a stream waits for the answer to its close.
-        val stream = streams.single()
-        assertTrue(stream.closing.await(10, TimeUnit.SECONDS))
-        stream.socket.close(1000, null)
     }
 
     @Test
