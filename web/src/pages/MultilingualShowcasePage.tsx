@@ -1786,15 +1786,15 @@ export function ShowcaseFrame({
             role="status"
             aria-live="assertive"
           >
-            <p className="realtime-showcase-notice realtime-showcase-notice-text">{endingNotice}</p>
+            <p className="realtime-showcase-notice realtime-showcase-notice-text">{translate(endingNotice)}</p>
           </div>
         )}
         {visibleInfoNotice && !notice && (
           <div className={`realtime-showcase-notices showcase-multilingual-notices showcase-multilingual-notices--${mode}`} role="status">
             {infoNoticeDismissible ? <div className="realtime-showcase-notice realtime-showcase-notice--info">
-              <p className="realtime-showcase-notice-text">{visibleInfoNotice}</p>
-              <button type="button" className="realtime-showcase-notice-close" aria-label="关闭音色克隆提示" onClick={() => setDismissedInfoNotice(infoNotice || '')} />
-            </div> : <p className="realtime-showcase-notice realtime-showcase-notice-text">{visibleInfoNotice}</p>}
+              <p className="realtime-showcase-notice-text">{translate(visibleInfoNotice)}</p>
+              <button type="button" className="realtime-showcase-notice-close" aria-label={translate('关闭音色克隆提示')} onClick={() => setDismissedInfoNotice(infoNotice || '')} />
+            </div> : <p className="realtime-showcase-notice realtime-showcase-notice-text">{translate(visibleInfoNotice)}</p>}
           </div>
         )}
         {notice && notice !== dismissedNotice && (
@@ -1813,11 +1813,11 @@ export function ShowcaseFrame({
                       if (noticeActionOpensDevices) guideToDevices()
                     })()
                   }}
-                >{notice}</button>
+                >{translate(notice)}</button>
               ) : (
-                <p className="realtime-showcase-notice-text">{notice}</p>
+                <p className="realtime-showcase-notice-text">{translate(notice)}</p>
               )}
-              <button type="button" className="realtime-showcase-notice-close" aria-label="关闭提示" onClick={() => setDismissedNotice(notice)} />
+              <button type="button" className="realtime-showcase-notice-close" aria-label={translate('关闭提示')} onClick={() => setDismissedNotice(notice)} />
             </div>
           </div>
         )}
@@ -1912,9 +1912,9 @@ export function ShowcaseFrame({
           ...(directLeaveAvailable ? [{ label: '直接返回', onClick: leaveHome }] : []),
         ]}
       >
-        <p className="showcase-confirm-dialog__lead">{leaving ? '正在结束同传…' : '返回主页将结束当前会话并停止麦克风采集。'}</p>
-        {directLeaveAvailable && !leaveError && <p>直接返回会离开当前会话；尚未上传的内容可能无法恢复。</p>}
-        {leaveError && <p role="alert">{leaveError}</p>}
+        <p className="showcase-confirm-dialog__lead">{translate(leaving ? '正在结束同传…' : '返回主页将结束当前会话并停止麦克风采集。')}</p>
+        {directLeaveAvailable && !leaveError && <p>{translate('直接返回会离开当前会话；尚未上传的内容可能无法恢复。')}</p>}
+        {leaveError && <p role="alert">{translate(leaveError)}</p>}
       </ShowcaseConfirmDialog>
     </section>
   )
@@ -2881,14 +2881,14 @@ function SoloShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange,
             }} />
         </PanelRow>}
         {(quickAudioEnabled || !busy || recording) && <PanelRow label={translate('输入设备')}><DeviceCombobox ariaLabel={translate('选择输入设备')} options={inputOptions} value={inputDeviceId} disabled={deviceSwitching || (busy && !recording)} onOpen={() => { void audioDevices.refresh() }} onChange={(value) => { void changeInputDevice(value) }} /></PanelRow>}
-        {recording && session.inputDeviceSwitching && <p className="showcase-output-device-hint">正在切换麦克风，当前设备：{actualInputLabel}</p>}
-        {(!busy || recording) && isHeadsetEarpieceLabel(selectedInputLabel) && <p className="showcase-output-device-hint">浏览器将 Headset earpiece 列为输入设备；名称不能确认实际收音麦克风。</p>}
+        {recording && session.inputDeviceSwitching && <p className="showcase-output-device-hint">{translate('正在切换麦克风，当前设备：')}{actualInputLabel}</p>}
+        {(!busy || recording) && isHeadsetEarpieceLabel(selectedInputLabel) && <p className="showcase-output-device-hint">{translate('浏览器将 Headset earpiece 列为输入设备；名称不能确认实际收音麦克风。')}</p>}
         <PanelRow label={translate('译音语速')}><DeviceCombobox ariaLabel={translate('选择译音语速')} options={LIVE_TTS_PLAYBACK_RATE_OPTIONS} value={String(ttsPlaybackRate)} disabled={false} onChange={changeTtsPlaybackRate} /></PanelRow>
         {(quickAudioEnabled || !busy || (recording && audioDevices.streamOutputSelectionSupported)) && <>
           <PanelRow label={translate('输出设备')}><DeviceCombobox ariaLabel={translate('选择输出设备')} options={outputOptions} value={outputDeviceId} disabled={deviceSwitching || (busy && !recording) || !audioDevices.streamOutputSelectionSupported} onOpen={() => { void audioDevices.refresh() }} onChange={(value) => { void changeOutputDevice(value) }} /></PanelRow>
-          {isHeadsetEarpieceLabel(selectedOutputLabel) && <p className="showcase-output-device-hint">当前选择 Headset earpiece，声音可能从贴耳听筒播放；需要外放请在列表中选择系统提供的扬声器设备。</p>}
-          {!audioDevices.streamOutputSelectionSupported && <p className="showcase-output-device-hint">当前浏览器不支持网页切换播放设备；蓝牙耳机由手机系统选择。</p>}
-          {audioDevices.streamOutputSelectionSupported && audioDevices.permissionGranted && audioDevices.outputDevices.length === 0 && <p className="showcase-output-device-hint">浏览器未提供可选播放设备，当前使用系统默认输出。</p>}
+          {isHeadsetEarpieceLabel(selectedOutputLabel) && <p className="showcase-output-device-hint">{translate('当前选择 Headset earpiece，声音可能从贴耳听筒播放；需要外放请在列表中选择系统提供的扬声器设备。')}</p>}
+          {!audioDevices.streamOutputSelectionSupported && <p className="showcase-output-device-hint">{translate('当前浏览器不支持网页切换播放设备；蓝牙耳机由手机系统选择。')}</p>}
+          {audioDevices.streamOutputSelectionSupported && audioDevices.permissionGranted && audioDevices.outputDevices.length === 0 && <p className="showcase-output-device-hint">{translate('浏览器未提供可选播放设备，当前使用系统默认输出。')}</p>}
           {!quickAudioEnabled && monitorAvailable && <LocalAudioMonitorSettings
             options={monitorOptions}
             choice={localMonitor.choice}
@@ -2971,7 +2971,7 @@ function SoloShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange,
           </div>
         </details>
       </>}
-      {busy && !recording && <p className="realtime-showcase-settings-note">会话正在连接或结束处理中，暂时没有可调整的选项。</p>}
+      {busy && !recording && <p className="realtime-showcase-settings-note">{translate('会话正在连接或结束处理中，暂时没有可调整的选项。')}</p>}
       <ConsumerAccountSettings
         loggedIn={loggedIn}
         guest={canaryUi && sessionMode === 'guest'}
@@ -3010,7 +3010,7 @@ function SoloShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange,
       infoNotice={session.completionReason === 'session_time_limit' ? sessionTimeLimitNotice
         : session.sourceWarning || (micSilence.warning ? translate(MIC_SILENCE_WARNING_KEY) : undefined) || (config?.consumerVoiceCloneRequired || effectiveVoiceClone ? translate('已开启音色克隆，译音使用本次说话的音色。') : undefined)}
       infoNoticeDismissible={Boolean(canaryUi && config?.consumerVoiceCloneRequired && !session.sourceWarning && !micSilence.warning && session.completionReason !== 'session_time_limit')}
-      endingNotice={sessionEnding.notice}
+      endingNotice={sessionEnding.visible ? translate('本次同传将在 {count} 秒后自动结束').replace('{count}', String(sessionEnding.secondsLeft)) : undefined}
       liveSnapshot={sessionMode === 'consumer' && config?.community !== true && session.parentSessionID ? { ...(checkpointInput || { sessionId: session.parentSessionID, sourceLanguage, targetLanguage: targetLanguages[0], durationMs: 0, sourceText: '', translationText: '', units: [] }), units: Object.entries(rowsByPrimaryLanguage).flatMap(([layoutLanguage, layoutRows]) => layoutRows.map(row => ({ id: row.id, source: row.source, text: row.translations[layoutLanguage] || '', translations: row.translations, startMs: row.startMs, outputAudioStarts: row.outputAudioStarts, outputAudioEnds: row.outputAudioEnds, layoutLanguage }))), targetLanguages } : undefined}
       liveStatus={terminalStatus(session.status) ? 'ended' : session.paused ? 'paused' : 'live'}
       settings={settings}
@@ -3043,7 +3043,7 @@ function SoloShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange,
           }]} />}
         </div>
       )}
-      notice={(session.error && terminal && sessionMode === 'consumer' ? `${session.error} 点击尝试读取后台保存的转录记录。` : session.error) || snapshotError || microphoneNotice || historySync.sharedHistoryError || (!ready && health.available === false ? health.reason || 'S2ST 服务暂时不可用。' : '') || audioStart.notice}
+      notice={(session.error && terminal && sessionMode === 'consumer' ? `${translate(session.error)} ${translate('点击尝试读取后台保存的转录记录。')}` : session.error) || snapshotError || microphoneNotice || historySync.sharedHistoryError || (!ready && health.available === false ? health.reason || 'S2ST 服务暂时不可用。' : '') || audioStart.notice}
       noticeActionOpensDevices={!(session.error && terminal && sessionMode === 'consumer')}
       onNoticeAction={session.error && terminal && sessionMode === 'consumer' ? () => { void openRecoveredSessionHistory(session.parentSessionID) } : !session.error && !snapshotError && microphoneNotice ? async () => { const gated = canaryDesignEnabled() && sessionMode !== 'eval'; const lease = gated ? canaryAIPrivacyGate.captureAuthorization() : () => true; if ((!gated || await canaryAIPrivacyGate.ensureAuthorized()) && lease()) await audioDevices.requestPermissionAndRefresh() } : undefined}
       deviceGuideSignal={deviceGuideSignal}
@@ -4234,7 +4234,7 @@ function DuoShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange }
       busy={busy}
       restoreHeader={completionRequested}
       infoNotice={leftSession.completionReason === 'session_time_limit' || rightSession.completionReason === 'session_time_limit' ? sessionTimeLimitNotice : leftSession.sourceWarning || rightSession.sourceWarning || (duoMicSilence.warning ? translate(MIC_SILENCE_WARNING_KEY) : undefined)}
-      endingNotice={sessionEnding.notice}
+      endingNotice={sessionEnding.visible ? translate('本次同传将在 {count} 秒后自动结束').replace('{count}', String(sessionEnding.secondsLeft)) : undefined}
       liveSnapshot={sessionMode === 'consumer' && config?.community !== true && checkpointSessionIDs.length === 2 ? { ...(checkpointInput || { sessionId: checkpointSessionIDs.join(':'), sourceLanguage: leftSourceLanguage, targetLanguage: leftTargetLanguages[0], durationMs: 0, sourceText: '', translationText: '', units: [] }), targetLanguages: [...new Set([...leftTargetLanguages, ...rightTargetLanguages])] } : undefined}
       liveStatus={terminalStatus(status) ? 'ended' : leftSession.paused && rightSession.paused ? 'paused' : 'live'}
       settings={settings}
