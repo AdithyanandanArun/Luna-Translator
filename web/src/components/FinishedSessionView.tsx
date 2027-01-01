@@ -279,13 +279,14 @@ function MeetingSpeakerLabel({ speaker, publicShare }: { speaker: MeetingSpeaker
 }
 
 function MeetingFinished({ rows, summary, frameProps, extra, footer, publicShare, search }: { rows: MeetingFinishedRow[]; summary: ReactNode; frameProps: FrameProps; extra?: ReactNode; footer?: ReactNode; publicShare: boolean; search: SearchProps }) {
+  const { translate } = useAppLanguage()
   const follow = useTranscriptFollow(rows.length, false)
   return (
     <ShowcaseFrame
       {...frameProps}
       mode="solo"
       toolbar={(
-        <div className="showcase-language-rail showcase-language-rail--completed showcase-language-rail--finished" aria-label="输出语言">
+        <div className="showcase-language-rail showcase-language-rail--completed showcase-language-rail--finished" aria-label={translate('输出语言')}>
           {summary}
         </div>
       )}
@@ -352,6 +353,7 @@ function FinishedTranscriptRow({ sessionId, ...props }: Omit<Parameters<typeof S
 }
 
 function SoloFinished({ data, playback, summary, frameProps, extra, footer, readOnly, search }: { search: SearchProps; data: FinishedSessionData; playback: Playback; summary: ReactNode; frameProps: FrameProps; extra?: ReactNode; footer?: ReactNode; readOnly: boolean }) {
+  const { translate } = useAppLanguage()
   const languages = data.targetLanguages
   const [primaryLanguage, setPrimaryLanguage] = useState(languages[0] || '')
   useEffect(() => {
@@ -365,7 +367,7 @@ function SoloFinished({ data, playback, summary, frameProps, extra, footer, read
       {...frameProps}
       mode="solo"
       toolbar={(
-        <div className="showcase-language-rail showcase-language-rail--completed showcase-language-rail--finished" aria-label="输出语言">
+        <div className="showcase-language-rail showcase-language-rail--completed showcase-language-rail--finished" aria-label={translate('输出语言')}>
           {summary}
           <CompletedLanguageSwitch groups={[{ languages, value: primaryLanguage, onChange: setPrimaryLanguage }]} />
         </div>
@@ -428,6 +430,7 @@ function useDuoPrimaryLanguage(languages: string[]) {
 }
 
 function DuoFinished({ data, playback, summary, frameProps, extra, footer, readOnly, search }: { search: SearchProps; data: FinishedSessionData; playback: Playback; summary: ReactNode; frameProps: FrameProps; extra?: ReactNode; footer?: ReactNode; readOnly: boolean }) {
+  const { translate } = useAppLanguage()
   const leftLanguages = data.leftTargetLanguages || []
   const rightLanguages = data.rightTargetLanguages || []
   const [leftPrimaryLanguage, setLeftPrimaryLanguage] = useDuoPrimaryLanguage(leftLanguages)
@@ -443,7 +446,7 @@ function DuoFinished({ data, playback, summary, frameProps, extra, footer, readO
       {...frameProps}
       mode="duo"
       toolbar={(
-        <div className="showcase-language-rail showcase-duo-rail showcase-language-rail--completed showcase-language-rail--finished" aria-label="输出语言">
+        <div className="showcase-language-rail showcase-duo-rail showcase-language-rail--completed showcase-language-rail--finished" aria-label={translate('输出语言')}>
           {summary}
           <CompletedLanguageSwitch groups={[
             { side: '甲', sourceLanguage: bubbles.find(b => b.side === 'a')?.sourceLanguage, languages: leftLanguages, value: leftPrimaryLanguage, onChange: setLeftPrimaryLanguage },
@@ -468,16 +471,16 @@ function DuoFinished({ data, playback, summary, frameProps, extra, footer, readO
             return (
               <article key={`${bubble.side}-${bubble.id}`} className={`showcase-duo-bubble showcase-duo-bubble--${bubble.side} showcase-duo-bubble--history`}>
                 {/* Figma 938:5168：左侧 28×28 甲/乙角标；脚注行放点赞点踩与时间戳。 */}
-                <span className="showcase-duo-bubble-badge" aria-hidden="true">{bubble.side === 'a' ? '甲' : '乙'}</span>
+                <span className="showcase-duo-bubble-badge" aria-hidden="true">{translate(bubble.side === 'a' ? '甲' : '乙')}</span>
                 <div className="showcase-duo-bubble-body">
                 {playback.hasTrack(sessionId) ? (
                   <button
                     type="button"
                     dir="auto"
                     className={`realtime-showcase-source showcase-source-playback${playback.playingKey === sourceKey ? ' is-playing' : ''}`}
-                    title={playback.playingKey === sourceKey ? '正在播放，点击停止' : '播放实际传入模型的音频（按本次降噪/VAD设置处理）'}
+                    title={translate(playback.playingKey === sourceKey ? '正在播放，点击停止' : '播放实际传入模型的音频（按本次降噪/VAD设置处理）')}
                     aria-pressed={playback.playingKey === sourceKey}
-                    aria-label={`播放${bubble.side === 'a' ? '甲' : '乙'}原文音频：${source}`}
+                    aria-label={translate('播放{side}原文音频：{text}').replace('{side}', translate(bubble.side === 'a' ? '甲' : '乙')).replace('{text}', () => source)}
                     onClick={() => { void playback.play({ sessionId, startMs: bubble.startMs, endMs: showcaseAudioEndMs(sideRows, sideRowIndex), outputDeviceId: 'default', key: sourceKey }) }}
                   >
                     <ShowcaseTypewriterText text={source} enabled={false} onProgress={follow.onTextProgress} />
@@ -522,7 +525,7 @@ function DuoFinished({ data, playback, summary, frameProps, extra, footer, readO
             const language = side === 'a' ? leftPrimaryLanguage : rightPrimaryLanguage
             return language && (data.bubbles || []).some(bubble => bubble.side === side)
               && !bubbles.some(bubble => bubble.side === side && bubble.translations[language]?.trim())
-              ? <p key={side} className="realtime-showcase-listening">{side === 'a' ? '甲' : '乙'}：该记录未保存{chineseLanguageNames[language] || language}的完整译文分段。</p> : null
+              ? <p key={side} className="realtime-showcase-listening">{translate('{side}：该记录未保存{language}的完整译文分段。').replace('{side}', translate(side === 'a' ? '甲' : '乙')).replace('{language}', translate(chineseLanguageNames[language] || language))}</p> : null
           })}
           {!data.bubbles?.length && !data.unassignedRows?.length && <p className="showcase-finished-empty-title"><LocalizedText source="本次没有识别到语音" /></p>}
           {extra && <div className="showcase-finished-extras">{extra}</div>}

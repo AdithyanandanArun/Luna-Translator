@@ -4,6 +4,7 @@ import ShowcaseCombobox from './ShowcaseCombobox'
 
 const hooks = vi.hoisted(() => ({ cursor: 0, slots: [] as unknown[], effects: [] as (() => unknown)[] }))
 
+vi.mock('../lib/AppLanguageProvider', () => ({ useAppLanguage: () => ({ translate: (source: string) => source }) }))
 vi.mock('react', async (importOriginal) => ({
   ...await importOriginal<typeof import('react')>(),
   useState<T>(initial: T) {

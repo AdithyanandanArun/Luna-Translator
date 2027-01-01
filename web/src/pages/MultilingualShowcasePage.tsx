@@ -23,6 +23,7 @@ import { createTranscriptMotion } from '../lib/transcriptMotion'
 import { JumpToLiveButton } from '../components/JumpToLiveButton'
 import { asrDisplayText } from '../lib/showcaseTranscript'
 import { defaultAudioDeviceLabel, displayAudioDeviceLabel, isHeadsetEarpieceLabel } from '../lib/audioDeviceLabel'
+import { shortLanguageLabel } from '../lib/languageLabel'
 import { moveLeadingTranslationPunctuation } from '../lib/showcasePunctuation'
 import { sessionTimeLimitNotice } from '../lib/sessionRecovery'
 import { earliestSessionEndsAt, useSessionEndingCountdown } from '../hooks/useSessionEndingCountdown'
@@ -374,11 +375,6 @@ function EchoCancellationSetupDialog({
 
 const maxShowcaseTargetLanguages = 4
 const showcaseTargetLanguages = omniTargetLanguages.map(({ code }) => code)
-const languageLabels: Record<string, string> = {
-  auto: '自动', zh: '中', en: '英', ja: '日', ko: '韩', de: '德', fr: '法', ru: '俄', pt: '葡',
-  es: '西', it: '意', ar: '阿', id: '印', vi: '越', th: '泰', ms: '马', ur: '乌', tr: '土', sw: '斯',
-  sv: '瑞', nl: '荷', da: '丹', yue: '粤',
-}
 export const languageNames: Record<string, string> = {
   auto: '自动识别',
   sv: 'Svenska', nl: 'Nederlands', da: 'Dansk',
@@ -406,9 +402,6 @@ export const displayLanguageName = (language: string, chinese: boolean) => (
   (chinese ? chineseLanguageNames[language] : '') || languageNames[language] || language
 )
 // 从右往左书写的输出语言：译文 strong 设 dir="rtl"、按钮加 canary-script is-rtl；样式见 showcase-multilingual.css。
-const directionLanguageLabel = (language: string) => language === 'auto'
-  ? '自动'
-  : languageLabels[language] || language
 
 const busyStatus = (status: Status) => (
   status === 'connecting' || status === 'recording' || status === 'processing'
@@ -499,30 +492,31 @@ export function CompletedLanguageSwitch({
     onChange: (language: string) => void
   }>
 }) {
+  const { language: appLanguage, translate } = useAppLanguage()
   const chineseNames = canaryDesignEnabled()
   if (groups.length > 0 && groups.every((group) => group.side)) {
     return (
-      <div className="showcase-completed-duo-switch" role="group" aria-label="切换结束页译文语言">
+      <div className="showcase-completed-duo-switch" role="group" aria-label={translate('切换结束页译文语言')}>
         {groups.map((group) => (
           <div className="showcase-completed-duo-group" key={group.side}>
-            <span className="showcase-completed-duo-side">{group.side}</span>
+            <span className="showcase-completed-duo-side">{translate(group.side!)}</span>
             <div className="showcase-completed-duo-direction">
-              <span className="showcase-completed-duo-source" title={`${group.side}的来源语言：${displayLanguageName(group.sourceLanguage || 'auto', chineseNames)}`}>
-                {directionLanguageLabel(group.sourceLanguage || 'auto')}
+              <span className="showcase-completed-duo-source" title={translate('{side}的来源语言：{language}').replace('{side}', translate(group.side!)).replace('{language}', translate(displayLanguageName(group.sourceLanguage || 'auto', chineseNames)))}>
+                {shortLanguageLabel(group.sourceLanguage || 'auto', appLanguage)}
               </span>
               <img className="showcase-completed-duo-arrow" src="/showcase/language-direction.svg" alt="" aria-hidden="true" />
               <ShowcaseCombobox
                 className="showcase-completed-duo-target"
-                ariaLabel={`选择${group.side}的查看语言`}
+                ariaLabel={translate('选择{side}的查看语言').replace('{side}', translate(group.side!))}
                 options={group.languages.map((language) => ({ value: language, label: displayLanguageName(language, chineseNames) }))}
                 value={group.value}
                 onChange={group.onChange}
                 renderTrigger={(option, open) => <>
-                  <span>{option ? directionLanguageLabel(option.value) : '—'}</span>
+                  <span>{option ? shortLanguageLabel(option.value, appLanguage) : '—'}</span>
                   <img className={open ? 'is-open' : ''} src="/showcase/chevron.svg" alt="" aria-hidden="true" />
                 </>}
                 renderOption={(option, selected) => <>
-                  <span className="showcase-completed-duo-option-label"><span>{directionLanguageLabel(option.value)}</span><small>{option.label}</small></span>
+                  <span className="showcase-completed-duo-option-label"><span>{shortLanguageLabel(option.value, appLanguage)}</span><small>{option.label}</small></span>
                   {selected && <img src="/showcase/check-12.svg" alt="" aria-hidden="true" />}
                 </>}
               />
@@ -534,21 +528,21 @@ export function CompletedLanguageSwitch({
   }
   if (groups.every(({ languages }) => languages.length <= 1)) return null
   return (
-    <div className="showcase-completed-language-switch" role="group" aria-label="切换结束页译文语言">
+    <div className="showcase-completed-language-switch" role="group" aria-label={translate('切换结束页译文语言')}>
       {groups.map((group, index) => (
         <div className="showcase-completed-language-group" data-language-count={group.languages.length} key={group.side || index}>
-          {group.side && <span className="showcase-completed-language-side">{group.side}</span>}
+          {group.side && <span className="showcase-completed-language-side">{translate(group.side)}</span>}
           {group.languages.map((language) => (
             <button
               type="button"
               key={language}
               className={language === group.value ? 'is-active' : ''}
-              aria-label={`显示${group.side ? `${group.side}的` : ''}${displayLanguageName(language, chineseNames)}译文`}
+              aria-label={(group.side ? translate('显示{side}的{language}译文').replace('{side}', translate(group.side)) : translate('显示{language}译文')).replace('{language}', displayLanguageName(language, chineseNames))}
               aria-pressed={language === group.value}
               onClick={() => group.onChange(language)}
           >
               {/* 938:5210 / 727:4741：页签只显示「英」这类短标；全称保留在 DOM 里供读屏与测试，视觉上隐藏。 */}
-              <span>{languageLabels[language] || language.slice(0, 2).toUpperCase()}</span>
+              <span>{shortLanguageLabel(language, appLanguage)}</span>
               {language === group.value && <em className="showcase-completed-language-name"> {displayLanguageName(language, chineseNames)}</em>}
             </button>
           ))}
@@ -609,6 +603,7 @@ export function ShowcaseTranslationList({
   typewriterEnabled: boolean
   onTextProgress: () => void
 }) {
+  const { language: appLanguage, translate } = useAppLanguage()
   const chineseNames = canaryDesignEnabled()
   // 泰、越南、俄语的字体调整只在 Canary 主机生效；RTL 语言的方向与字体始终生效（见下方 rtl），分享页与结束页同样如此。
   const scriptAware = canaryDesignEnabled()
@@ -670,16 +665,16 @@ export function ShowcaseTranslationList({
   return (
     <div className={`showcase-translation-list${solo ? ' is-solo' : ''}${featured ? ' is-featured' : ''}${terminal ? ' is-terminal' : ''}${primaryPreview ? ' is-primary-preview' : ''}${!terminal && !highlightReadingTextOnly ? ' is-paragraph-highlight' : ''}`}>
       {featuredChips && chips && targetLanguages.length > 1 && (
-        <div className="showcase-row-languages" role="group" aria-label="切换主要译文语言">
+        <div className="showcase-row-languages" role="group" aria-label={translate('切换主要译文语言')}>
           {targetLanguages.map((language) => (
             <button
               type="button"
               key={language}
               className={language === primaryLanguage ? 'is-active' : ''}
-              aria-label={`主要译文切换为${displayLanguageName(language, chineseNames)}`}
+              aria-label={translate('主要译文切换为{language}').replace('{language}', displayLanguageName(language, chineseNames))}
               aria-pressed={language === primaryLanguage}
               onClick={() => onPrimaryLanguage(language)}
-            >{languageLabels[language] || language.slice(0, 2).toUpperCase()}</button>
+            >{shortLanguageLabel(language, appLanguage)}</button>
           ))}
         </div>
       )}
@@ -717,10 +712,10 @@ export function ShowcaseTranslationList({
             type="button"
             key={language}
             className={`showcase-translation-line${primary ? ' is-primary' : ''}${playable ? ' is-playable' : ''}${highlighted ? ' is-playing' : ''}${readState}${!translation ? ' is-pending-translation' : ''}${scriptAware || rtl ? ' canary-script' : ''}${rtl ? ' is-rtl' : ''}`}
-            aria-label={playable
-              ? `播放${displayLanguageName(language, chineseNames)}${fullTrackLanguages?.has(language) ? '完整' : ''}译文音频`
-              : `切换为主要${displayLanguageName(language, chineseNames)}译文`}
-            title={playable ? (playing ? '正在播放，点击停止' : '点击播放') : undefined}
+            aria-label={translate(playable
+              ? fullTrackLanguages?.has(language) ? '播放{language}完整译文音频' : '播放{language}译文音频'
+              : '切换为主要{language}译文').replace('{language}', displayLanguageName(language, chineseNames))}
+            title={playable ? translate(playing ? '正在播放，点击停止' : '点击播放') : undefined}
             aria-pressed={primary}
             onClick={() => {
               onPrimaryLanguage(language)
@@ -728,9 +723,9 @@ export function ShowcaseTranslationList({
             }}
           >
             {expanded ? (
-              <span className="showcase-primary-language"><b>{languageLabels[language]}</b><em>/ {displayLanguageName(language, chineseNames)}</em></span>
+              <span className="showcase-primary-language"><b>{shortLanguageLabel(language, appLanguage)}</b><em>/ {displayLanguageName(language, chineseNames)}</em></span>
             ) : (
-              <span className={`showcase-translation-badge${primary && !solo && !highlighted ? ' is-output' : ''}`}>{languageLabels[language]}</span>
+              <span className={`showcase-translation-badge${primary && !solo && !highlighted ? ' is-output' : ''}`}>{shortLanguageLabel(language, appLanguage)}</span>
             )}
             {/* RTL 只设在译文 strong 上：行是 grid / 列向 flex，strong 作为子项已块级化，语言标签和播放列不翻转。 */}
             <strong lang={language} dir={rtl ? 'rtl' : undefined}>
@@ -809,6 +804,7 @@ export function SoloTranscriptRow({
   /** Optional footer slot, e.g. the segment timestamp. */
   timestamp?: ReactNode
 }) {
+  const { translate } = useAppLanguage()
   const source = asrDisplayText(row.source)
   return (
     <ShowcaseMotionArticle terminal={terminal} animate={animate}
@@ -821,16 +817,16 @@ export function SoloTranscriptRow({
           lang={sourceLanguage}
           dir={captionDirection(sourceLanguage)}
           className={`realtime-showcase-source showcase-source-playback${sourcePlaying ? ' is-playing' : ''}`}
-          title={sourcePlaying ? '正在播放，点击停止' : '播放实际传入模型的音频（按本次降噪/VAD设置处理）'}
+          title={translate(sourcePlaying ? '正在播放，点击停止' : '播放实际传入模型的音频（按本次降噪/VAD设置处理）')}
           aria-pressed={sourcePlaying}
-          aria-label={`播放模型输入音频：${source}`}
+          aria-label={translate('播放模型输入音频：{text}').replace('{text}', () => source)}
           onClick={onPlaySource}
         >
           <ShowcaseTypewriterText text={source} enabled={false} onProgress={onTextProgress} />
           <SentencePlaybackIcon playing={sourcePlaying} />
         </button>
       ) : (
-        <p className="realtime-showcase-source" lang={sourceLanguage} dir={captionDirection(sourceLanguage)} title={terminal ? '模型输入音频尚未保存或旧记录未记录；原始录音仍可在会话音频中收听' : undefined}>
+        <p className="realtime-showcase-source" lang={sourceLanguage} dir={captionDirection(sourceLanguage)} title={terminal ? translate('模型输入音频尚未保存或旧记录未记录；原始录音仍可在会话音频中收听') : undefined}>
           <ShowcaseTypewriterText text={source} confirmed={confirmed?.source} enabled={false} onProgress={onTextProgress} />
         </p>
       ))}
@@ -888,17 +884,17 @@ export function LanguageDirectionSelect({ side, sourceLanguage, sourceOptions, t
     const mode = audioTargetLanguages && translate(audioTargetLanguages.includes(code) ? '字幕＋译音' : '仅字幕')
     const description = mode ? `${name} · ${mode}` : name
     return {
-      code, label: languageLabels[code] || code.toUpperCase(), name, capability: mode, ariaLabel: description,
+      code, label: shortLanguageLabel(code, language), name, capability: mode, ariaLabel: description,
       disabled: disabled || code === sourceLanguage || !allowedTargets.has(code) || (maxTargets > 1 && !selected.includes(code) && selected.length >= maxTargets),
     }
   })
   return <div className={`showcase-duo-language-select${side ? '' : ' showcase-duo-language-select--solo'}${open !== null ? ' is-open' : ''}`}>
-    {side && <span className="showcase-duo-language-side">{side}</span>}
-    <ShowcaseLanguagePicker ariaLabel={side ? `${side}的输入语言` : translate('输入语言')} value={[sourceLanguage]} variant="source" canary={canary}
-      options={sourceOptions.map(code => ({ code, label: languageLabels[code] || code, name: optionName(code), disabled }))}
+    {side && <span className="showcase-duo-language-side">{translate(side)}</span>}
+    <ShowcaseLanguagePicker ariaLabel={side ? translate('{side}的输入语言').replace('{side}', translate(side)) : translate('输入语言')} value={[sourceLanguage]} variant="source" canary={canary}
+      options={sourceOptions.map(code => ({ code, label: shortLanguageLabel(code, language), name: optionName(code), disabled }))}
       disabled={disabled} open={open === 'source'} onOpenChange={value => onOpenChange(value ? 'source' : null)} onSelect={onSourceChange} />
     <span className="showcase-language-direction" aria-hidden="true">{canary ? <img src="/showcase/canary-figma/language-direction.svg" alt="" /> : '→'}</span>
-    <ShowcaseLanguagePicker ariaLabel={side ? `${side}的输出语言` : translate('输出语言')} value={selected} variant="target" canary={canary} multiple={maxTargets > 1}
+    <ShowcaseLanguagePicker ariaLabel={side ? translate('{side}的输出语言').replace('{side}', translate(side)) : translate('输出语言')} value={selected} variant="target" canary={canary} multiple={maxTargets > 1}
       options={targetMenu}
       hint={maxTargets > 1 ? <p className="realtime-showcase-settings-note">{translate('最多选择 {count} 种输出语言').replace('{count}', String(maxTargets))}</p> : undefined}
       disabled={disabled} open={open === 'target'} onOpenChange={value => onOpenChange(value ? 'target' : null)} onSelect={onToggle} />
@@ -977,7 +973,7 @@ function PanelToggleRow({ title, description, ariaLabel, checked, disabled, onTo
 
 // 「今日剩余 77 分钟」：数字按稿用 Songti Black 品牌绿，文本内容保持不变。
 function consumerQuotaNode(quota: ConsumerQuota, translate: (source: string) => string): ReactNode {
-  if (quota.unlimited) return consumerQuotaLabel(quota)
+  if (quota.unlimited) return translate(consumerQuotaLabel(quota))
   return <>{translate('今日剩余')}<b>{Math.max(0, Math.floor(quota.remainingMinutes))}</b> {translate('分钟')}</>
 }
 
@@ -1691,7 +1687,7 @@ export function ShowcaseFrame({
       className="realtime-showcase-page showcase-multilingual-page"
       aria-labelledby="multilingual-showcase-title"
     >
-      <h1 id="multilingual-showcase-title" className="realtime-showcase-sr-only">{homeModes ? `同声传译 · ${HOME_MODE_OPTIONS.map(option => option.label).join('、')}` : translate('多语与双人竖屏同传')}</h1>
+      <h1 id="multilingual-showcase-title" className="realtime-showcase-sr-only">{homeModes ? `${translate('同声传译')} · ${HOME_MODE_OPTIONS.map(option => translate(option.label)).join(translate('、'))}` : translate('多语与双人竖屏同传')}</h1>
       <div ref={workspaceRef} className={`realtime-showcase-device realtime-showcase-device--${welcome ? 'welcome' : status} showcase-multilingual-device showcase-multilingual-device--${mode} showcase-font-size--${fontSize}${homeModes ? ' showcase-has-home-modes' : ''}${scene ? ` showcase-scene--${scene}` : ''}${communityLayout ? ' canary-workspace' : ''}${invitationVisible ? ' canary-speak-invitation' : ''}`}
         style={invitationVisible ? { '--invitation-height': `${invitationHeight || 52}px` } as CSSProperties : undefined}>
         <div className="realtime-showcase-landscape" aria-hidden="true" />
@@ -1843,7 +1839,7 @@ export function ShowcaseFrame({
               <span aria-hidden="true" />
               <button type="button" aria-label={translate('字幕旋转90度')} onClick={() => setCaptionRotation(value => (value + 90) % 360)}><img src="/showcase/canary-figma/session-rotate.svg" alt="" /></button>
             </div>
-            <button type="button" className="canary-pause-control" disabled={pauseDisabled} aria-label={paused ? '继续' : '暂停'} aria-pressed={paused} onClick={onPause} title={`${paused ? '继续' : '暂停'} (Space)`} aria-keyshortcuts="Space">
+            <button type="button" className="canary-pause-control" disabled={pauseDisabled} aria-label={translate(paused ? '继续' : '暂停')} aria-pressed={paused} onClick={onPause} title={`${translate(paused ? '继续' : '暂停')} (Space)`} aria-keyshortcuts="Space">
               <img className="canary-pause-icon" src={paused ? '/showcase/play.svg' : '/showcase/canary-figma/pause.svg'} alt="" />
               <time>{[Math.floor(sessionElapsed / 3600), Math.floor(sessionElapsed / 60) % 60, sessionElapsed % 60].map(value => String(value).padStart(2, '0')).join(':')}</time>
             </button>
@@ -2041,7 +2037,7 @@ type ShowcaseBackfillState = {
 }
 
 function SoloShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange, scene, meetingAvailable = false, onHomeModeChange }: { mode: ShowcaseMode; sessionMode: MultilingualSessionMode; audioDevices: AudioDevices; fontSize: ShowcaseFontSize; onModeChange: (mode: ShowcaseMode) => void; scene?: WebSceneMode; meetingAvailable?: boolean; onHomeModeChange?: (mode: WebHomeMode) => void }) {
-  const { translate } = useAppLanguage()
+  const { language: appLanguage, translate } = useAppLanguage()
   const canaryUi = canaryDesignEnabled()
   const sceneCopy = scene ? SCENE_COPY[scene] : undefined
   const [scenePreferences] = useState(() => scene ? readScenePreferences(scene) : undefined)
@@ -3019,7 +3015,7 @@ function SoloShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange,
       liveStatus={terminalStatus(session.status) ? 'ended' : session.paused ? 'paused' : 'live'}
       settings={settings}
       toolbar={busy && !completionRequested ? null : (
-        <div className={`showcase-language-rail${terminal ? ' showcase-language-rail--completed' : ''}${finishedView ? ' showcase-language-rail--finished' : ''}`} aria-label="输出语言">
+        <div className={`showcase-language-rail${terminal ? ' showcase-language-rail--completed' : ''}${finishedView ? ' showcase-language-rail--finished' : ''}`} aria-label={translate('输出语言')}>
           {!finishedView && (scene === 'conversation' ? <ConversationLanguageControls languages={[targetLanguages[0], targetLanguages[1]]} disabled={busy || Boolean(returnView)} onChange={languages => { setTargetLanguages(languages); setPrimaryLanguage(languages[0]) }} /> : <LanguageDirectionSelect
             sourceLanguage={sourceLanguage}
             sourceOptions={sourceOptions}
@@ -3037,7 +3033,7 @@ function SoloShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange,
           {finishedView && (
             <HistorySessionSummary context={{ mode: 'solo', scene, ...historyTitle }} duration={finishedDurationMs !== null ? formatShowcaseDuration(finishedDurationMs) : undefined}>
                 {translate('输出语言')} {targetLanguages.map((language) => translate(chineseLanguageNames[language] || languageNames[language] || language)).join(' / ')}
-                {consumerQuota ? ` · ${consumerQuotaLabel(consumerQuota)}` : ''}
+                {consumerQuota && <> · {consumerQuotaNode(consumerQuota, translate)}</>}
             </HistorySessionSummary>
           )}
           {terminal && <CompletedLanguageSwitch groups={[{
@@ -3162,16 +3158,16 @@ function SoloShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange,
       </div>}
       {/* 727:4475：主要译文语言 chips 在录音全程固定停靠在译文区底部（底栏上方 24），不随句子出现或滚动。 */}
       {!terminal && (session.status === 'recording' || session.status === 'connecting' || session.status === 'processing') && (targetLanguages.length > 1 || canaryUi) && (
-        <div className="showcase-row-languages showcase-row-languages--docked" role="group" aria-label="切换主要译文语言">
+        <div className="showcase-row-languages showcase-row-languages--docked" role="group" aria-label={translate('切换主要译文语言')}>
           {targetLanguages.map((language) => (
             <button
               type="button"
               key={language}
               className={language === primaryLanguage ? 'is-active' : ''}
-              aria-label={`主要译文切换为${displayLanguageName(language, canaryUi)}`}
+              aria-label={translate('主要译文切换为{language}').replace('{language}', displayLanguageName(language, canaryUi))}
               aria-pressed={language === primaryLanguage}
               onClick={() => { trackProduct('language_changed', { mode: 'solo', targetLanguage: language }); setPrimaryLanguage(language) }}
-            >{languageLabels[language] || language.slice(0, 2).toUpperCase()}</button>
+            >{shortLanguageLabel(language, appLanguage)}</button>
           ))}
         </div>
       )}
@@ -3231,7 +3227,7 @@ function SoloShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange,
 }
 
 function DuoShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange }: { mode: ShowcaseMode; sessionMode: MultilingualSessionMode; audioDevices: AudioDevices; fontSize: ShowcaseFontSize; onModeChange: (mode: ShowcaseMode) => void }) {
-  const { translate } = useAppLanguage()
+  const { language: appLanguage, translate } = useAppLanguage()
   const analyticsAttemptRef = useRef<ProductAttempt | null>(null)
   const { config, loadFailed } = usePublicConfig()
   const [storedMenuSettings] = useState(readShowcaseMenuSettings)
@@ -4158,16 +4154,16 @@ function DuoShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange }
         key={`${bubble.side}-${bubble.id}`}
         className={`showcase-duo-bubble showcase-duo-bubble--${bubble.side} showcase-duo-bubble--${variant}${activeSide === bubble.side ? ' is-active' : ''}`}
       >
-        {terminal && <span className="showcase-duo-bubble-badge" aria-hidden="true">{duoSideLabel(bubble.side)}</span>}
+        {terminal && <span className="showcase-duo-bubble-badge" aria-hidden="true">{translate(duoSideLabel(bubble.side))}</span>}
         <div className="showcase-duo-bubble-body">
           {terminal && playback.hasTrack(sessionId) ? (
             <button
               type="button"
               dir="auto"
               className={`realtime-showcase-source showcase-source-playback${playback.playingKey === sourceKey ? ' is-playing' : ''}`}
-              title={playback.playingKey === sourceKey ? '正在播放，点击停止' : '播放实际传入模型的音频（按本次降噪/VAD设置处理）'}
+              title={translate(playback.playingKey === sourceKey ? '正在播放，点击停止' : '播放实际传入模型的音频（按本次降噪/VAD设置处理）')}
               aria-pressed={playback.playingKey === sourceKey}
-              aria-label={`播放${duoSideLabel(bubble.side)}原文音频：${source}`}
+              aria-label={translate('播放{side}原文音频：{text}').replace('{side}', translate(duoSideLabel(bubble.side))).replace('{text}', () => source)}
               onClick={() => { void playback.play({
                 sessionId,
                 startMs: bubble.startMs,
@@ -4271,7 +4267,7 @@ function DuoShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange }
           {finishedView && (
             <HistorySessionSummary context={{ mode: 'duo', ...historyTitle }} duration={finishedDurationMs !== null ? formatShowcaseDuration(finishedDurationMs) : undefined}>
                 {translate('输出语言')} {[...new Set([...leftTargetLanguages, ...rightTargetLanguages])].map((language) => translate(chineseLanguageNames[language] || languageNames[language] || language)).join(' / ')}
-                {consumerQuota ? ` · ${consumerQuotaLabel(consumerQuota)}` : ''}
+                {consumerQuota && <> · {consumerQuotaNode(consumerQuota, translate)}</>}
             </HistorySessionSummary>
           )}
           {terminal && <CompletedLanguageSwitch groups={[{
@@ -4335,39 +4331,39 @@ function DuoShowcase({ mode, sessionMode, audioDevices, fontSize, onModeChange }
             const targets = side === 'a' ? leftTargetLanguages : rightTargetLanguages
             const primaryLanguage = side === 'a' ? leftPrimaryLanguage : rightPrimaryLanguage
             return (
-              <section key={side} className={`showcase-duo-panel showcase-duo-panel--${side}`} aria-label={`${duoSideLabel(side)}说话人`}>
+              <section key={side} className={`showcase-duo-panel showcase-duo-panel--${side}`} aria-label={translate('{side}说话人').replace('{side}', translate(duoSideLabel(side)))}>
                 <header className="showcase-duo-panel-head">
-                  <span className="showcase-duo-panel-side"><b aria-hidden="true">{duoSideLabel(side)}</b>说话人</span>
+                  <span className="showcase-duo-panel-side"><b aria-hidden="true">{translate(duoSideLabel(side))}</b>{translate('说话人')}</span>
                   <span className="showcase-duo-panel-languages">
-                    <span>{directionLanguageLabel(sourceLanguage)}</span>
+                    <span>{shortLanguageLabel(sourceLanguage, appLanguage)}</span>
                     <i aria-hidden="true" />
-                    <span>{targets.map((language) => languageLabels[language] || language).join(' / ')}</span>
+                    <span>{targets.map((language) => shortLanguageLabel(language, appLanguage)).join(' / ')}</span>
                   </span>
                 </header>
                 <div className="showcase-duo-panel-scroll" {...follower.playbackGesture} ref={follower.transcriptRef} onScroll={follower.onScroll} onPointerDown={follower.onPointerDown} onPointerUp={follower.onPointerUp} onPointerCancel={follower.onPointerUp}>
                   <div className="realtime-showcase-transcript-track">
                     {sideBubbles.map((bubble) => renderDuoBubble(bubble, follower))}
                     {sideBubbles.length === 0 && (
-                      <p className="realtime-showcase-listening">{visibleBubbles.length === 0 && side === 'a' ? '请甲或乙开始说话，翻译结果将在这里显示…' : `请${duoSideLabel(side)}开始说话…`}</p>
+                      <p className="realtime-showcase-listening">{visibleBubbles.length === 0 && side === 'a' ? translate('请甲或乙开始说话，翻译结果将在这里显示…') : translate('请{side}开始说话…').replace('{side}', translate(duoSideLabel(side)))}</p>
                     )}
                   </div>
                   <JumpToLiveButton visible={follower.showJumpToLive} label={translate('回到实时')} onJump={follower.jumpToLive} />
                 </div>
                 {(status === 'recording' || status === 'connecting' || status === 'processing') && targets.length > 1 && (
-                  <div className="showcase-row-languages showcase-duo-panel-language-switch" role="group" aria-label={`切换${duoSideLabel(side)}主要译文语言`}>
+                  <div className="showcase-row-languages showcase-duo-panel-language-switch" role="group" aria-label={translate('切换{side}主要译文语言').replace('{side}', translate(duoSideLabel(side)))}>
                     {targets.map((language) => (
                       <button
                         type="button"
                         key={language}
                         className={language === primaryLanguage ? 'is-active' : ''}
-                        aria-label={`${duoSideLabel(side)}主要译文切换为${languageNames[language] || language}`}
+                        aria-label={translate('{side}主要译文切换为{language}').replace('{side}', translate(duoSideLabel(side))).replace('{language}', languageNames[language] || language)}
                         aria-pressed={language === primaryLanguage}
                         onClick={() => {
                           setActiveSide(side)
                           if (side === 'a') setLeftPrimaryLanguage(language)
                           else setRightPrimaryLanguage(language)
                         }}
-                      >{languageLabels[language] || language.slice(0, 2).toUpperCase()}</button>
+                      >{shortLanguageLabel(language, appLanguage)}</button>
                     ))}
                   </div>
                 )}

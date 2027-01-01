@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import { useAppLanguage } from '../lib/AppLanguageProvider'
 import '../styles/showcase-language-picker.css'
 
 export type LanguagePickerOption = { code: string; label: string; name: string; capability?: string; disabled?: boolean; ariaLabel?: string }
@@ -14,6 +15,7 @@ export function showcaseLanguageOption(code: string, name?: string): LanguagePic
 export function ShowcaseLanguagePicker({ ariaLabel, value, options, multiple = false, disabled = false, open, onOpenChange, onSelect, variant = 'source', canary = true, hint }: {
   ariaLabel: string; value: readonly string[]; options: readonly LanguagePickerOption[]; multiple?: boolean; disabled?: boolean; open: boolean; onOpenChange: (open: boolean) => void; onSelect: (code: string) => void; variant?: 'source' | 'target'; canary?: boolean; hint?: ReactNode
 }) {
+  const { translate } = useAppLanguage()
   const id = useId()
   const root = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
@@ -69,7 +71,7 @@ export function ShowcaseLanguagePicker({ ariaLabel, value, options, multiple = f
       onClick={() => onOpenChange(!open)} onKeyDown={event => { if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); onOpenChange(true) } if (event.key === 'Escape' && open) { event.preventDefault(); event.stopPropagation(); restore() } }}>
       <strong>{value.map(code => options.find(option => option.code === code)?.label || code).join(' \\ ')}</strong><img src="/showcase/chevron-down.svg" alt="" aria-hidden="true" />
     </button>
-    {open && !disabled && portal(<div id={id} ref={menu} className={`showcase-language-picker-menu showcase-duo-language-list showcase-${variant}-language-list${!multiple ? ' is-single-select' : ''}${canary ? ' is-canary' : ''}`} role="listbox" aria-label={`${ariaLabel}选项`} aria-multiselectable={multiple || undefined} style={{ ...position, position: 'fixed', transform: 'none', zIndex: 10020 }}
+    {open && !disabled && portal(<div id={id} ref={menu} className={`showcase-language-picker-menu showcase-duo-language-list showcase-${variant}-language-list${!multiple ? ' is-single-select' : ''}${canary ? ' is-canary' : ''}`} role="listbox" aria-label={translate('{label}选项').replace('{label}', ariaLabel)} aria-multiselectable={multiple || undefined} style={{ ...position, position: 'fixed', transform: 'none', zIndex: 10020 }}
       onKeyDown={event => {
         if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); restore(); return }
         const buttons = [...menu.current!.querySelectorAll<HTMLButtonElement>('[role="option"]:not(:disabled)')]
