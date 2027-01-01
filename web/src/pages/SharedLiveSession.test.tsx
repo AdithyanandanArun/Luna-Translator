@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ReactElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 
 type EffectEntry = { deps?: readonly unknown[]; cleanup?: void | (() => void) }
 
@@ -128,8 +129,13 @@ vi.mock('./SharedSessionPage', () => ({
   SharedSessionReady: SharedSessionReadyMock,
 }))
 
+vi.mock('../lib/AppLanguageProvider', () => ({
+  useAppLanguage: () => ({ translate: (source: string) => translateUiLabel(source, 'en') }),
+}))
+
 import { SharedLiveSession } from './SharedLiveSession'
 import type { SharedSessionData } from './SharedSessionPage'
+import { translateUiLabel } from '../lib/i18n'
 
 const baseRecord: SharedSessionData['record'] = {
   id: 'hist-1',
@@ -222,6 +228,22 @@ describe('SharedLiveSession polling', () => {
     // Remain mounted for 5 more seconds: no further polling requests should fire.
     await vi.advanceTimersByTimeAsync(5000)
     expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
+  it('shows the state of the session in the app language', async () => {
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce(livePayload('paused', 1))
+      .mockResolvedValueOnce(livePayload('reconnecting', 2))
+      .mockRejectedValueOnce(new Error('offline')))
+
+    const mounted = mountSharedLiveSession('share-tok-1')
+    await vi.advanceTimersByTimeAsync(0)
+    expect(mounted.element.props.notice).toBe('Interpreting is paused')
+    expect(renderToStaticMarkup(mounted.element.props.settings as ReactElement)).toContain('>Open in the app<')
+    await vi.advanceTimersByTimeAsync(500)
+    expect(mounted.element.props.notice).toBe('The host is reconnecting…')
+    await vi.advanceTimersByTimeAsync(500)
+    expect(mounted.element.props.notice).toBe('Reconnecting to the shared session…')
   })
 
   it('still stops polling on ended even if player drain rejects', async () => {

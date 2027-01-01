@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createPCMStreamPlayer, type PCMStreamPlayer } from '@simultrans/ui-shared/src/audio'
 import { ShowcaseFrame, SoloTranscriptRow, ShowcaseTranslationList, readShowcaseFontSize, useTranscriptFollow } from './MultilingualShowcasePage'
 import { useSentenceFeedback } from '../components/SentenceFeedback'
+import { useAppLanguage } from '../lib/AppLanguageProvider'
 import { finishedSessionDataFromRecord } from '../lib/finishedSessionData'
 import { SharedSessionReady, type SharedSessionData } from './SharedSessionPage'
 import type { ConsumerHistoryRecord } from '../lib/consumerHistory'
@@ -11,6 +12,7 @@ import { asrDisplayText } from '../lib/showcaseTranscript'
 type LiveResponse = { record: ConsumerHistoryRecord; status: 'live' | 'paused' | 'reconnecting' | 'ended'; cursor: number; targetLanguages: string[]; expiresAt: string; audio: { seq: number; sessionId: string; language: string; sampleRate: number; audio: string }[] }
 const noop = () => undefined
 export function SharedLiveSession({ token, initial }: { token: string; initial: SharedSessionData }) {
+  const { translate } = useAppLanguage()
   const [data, setData] = useState<LiveResponse>({ record: initial.record, status: 'live', cursor: 0, targetLanguages: [initial.record.targetLanguage], expiresAt: initial.expiresAt, audio: [] })
   const [language, setLanguage] = useState(initial.record.targetLanguage)
   const [listening, setListening] = useState(false)
@@ -86,11 +88,11 @@ export function SharedLiveSession({ token, initial }: { token: string; initial: 
   if (initialRowIds.current === null) initialRowIds.current = new Set(rows.map((row) => row.id))
   const initialIds = initialRowIds.current
   const feedback = useSentenceFeedback('')
-  if (unavailable) return <div className="shared-session-page"><div className="shared-session-status" role="alert">分享已失效或不存在</div></div>
+  if (unavailable) return <div className="shared-session-page"><div className="shared-session-status" role="alert">{translate('分享已失效或不存在')}</div></div>
   if (ended) return <SharedSessionReady token={token} data={{ ...initial, record: data.record, live: true }} />
   return <ShowcaseFrame mode={view.mode} status="recording" busy paused={false} muted={!listening} guest guestListening={listening} fontSize={fontSize} restoreHeader={false}
-    settings={<><a className="live-share-menu" href={`luna://share/${token}?host=${typeof window === 'undefined' ? '' : window.location.hostname}`}>在 App 中打开</a></>}
-    toolbar={null} notice={notice || (data.status === 'paused' ? '同传已暂停' : data.status === 'reconnecting' ? '发起者正在恢复连接…' : '')}
+    settings={<><a className="live-share-menu" href={`luna://share/${token}?host=${typeof window === 'undefined' ? '' : window.location.hostname}`}>{translate('在 App 中打开')}</a></>}
+    toolbar={null} notice={translate(notice || (data.status === 'paused' ? '同传已暂停' : data.status === 'reconnecting' ? '发起者正在恢复连接…' : ''))}
     welcomeTitle="" welcomeSubtitle="" hasContent controlDisabled pauseDisabled onModeChange={noop} onControl={noop} onPause={noop} onComplete={noop} onMute={() => { void listen() }}>
     <div className={`realtime-showcase-transcript showcase-multilingual-transcript${view.mode === 'duo' ? ' showcase-duo-transcript' : ''}`} ref={follow.transcriptRef} onScroll={follow.onScroll} onPointerDown={follow.onPointerDown} onPointerUp={follow.onPointerUp} onPointerCancel={follow.onPointerUp}>
       <div className="realtime-showcase-transcript-track">
@@ -99,7 +101,7 @@ export function SharedLiveSession({ token, initial }: { token: string; initial: 
           const featured = !all.slice(index + 1).some(other => other.side === bubble.side)
           return <article key={`${bubble.side}-${bubble.id}`} className={`showcase-duo-bubble showcase-duo-bubble--${bubble.side} showcase-duo-bubble--${featured ? 'featured' : 'history'}`}><p className="realtime-showcase-source" dir="auto">{asrDisplayText(bubble.source)}</p><ShowcaseTranslationList translations={bubble.translations} targetLanguages={bubble.targetLanguages} primaryLanguage={bubble.targetLanguages.includes(language) ? language : bubble.targetLanguages[0]} featured={featured} terminal={false} solo primaryOnly={!featured} onPrimaryLanguage={changeLanguage} typewriterEnabled={false} onTextProgress={follow.onTextProgress} /></article>
         })}
-        {data.record.units.length === 0 && <p className="realtime-showcase-listening">等待发起者说话…</p>}
+        {data.record.units.length === 0 && <p className="realtime-showcase-listening">{translate('等待发起者说话…')}</p>}
       </div>
     </div>
   </ShowcaseFrame>
